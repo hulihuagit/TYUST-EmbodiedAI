@@ -6,24 +6,20 @@
 - 仓库：`hulihuagit/TYUST-EmbodiedAI`（`main` 分支）
 - 相关独立仓库：`hulihuagit/TYUST-AncientArch`（古建方向，同技术栈，独立维护）
 
-> 网站原为「太原科技大学 具身智能实验室」，现已更名为「具身智能研究中心 / Embodied Intelligence Research Center」，是一个综合多家单位研究力量的开放性研究组织。
+> 网站原为「太原科技大学 具身智能实验室」，现已更名为「具身智能研究中心 / Embodied Intelligence Research Center」，是一个综合多家单位研究力量的开放性研究团队。
 > 页面上的「太原科技大学」「Taiyuan University of Science and Technology」「具身智能实验室」等文字已全部移除；仓库名、`baseurl`、GitHub URL 以及成员邮箱域名（如 `@tyust.edu.cn`）仍然保留。
 
 ---
 
 ## 一、当前任务 / 待办
 
-### 1. 「成果 Publications」页新增论文（待确认方案，尚未开始）
-- 目前 `publications.html` 只有占位符和一段注释模板，暂无真实论文。
-- 计划改为数据驱动：新增 `_data/publications.yml`，由 `publications.html` 模板渲染。
-- 待办：
-  - [ ] 确认论文数据字段与展示形式（标题/作者/期刊会议/年份/链接/缩略图/BibTeX 等）
-  - [ ] 新建 `_data/publications.yml` 并录入论文
-  - [ ] 重写 `publications.html` 的渲染模板与样式
-  - [ ] 可选：按年份/类型筛选、BibTeX 复制、代表论文高亮
+### 1. 「成果 Publications」页（已完成 2026-12-24）
+- 已改为数据驱动：`_data/publications.yml` + `publications.html` 模板渲染，按年份分组展示。
+- 已录入 3 篇论文（范成龙、尹荣荣、付明源），PDF 存放于 `assets/papers/`。
+- 支持：中英文标题、作者（中心成员自动高亮）、期刊卷期页码、DOI/官方链接、关键词标签、折叠摘要、PDF 下载、代表性成果高亮。
 
 ### 2. 其他后续
-- 成员信息与飞书汇总页保持同步：`_data/members.yml` + `assets/images/members/`
+- 成员信息与飞书汇总页保持同步：`_data/members.yml` + `assets/images/members/`（飞书来源：https://miymrl0seaa.feishu.cn/wiki/G46wwBIiCi7sq3kbnUbcCrhDnFj）
 - 项目代码目前全部隐藏（只保留介绍页与下载链接）；如要公开，把代码复制回 `projects/.../` 对应目录后提交即可
 - 如需重新启用「声望值」模块，数据字段与公式需另行设计（当前已整体移除）
 
@@ -36,7 +32,8 @@ TYUST-EmbodiedAI/
 ├── _config.yml                     # 站点标题、description、url、baseurl、features 开关
 ├── _data/
 │   ├── research.yml                # 研究方向 + 项目列表（首页与 research 页使用）
-│   └── members.yml                 # 团队成员数据（分组、姓名、照片、籍贯、研究方向、邮箱、简介）
+│   ├── members.yml                 # 团队成员数据（分组、姓名、照片、籍贯、研究方向、邮箱、简介）
+│   └── publications.yml            # 发表成果数据（首页与成果页使用）
 ├── _includes/
 │   ├── header.html                 # 页头：logo「具身智能研究中心」+ 导航（首页/成果/关于）
 │   ├── footer.html                 # 页脚：© 2026 具身智能研究中心
@@ -44,14 +41,15 @@ TYUST-EmbodiedAI/
 │   ├── member_likes.html           # 点赞按钮（只有红心，无文字、无数字）
 │   └── member_likes_assets.html    # 点赞模块 CSS+JS（普通飘心 / 张欢专属烟花特效）
 ├── _layouts/default.html           # 默认布局（CSS 链接带 ?v= 版本参数，见「踩坑」）
-├── index.html                      # 首页：hero + 研究方向列表式展示（含项目）
+├── index.html                      # 首页：hero + 数据概览 + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
 ├── about.html                      # 关于我们：简介、研究方向、团队成员、联系方式
-├── publications.html               # 成果页（目前为占位）
+├── publications.html               # 成果页：按年份分组的论文卡片
 ├── research.html                   # 研究方向总览
 ├── research/*.html                 # 各方向详情页
 ├── assets/
-│   ├── css/style.css               # 全站样式（含成员列表样式）
-│   └── images/members/*.jpg        # 20 位成员照片（3:4 竖版，宽约 400px）
+│   ├── css/style.css               # 全站样式（含首页/成果页新版视觉与成员列表样式）
+│   ├── images/members/*.jpg        # 21 位成员照片（3:4 竖版，宽约 400px）
+│   └── papers/*.pdf                # 成果页可下载的论文 PDF
 ├── projects/                       # 项目介绍页（index.html）+（目前为空的数据/代码目录）
 │   ├── event_camera/UAV-Tracking-System/index.html
 │   └── tactile_sensing/{friction-detection,magnetic-sensor,mambavision-tactile}/index.html
@@ -82,7 +80,7 @@ groups:
         special_like: true         # 可选：点击点赞时触发炫酷烟花特效（外观与他人一致）
 ```
 
-成员分组：教师 4 人（胡立华、姚晓玲、牛雪莹、崔红艳）、博士研究生 2 人（何永强、张欢）、硕士研究生 14 人（尹荣荣、石凯志、范成龙、白浪、付明源、闫智超、郝利刚、姚月云、李晨雪、高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤）。
+成员分组：教师 5 人（胡立华、余淼、姚晓玲、牛雪莹、崔红艳）、博士研究生 2 人（何永强、张欢）、硕士研究生 14 人（尹荣荣、石凯志、范成龙、白浪、付明源、闫智超、郝利刚、姚月云、李晨雪、高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤）。
 
 ### 研究方向与项目（`_data/research.yml`）
 - 方向：触觉感知 Tactile Sensing、姿态估计 Pose Estimation、事件相机 Event Camera
@@ -114,6 +112,7 @@ groups:
    - `fb69deb` 成员照片、5 位新成员、删除声望值、简化点赞按钮
    - `9408e16` 一人一行排版 + 3:4 照片 + 点赞点击后自动恢复 + CSS 版本参数
    - `ea8a88e` 付明源籍贯（经 GitHub API 提交）
+10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼（含飞书照片）；首页改为数据驱动的丰富版式（hero、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一，不区分中心成员加粗。
 
 ---
 
@@ -129,7 +128,7 @@ groups:
 
 ### 3. GitHub Pages 静态资源缓存
 - 修改 CSS 后访客可能仍用旧样式（照片撑爆卡片）。
-- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224b`，每次改样式记得更新版本号。
+- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224d`，每次改样式记得更新版本号。
 
 ### 4. 代理 / 网络
 - git 全局 proxy 配置的 `127.0.0.1:7890` 可能失效；Clash Verge 实际端口会变（曾为 `7897`）。
@@ -156,13 +155,24 @@ groups:
 
 ## 五、常见操作
 
+### 本地运行
+
 ```bash
+# 首次使用：安装依赖（只需执行一次）
+gem install bundler jekyll
+
 # 本地预览（自动热更新）
 bundle exec jekyll serve
 
 # 构建检查
 bundle exec jekyll build
+```
 
+### 部署
+
+推送到 GitHub 仓库 `hulihuagit/TYUST-EmbodiedAI` 的 `main` 分支即可自动部署（GitHub Pages 约 1～2 分钟后更新）。
+
+```bash
 # 提交与推送（代理端口以实际为准，如 7897）
 git add -A && git commit -m "msg"
 git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push
@@ -171,6 +181,8 @@ git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 pus
 - **新增/修改项目**：编辑 `_data/research.yml`，在对应方向的 `projects` 下加 `name`、`url`（形如 `/TYUST-EmbodiedAI/projects/<direction>/<slug>/`）、`homepage_description`；在 `projects/<direction>/<slug>/index.html` 写项目页（含 hero、按钮、简介等）。
 - **新增/修改成员**：编辑 `_data/members.yml`；照片放入 `assets/images/members/`，建议 3:4 竖版、宽约 400px、JPG。
 - **新增/修改研究方向**：编辑 `_data/research.yml` 的 `directions`。
+- **新增/修改论文成果**：编辑 `_data/publications.yml` 的 `papers`，PDF 放入 `assets/papers/`。
+  > 旧版说明（已废弃，仅作历史记录）：早期成果页只有静态占位，原方式是「编辑 `publications.html`，参考模板添加论文条目」。现在成果页已改为数据驱动，`publications.html` 只负责渲染，新增论文请改 `_data/publications.yml`，不要再直接在 `publications.html` 里增删条目。
 
 ---
 

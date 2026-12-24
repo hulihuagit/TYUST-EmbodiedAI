@@ -3,25 +3,85 @@ layout: default
 title: 发表成果
 ---
 
-<h1 class="section-title">发表成果 Publications</h1>
+{% assign papers = site.data.publications.papers | sort: "year" | reverse %}
+{% assign latest_year = papers.first.year %}
+{% assign earliest_year = papers.last.year %}
 
-<div class="section">
-  <div class="placeholder">
-    <p>论文成果持续更新中</p>
-    <p style="font-size: 0.85rem;">Publications will be updated soon.</p>
+<section class="page-hero">
+  <span class="page-eyebrow">RESEARCH OUTPUT</span>
+  <h1>发表成果 <span class="page-hero-en">Publications</span></h1>
+  <p>记录中心成员在视觉感知、多模态融合与三维重建等方向的最新研究成果。</p>
+  <div class="page-hero-meta">
+    <span class="meta-pill">{{ papers.size }} 篇论文</span>
+    <span class="meta-pill">{{ latest_year }}{% if earliest_year != latest_year %} – {{ earliest_year }}{% endif %}</span>
   </div>
+</section>
 
-  <!--
-  <ul class="pub-list">
-    <li class="pub-item">
-      <div class="pub-title">论文标题 Paper Title</div>
-      <div class="pub-authors">作者列表 Authors</div>
-      <div class="pub-venue">会议/期刊名称 Year</div>
-      <div class="pub-links">
-        <a href="#">Paper</a>
-        <a href="#">Code</a>
-      </div>
-    </li>
-  </ul>
-  -->
-</div>
+<section class="pub-section">
+  {% assign papers_by_year = papers | group_by: "year" %}
+  {% for year_group in papers_by_year %}
+  <div class="pub-year">
+    <div class="pub-year-label">
+      <span class="pub-year-num">{{ year_group.name }}</span>
+      <span class="pub-year-line"></span>
+    </div>
+
+    <div class="pub-cards">
+      {% for p in year_group.items %}
+      <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
+        <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+        <div class="pub-card-body">
+          <div class="pub-card-top">
+            <span class="pub-venue-badge">{{ p.venue_zh }}</span>
+            {% if p.featured %}<span class="pub-featured-badge">代表性成果</span>{% endif %}
+            {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
+          </div>
+
+          <h2 class="pub-title-zh">{{ p.title_zh }}</h2>
+          {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
+
+          <p class="pub-authors">{{ p.authors | join: ", " }}</p>
+
+          <p class="pub-venue-line">
+            <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
+          </p>
+
+          {% if p.tags and p.tags.size > 0 %}
+          <div class="pub-tags">
+            {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+          </div>
+          {% endif %}
+
+          {% if p.abstract_zh or p.abstract_en %}
+          <details class="pub-abstract">
+            <summary>查看摘要 Abstract</summary>
+            {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
+            {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
+          </details>
+          {% endif %}
+
+          <div class="pub-actions">
+            {% if p.pdf %}
+            <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
+              <span class="btn-icon">&#128196;</span> 下载 PDF
+            </a>
+            {% endif %}
+            {% if p.doi_url %}
+            <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
+              DOI: {{ p.doi }}
+            </a>
+            {% elsif p.url %}
+            <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
+              官方链接 <span class="btn-arrow">&#8599;</span>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<div class="pub-footnote">更多成果正在整理更新中 · More publications coming soon</div>

@@ -1,0 +1,82 @@
+# 发表成果数据
+# 字段说明：
+#   title_zh / title_en  中英文标题
+#   authors              作者列表
+#   venue_zh / venue_en  期刊或会议名称
+#   year / volume / pages 年份、卷期、页码
+#   date                 网络首发或发表日期（可选）
+#   doi / doi_url        DOI 编号与链接（可选）
+#   url                  官方链接（可选）
+#   pdf                  PDF 文件路径（相对站点根目录，可选）
+#   tags                 关键词标签
+#   abstract_zh          中文摘要
+#   featured             是否标记为重点成果（可选）
+
+papers:
+  - title_zh: "基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法"
+    title_en: "Visual-Tactile Multimodal Learning via Hierarchical Tactile-Guided Spatial Attention and Dynamic Temporal Fusion"
+    authors:
+      - "范成龙"
+      - "胡立华"
+      - "胡建华"
+    venue_zh: "模式识别与人工智能"
+    venue_en: "Pattern Recognition and Artificial Intelligence"
+    year: 2026
+    volume: "39(8)"
+    pages: "711-724"
+    doi: "10.16451/j.cnki.issn1003-6059.202608004"
+    doi_url: "https://doi.org/10.16451/j.cnki.issn1003-6059.202608004"
+    pdf: "/assets/papers/HTA-DTF-visual-tactile-2026.pdf"
+    tags:
+      - "视觉-触觉融合"
+      - "空间注意力"
+      - "动态时序融合"
+      - "材料识别"
+    abstract_zh: "视觉与触觉在感知范围和信息形式上存在差异，现有方法难以有效关联触觉接触信息与视觉局部区域，并且固定融合策略难以适应不同交互阶段两种模态贡献的动态变化。针对上述问题，文中提出基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法（HTA-DTF）。首先，以触觉特征为查询条件，引导视觉分支关注接触关联区域，并融合中、高层视觉特征，兼顾局部纹理细节与高层语义信息；然后，采用双流 Mamba 对视觉序列与触觉序列进行时序建模，并通过动态门控机制自适应调节两种模态的融合比例；最后，利用时序注意力池化模块对融合序列进行加权汇聚，突出关键交互时刻并抑制冗余时间步的干扰。在 Touch and Go 材料识别数据集上的实验表明，文中方法的材料类别识别准确率较高，消融实验和可视化分析进一步验证方法各组成模块的有效性。"
+    featured: true
+
+  - title_zh: "融合几何先验优化与结构一致性约束的3DGS新视角合成"
+    title_en: "Novel View Synthesis via 3D Gaussian Splatting with Geometric Prior Optimization and Structural Consistency Constraints"
+    authors:
+      - "尹荣荣"
+      - "胡立华"
+      - "姚晓玲"
+      - "胡建华"
+      - "张素兰"
+    venue_zh: "计算机应用（网络首发）"
+    venue_en: "Journal of Computer Applications (Online First)"
+    year: 2026
+    date: "2026-12-01"
+    url: "https://link.cnki.net/urlid/51.1307.TP.20261130.2112.004"
+    pdf: "/assets/papers/3DGS-geometric-prior-2026.pdf"
+    tags:
+      - "稀疏视角"
+      - "3D 高斯泼溅"
+      - "几何先验优化"
+      - "结构一致性约束"
+      - "新视角合成"
+    abstract_zh: "稀疏视角下，3D 高斯泼溅（3DGS）在复杂结构、丰富边缘及弱纹理场景中，受初始点云质量不足和图像结构一致性约束缺失影响，易出现几何畸变、结构不连续和细节丢失。针对上述问题，提出一种融合几何先验优化与结构一致性约束的 3DGS 新视角合成方法。首先，设计密度调控的几何先验优化模块，对初始点云覆盖不足区域进行选择性补全与空间分布优化，构建分布均衡、几何表达完整的初始化表示；其次，在 3DGS 优化过程中引入边缘敏感约束与感知一致性度量，增强细粒度边缘和弱纹理区域的表达能力。在 LLFF 数据集和 3 个自制古建筑场景数据集上进行验证。与 DropoutGS 相比，本文方法在 LLFF 数据集上的 PSNR 和 SSIM 分别提升 1.26 dB 和 0.090，LPIPS 降低 0.100；在藏经楼场景中，PSNR 和 SSIM 分别提升 2.08 dB 和 0.053，LPIPS 降低 0.084。结果表明，本文方法能够改善稀疏视角下复杂场景的像素重建精度、结构相似性和感知质量。"
+    featured: true
+
+  - title_zh: "A bilevel approach to correspondence–transformation co-optimization in point cloud registration"
+    authors:
+      - "Mingyuan Fu"
+      - "Zhihua Cui"
+      - "Lihua Hu"
+      - "Jianhua Hu"
+    venue_zh: "Applied Soft Computing"
+    venue_en: "Applied Soft Computing"
+    year: 2027
+    volume: "204"
+    pages: "116393"
+    date: "2026-09-07 在线发表"
+    doi: "10.1016/j.asoc.2026.116393"
+    doi_url: "https://doi.org/10.1016/j.asoc.2026.116393"
+    pdf: "/assets/papers/BilevelReg-ASOC-2027.pdf"
+    tags:
+      - "点云配准"
+      - "双层优化"
+      - "对应点选择"
+      - "多目标进化优化"
+    abstract_en: "3D point cloud registration is fundamental to 3D reconstruction, simultaneous localization and mapping (SLAM), autonomous driving, and robotic perception. Mainstream methods often treat correspondence construction and transformation estimation as separate stages in a sequential pipeline. This decoupled design provides limited feedback between correspondence quality and transformation estimation, which can cause false correspondences, insufficient spatial coverage, and convergence to local optima in complex scenes. To address these issues, we propose BilevelReg, an approximate bilevel multi-objective registration framework that jointly models correspondence selection and rigid transformation estimation. At the upper level, NSGA-II selects high-quality correspondences by considering matching confidence, geometric accuracy, spatial coverage, and transformation identifiability. At the lower level, SE(3)-PSO searches the rigid-transformation space to improve global exploration in non-convex registration. The two levels are coupled by transformation-quality feedback, allowing correspondence evolution and transformation estimation to guide each other across iterations. BilevelReg further introduces a hyperbolic geometric consistency term to capture global structural inconsistencies and a preserve-prune-expand (PPE) candidate-pool mechanism to update correspondences according to the current transformation estimate. Experiments on the Stanford, 3DMatch, and KITTI benchmarks show that BilevelReg achieves competitive rotation estimation accuracy and cross-scene stability in complex environments. These results support bilevel co-optimization as an effective framework for robust point cloud registration."
+    featured: true

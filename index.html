@@ -3,36 +3,155 @@ layout: default
 title: 首页
 ---
 
-<div class="hero">
-  <h1>具身智能研究中心</h1>
-  <p class="subtitle-en">Embodied Intelligence Research Center</p>
-</div>
+{% assign total_members = 0 %}
+{% for group in site.data.members.groups %}
+  {% assign total_members = total_members | plus: group.members.size %}
+{% endfor %}
 
-<div class="section">
-  <h2 class="section-title">研究方向 Research Directions</h2>
-
-  {% for dir in site.data.research.directions %}
-  <div class="direction-block">
-    <div class="direction-header">
-      <h3>{{ dir.title_zh }} <span style="font-weight: normal; font-size: 0.9rem; color: var(--text-light);">{{ dir.title_en }}</span></h3>
-      <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.3rem;">{{ dir.description_zh }}</p>
+<!-- Hero -->
+<section class="home-hero">
+  <div class="home-hero-content">
+    <span class="home-eyebrow">EMBODIED INTELLIGENCE RESEARCH CENTER</span>
+    <h1>具身智能研究中心</h1>
+    <p class="home-hero-lead">
+      面向真实物理世界的感知、理解与交互，汇聚多单位研究力量，<br class="desktop-only">
+      推动视觉、触觉与三维智能的交叉创新。
+    </p>
+    <div class="home-hero-actions">
+      <a class="hero-btn hero-btn--solid" href="{{ '/publications' | relative_url }}">浏览发表成果</a>
+      <a class="hero-btn hero-btn--ghost" href="{{ '/about' | relative_url }}">认识研究团队</a>
     </div>
+  </div>
+  <div class="home-hero-decor" aria-hidden="true">
+    <span class="decor-ring decor-ring--1"></span>
+    <span class="decor-ring decor-ring--2"></span>
+    <span class="decor-dot"></span>
+  </div>
+</section>
 
-    {% if dir.projects.size > 0 %}
-    <div class="project-list">
-      {% for project in dir.projects %}
-      <div class="project-item">
-        <div class="project-info">
-          <span class="project-icon">▸</span>
-          <a href="{{ project.url }}" target="_blank" class="project-name">{{ project.name }}</a>
-          <span class="project-desc">{{ project.homepage_description }}</span>
+<!-- 中心简介 -->
+<section class="home-section">
+  <div class="section-heading">
+    <span class="section-eyebrow">ABOUT US</span>
+    <h2 class="section-title">关于中心</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-lead-card">
+      <h3>开放性研究团队</h3>
+      <p>
+        具身智能研究中心是一个综合多家单位研究力量的开放性研究团队，
+        专注于具身智能领域的基础理论与关键技术研究。
+      </p>
+      <p class="about-en">
+        The Embodied Intelligence Research Center brings together researchers from multiple
+        institutions, focusing on embodied intelligence research.
+      </p>
+    </div>
+    <div class="about-points">
+      <div class="about-point">
+        <span class="point-icon">01</span>
+        <div>
+          <h4>多模态感知</h4>
+          <p>融合视觉、触觉与事件相机等信息，面向复杂场景构建鲁棒的环境感知能力。</p>
         </div>
       </div>
-      {% endfor %}
+      <div class="about-point">
+        <span class="point-icon">02</span>
+        <div>
+          <h4>三维几何理解</h4>
+          <p>围绕姿态估计、特征匹配与新视角合成，探索高精度三维重建与几何表达方法。</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <span class="point-icon">03</span>
+        <div>
+          <h4>协同开放创新</h4>
+          <p>联合高校与科研机构开展跨学科协作，促进学术交流与成果共享。</p>
+        </div>
+      </div>
     </div>
-    {% else %}
-    <div class="project-empty">暂无项目，敬请期待 / Projects coming soon</div>
-    {% endif %}
   </div>
-  {% endfor %}
-</div>
+</section>
+
+<!-- 研究方向 -->
+<section class="home-section">
+  <div class="section-heading">
+    <span class="section-eyebrow">RESEARCH</span>
+    <h2 class="section-title">研究方向</h2>
+    <p class="section-subtitle">围绕具身智能核心问题，形成三个相互支撑的研究方向。</p>
+  </div>
+
+  <div class="direction-grid">
+    {% for dir in site.data.research.directions %}
+    <div class="direction-card">
+      <div class="direction-card-head">
+        <span class="direction-num">0{{ forloop.index }}</span>
+        <div>
+          <h3>{{ dir.title_zh }}</h3>
+          <span class="direction-en">{{ dir.title_en }}</span>
+        </div>
+      </div>
+      <p class="direction-desc">{{ dir.description_zh }}</p>
+      {% if dir.projects.size > 0 %}
+      <div class="direction-projects">
+        <div class="direction-projects-label">代表项目</div>
+        {% for project in dir.projects %}
+        <a class="direction-project" href="{{ project.url }}" target="_blank" rel="noopener">
+          <span class="project-arrow">&#9656;</span>
+          <span class="project-text">
+            <strong>{{ project.name }}</strong>
+            <small>{{ project.homepage_description }}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="direction-projects direction-projects--empty">相关项目持续推进中</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 最新成果 -->
+<section class="home-section">
+  <div class="section-heading section-heading--row">
+    <div>
+      <span class="section-eyebrow">LATEST PUBLICATIONS</span>
+      <h2 class="section-title">最新成果</h2>
+    </div>
+    <a class="section-more" href="{{ '/publications' | relative_url }}">查看全部成果 &rarr;</a>
+  </div>
+
+  <div class="home-pub-grid">
+    {% for p in site.data.publications.papers limit: 3 %}
+    <article class="home-pub-card">
+      <div class="home-pub-meta">
+        <span class="pub-venue-badge">{{ p.venue_zh }}</span>
+        <span class="home-pub-year">{{ p.year }}</span>
+      </div>
+      <h3>{{ p.title_zh }}</h3>
+      {% if p.title_en %}<p class="home-pub-en">{{ p.title_en }}</p>{% endif %}
+      <p class="home-pub-authors">
+        {% for author in p.authors %}{{ author }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+      </p>
+      <div class="home-pub-footer">
+        <div class="pub-tags">
+          {% for tag in p.tags limit: 3 %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+        </div>
+        {% if p.pdf %}<a class="home-pub-link" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">PDF &nearr;</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 加入与联系 -->
+<section class="home-cta">
+  <div>
+    <span class="section-eyebrow">JOIN &amp; COLLABORATE</span>
+    <h2>欢迎交流与合作</h2>
+    <p>中心现有 {{ total_members }} 位成员，诚邀对具身智能、视觉感知与三维重建感兴趣的同学和同行加入与交流。</p>
+  </div>
+  <a class="hero-btn hero-btn--solid" href="{{ '/about' | relative_url }}">了解团队成员与联系方式</a>
+</section>
