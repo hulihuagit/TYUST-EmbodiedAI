@@ -104,6 +104,7 @@ groups:
 
       - name: "付明源"
         photo: "fumingyuan.jpg"
+        origin: "山东威海"
         role: "2024级硕士"
         research: "三维点云配准与多目标优化"
         emails:
