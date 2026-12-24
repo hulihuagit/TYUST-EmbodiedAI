@@ -1,0 +1,388 @@
+/* ============================================================
+   成果光荣榜（Honor Board）独立样式
+   ------------------------------------------------------------
+   本文件只由 _includes/honor_board.html 引入。
+   移除光荣榜：在 _config.yml 将 features.honor_board 设为 false，
+   或删除 index.html 中的 include 行；随后可安全删除本文件。
+   ============================================================ */
+
+.honor-flight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(760px, 94vw);
+  z-index: 80;
+  will-change: transform;
+  filter: drop-shadow(0 18px 36px rgba(58, 12, 42, 0.35));
+}
+
+.honor-flight[hidden] {
+  display: none;
+}
+
+.honor-board {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(233, 69, 96, 0.32), transparent 46%),
+    linear-gradient(135deg, #2b0f3a 0%, #5a1735 45%, #8a2437 100%);
+  border: 2px solid rgba(255, 209, 102, 0.65);
+  box-shadow: 0 20px 50px rgba(90, 23, 53, 0.28), inset 0 0 60px rgba(255, 209, 102, 0.08);
+  color: #fff;
+  cursor: default;
+}
+
+.honor-board::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 228, 150, 0.07) 0deg 8deg, transparent 8deg 16deg);
+  animation: honorSpin 45s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes honorSpin {
+  to { transform: rotate(360deg); }
+}
+
+.honor-toolbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  background: rgba(25, 8, 30, 0.42);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.3);
+}
+
+.honor-toolbar-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 243, 196, 0.78);
+}
+
+.honor-toolbar-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.honor-btn {
+  background: rgba(255, 243, 196, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.5);
+  color: #fff3c4;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.honor-btn:hover {
+  background: rgba(255, 243, 196, 0.28);
+}
+
+.honor-btn--close {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.honor-marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f59e0b, #e94560, #f59e0b, #e94560);
+  background-size: 300% 100%;
+  animation: honorMarqueeBg 8s linear infinite;
+  border-bottom: 1px solid rgba(255, 243, 196, 0.6);
+  padding: 0.4rem 0;
+}
+
+@keyframes honorMarqueeBg {
+  to { background-position: 300% 0; }
+}
+
+.honor-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: honorScroll 22s linear infinite;
+}
+
+.honor-marquee-track span {
+  padding-right: 3rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fffbe8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes honorScroll {
+  to { transform: translateX(-50%); }
+}
+
+.honor-board-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.35rem 1.5rem 1.6rem;
+}
+
+.honor-crown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.75));
+  animation: honorBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes honorBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.honor-eyebrow {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #ffd166;
+}
+
+.honor-title {
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin: 0.2rem 0 0.25rem;
+  background: linear-gradient(90deg, #fff3c4, #ffd166, #fff3c4);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: honorShine 4s linear infinite;
+  text-shadow: 0 4px 24px rgba(255, 209, 102, 0.25);
+}
+
+@keyframes honorShine {
+  to { background-position: 200% 0; }
+}
+
+.honor-subtitle {
+  font-size: 0.88rem;
+  color: #ffe9c2;
+  margin-bottom: 0;
+}
+
+.honor-cards {
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.honor-card {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 250, 235, 0.10);
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20), inset 0 0 22px rgba(255, 209, 102, 0.10);
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.honor-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: #ffe08a;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 28px rgba(255, 209, 102, 0.35);
+}
+
+.honor-card-shine {
+  position: absolute;
+  top: -60%;
+  left: -120%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: rotate(22deg);
+  animation: honorCardShine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes honorCardShine {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+.honor-portrait-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+}
+
+.honor-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 209, 102, 0.9);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.55);
+  animation: honorSpin 12s linear infinite;
+}
+
+.honor-portrait {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  border: 3px solid #ffd166;
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.45);
+}
+
+.honor-medal {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff3c4, #f59e0b);
+  color: #7a1e36;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.honor-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.honor-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.honor-award {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #5a1735;
+  background: linear-gradient(90deg, #ffe08a, #ffd166);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.honor-role {
+  font-size: 0.72rem;
+  color: #ffe9c2;
+}
+
+.honor-name {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff3c4;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.05em;
+}
+
+.honor-paper {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.honor-venue {
+  font-size: 0.76rem;
+  color: #ffd166;
+  margin-bottom: 0.5rem;
+}
+
+.honor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.honor-tag {
+  font-size: 0.68rem;
+  color: #fff3c4;
+  background: rgba(255, 243, 196, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 999px;
+  padding: 0.08rem 0.5rem;
+}
+
+/* 关闭后的恢复入口 */
+.honor-restore {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 79;
+  background: linear-gradient(135deg, #5a1735, #8a2437);
+  color: #fff3c4;
+  border: 1px solid rgba(255, 209, 102, 0.7);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(90, 23, 53, 0.3);
+}
+
+.honor-restore[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .honor-board-inner {
+    padding: 1.1rem 0.9rem 1.3rem;
+  }
+
+  .honor-title {
+    font-size: 1.45rem;
+  }
+
+  .honor-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .honor-toolbar-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honor-board::before,
+  .honor-card-shine {
+    display: none;
+  }
+
+  .honor-marquee-track,
+  .honor-crown,
+  .honor-halo,
+  .honor-title,
+  .honor-marquee {
+    animation: none;
+  }
+}

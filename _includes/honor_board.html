@@ -1,95 +1,185 @@
-<div class="honor-flyers" id="honorFlyers" aria-hidden="true">
-  <span class="honor-flyer" style="--top: 12%; --dur: 17s; --delay: -2s; --drift: 60px; --scale: 1.05;">★ 范成龙 · 模式识别与人工智能 2026</span>
-  <span class="honor-flyer honor-flyer--alt" style="--top: 26%; --dur: 22s; --delay: -9s; --drift: -70px; --scale: 0.9;">✦ 尹荣荣 · 计算机应用 2026</span>
-  <span class="honor-flyer" style="--top: 41%; --dur: 15s; --delay: -5s; --drift: 45px; --scale: 0.85; animation-direction: reverse;">◆ 视觉-触觉多模态学习</span>
-  <span class="honor-flyer honor-flyer--alt" style="--top: 56%; --dur: 19s; --delay: -13s; --drift: -55px; --scale: 1;">★ 3DGS 新视角合成</span>
-  <span class="honor-flyer" style="--top: 70%; --dur: 24s; --delay: -4s; --drift: 80px; --scale: 0.9;">✦ 成果光荣榜</span>
-  <span class="honor-flyer honor-flyer--alt" style="--top: 84%; --dur: 18s; --delay: -11s; --drift: -40px; --scale: 0.8; animation-direction: reverse;">◆ HTA-DTF</span>
-  <span class="honor-flyer honor-flyer--mini" style="--top: 8%; --dur: 14s; --delay: -7s; --drift: 30px;">★</span>
-  <span class="honor-flyer honor-flyer--mini" style="--top: 34%; --dur: 20s; --delay: -15s; --drift: -35px;">✦</span>
-  <span class="honor-flyer honor-flyer--mini" style="--top: 62%; --dur: 16s; --delay: -3s; --drift: 25px;">◆</span>
-  <span class="honor-flyer honor-flyer--mini" style="--top: 91%; --dur: 21s; --delay: -8s; --drift: -25px;">★</span>
+<!-- ============================================================
+     成果光荣榜（Honor Board）—— 独立可插拔模块
+     ------------------------------------------------------------
+     整块面板在屏幕上飞行；样式与脚本全部自带，不依赖 style.css。
+     移除方式（任选其一）：
+       1. 在 _config.yml 将 features.honor_board 设为 false；
+       2. 删除 index.html 中对应的 include 行。
+     随后可安全删除本文件、assets/css/honor_board.css 与 _data/honors.yml。
+     ============================================================ -->
+<link rel="stylesheet" href="{{ '/assets/css/honor_board.css?v=20261224f' | relative_url }}">
+
+<div class="honor-flight" id="honorFlight" hidden>
+  <section class="honor-board" id="honorBoard" aria-label="{{ site.data.honors.title }}">
+    <div class="honor-toolbar">
+      <span class="honor-toolbar-hint">鼠标悬停暂停飞行 · 可随时关闭</span>
+      <div class="honor-toolbar-actions">
+        <button type="button" class="honor-btn" id="honorPause" aria-pressed="false">暂停飞行</button>
+        <button type="button" class="honor-btn honor-btn--close" id="honorClose" aria-label="关闭成果光荣榜" title="关闭光荣榜">&times;</button>
+      </div>
+    </div>
+
+    <div class="honor-marquee" aria-hidden="true">
+      <div class="honor-marquee-track">
+        <span>{{ site.data.honors.marquee }}</span>
+        <span>{{ site.data.honors.marquee }}</span>
+      </div>
+    </div>
+
+    <div class="honor-board-inner">
+      <div class="honor-crown" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <path d="M8 20L18 30L32 12L46 30L56 20L50 48H14L8 20Z" fill="url(#honorGold)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="32" cy="12" r="4" fill="#fff3c4"/>
+          <circle cx="8" cy="20" r="3" fill="#fff3c4"/>
+          <circle cx="56" cy="20" r="3" fill="#fff3c4"/>
+          <path d="M14 52H50" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="honorGold" x1="8" y1="12" x2="56" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff4c2"/>
+              <stop offset="0.5" stop-color="#ffd166"/>
+              <stop offset="1" stop-color="#e89b2d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <span class="honor-eyebrow">{{ site.data.honors.title_en }}</span>
+      <h2 class="honor-title">{{ site.data.honors.title }}</h2>
+      <p class="honor-subtitle">{{ site.data.honors.subtitle }}</p>
+
+      <div class="honor-cards">
+        {% for h in site.data.honors.members %}
+        <article class="honor-card">
+          <div class="honor-card-shine" aria-hidden="true"></div>
+          <div class="honor-portrait-wrap">
+            <span class="honor-halo" aria-hidden="true"></span>
+            <img class="honor-portrait"
+                 src="{{ '/assets/images/members/' | append: h.photo | relative_url }}"
+                 alt="{{ h.name }} 照片"
+                 loading="lazy">
+            <span class="honor-medal" aria-hidden="true">★</span>
+          </div>
+          <div class="honor-card-info">
+            <div class="honor-card-top">
+              <span class="honor-award">✦ {{ h.award }}</span>
+              <span class="honor-role">{{ h.role }}</span>
+            </div>
+            <h3 class="honor-name">{{ h.name }}</h3>
+            <p class="honor-paper">《{{ h.title }}》</p>
+            <p class="honor-venue">{{ h.venue }} · {{ h.meta }}</p>
+            <div class="honor-tags">
+              {% for t in h.highlights %}<span class="honor-tag">{{ t }}</span>{% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
 </div>
 
-<section class="honor-board" aria-label="{{ site.data.honors.title }}">
-  <div class="honor-marquee" aria-hidden="true">
-    <div class="honor-marquee-track">
-      <span>{{ site.data.honors.marquee }}</span>
-      <span>{{ site.data.honors.marquee }}</span>
-    </div>
-  </div>
-
-  <div class="honor-board-inner">
-    <div class="honor-crown" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
-        <path d="M8 20L18 30L32 12L46 30L56 20L50 48H14L8 20Z" fill="url(#honorGold)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/>
-        <circle cx="32" cy="12" r="4" fill="#fff3c4"/>
-        <circle cx="8" cy="20" r="3" fill="#fff3c4"/>
-        <circle cx="56" cy="20" r="3" fill="#fff3c4"/>
-        <path d="M14 52H50" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>
-        <defs>
-          <linearGradient id="honorGold" x1="8" y1="12" x2="56" y2="48" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#fff4c2"/>
-            <stop offset="0.5" stop-color="#ffd166"/>
-            <stop offset="1" stop-color="#e89b2d"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
-
-    <span class="honor-eyebrow">{{ site.data.honors.title_en }}</span>
-    <h2 class="honor-title">{{ site.data.honors.title }}</h2>
-    <p class="honor-subtitle">{{ site.data.honors.subtitle }}</p>
-
-    <button type="button" class="honor-toggle" id="honorToggle" aria-pressed="true">关闭飞屏特效</button>
-
-    <div class="honor-cards">
-      {% for h in site.data.honors.members %}
-      <article class="honor-card">
-        <div class="honor-card-shine" aria-hidden="true"></div>
-        <div class="honor-portrait-wrap">
-          <span class="honor-halo" aria-hidden="true"></span>
-          <img class="honor-portrait"
-               src="{{ '/assets/images/members/' | append: h.photo | relative_url }}"
-               alt="{{ h.name }} 照片"
-               loading="lazy">
-          <span class="honor-medal" aria-hidden="true">★</span>
-        </div>
-        <div class="honor-card-info">
-          <div class="honor-card-top">
-            <span class="honor-award">✦ {{ h.award }}</span>
-            <span class="honor-role">{{ h.role }}</span>
-          </div>
-          <h3 class="honor-name">{{ h.name }}</h3>
-          <p class="honor-paper">《{{ h.title }}》</p>
-          <p class="honor-venue">{{ h.venue }} · {{ h.meta }}</p>
-          <div class="honor-tags">
-            {% for t in h.highlights %}<span class="honor-tag">{{ t }}</span>{% endfor %}
-          </div>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<button type="button" class="honor-restore" id="honorRestore" hidden>✦ 显示成果光荣榜</button>
 
 <script>
 (function () {
-  var key = 'honorFlyersOff';
-  var btn = document.getElementById('honorToggle');
-  var flyers = document.getElementById('honorFlyers');
-  if (!btn || !flyers) return;
-  var off = localStorage.getItem(key) === '1';
-  function apply() {
-    flyers.style.display = off ? 'none' : '';
-    btn.textContent = off ? '开启飞屏特效' : '关闭飞屏特效';
-    btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+  var flight = document.getElementById('honorFlight');
+  var board = document.getElementById('honorBoard');
+  var btnPause = document.getElementById('honorPause');
+  var btnClose = document.getElementById('honorClose');
+  var btnRestore = document.getElementById('honorRestore');
+  if (!flight || !board) return;
+
+  var key = 'honorBoardOff';
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var paused = reduced;
+  var hovering = false;
+  var x = 0, y = 0, vx = 82, vy = 56;
+  var last = 0, raf = null;
+  btnPause.hidden = reduced;
+  if (reduced) btnPause.textContent = '已暂停飞行';
+
+  function bounds() {
+    var w = flight.offsetWidth || 700;
+    var h = flight.offsetHeight || 400;
+    return {
+      maxX: Math.max(8, window.innerWidth - w - 8),
+      maxY: Math.max(8, window.innerHeight - h - 8)
+    };
   }
-  apply();
-  btn.addEventListener('click', function () {
-    off = !off;
-    localStorage.setItem(key, off ? '1' : '0');
-    apply();
+
+  function clamp() {
+    var b = bounds();
+    x = Math.min(Math.max(8, x), b.maxX);
+    y = Math.min(Math.max(8, y), b.maxY);
+  }
+
+  function render(t) {
+    var tilt = reduced ? 0 : Math.sin(t * 0.0009) * 3.2 + (vx > 0 ? 1.2 : -1.2);
+    var scale = reduced ? 1 : 1 + Math.sin(t * 0.0013) * 0.012;
+    flight.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' +
+      tilt.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+  }
+
+  function step(t) {
+    if (!last) last = t;
+    var dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (!paused && !hovering && !reduced) {
+      var b = bounds();
+      x += vx * dt;
+      y += vy * dt;
+      if (x <= 8) { x = 8; vx = Math.abs(vx); }
+      if (x >= b.maxX) { x = b.maxX; vx = -Math.abs(vx); }
+      if (y <= 8) { y = 8; vy = Math.abs(vy); }
+      if (y >= b.maxY) { y = b.maxY; vy = -Math.abs(vy); }
+    }
+    render(t);
+    raf = requestAnimationFrame(step);
+  }
+
+  function startLoop() {
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }
+
+  function stopLoop() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  function centerStart() {
+    var b = bounds();
+    x = Math.max(8, (window.innerWidth - (flight.offsetWidth || 700)) / 2);
+    y = Math.max(8, (window.innerHeight - (flight.offsetHeight || 400)) / 2);
+    clamp();
+    render(performance.now());
+  }
+
+  function setOff(state) {
+    flight.hidden = state;
+    btnRestore.hidden = !state;
+    try { localStorage.setItem(key, state ? '1' : '0'); } catch (e) {}
+    if (state) {
+      stopLoop();
+    } else {
+      centerStart();
+      startLoop();
+    }
+  }
+
+  var off = false;
+  try { off = localStorage.getItem(key) === '1'; } catch (e) {}
+
+  btnPause.addEventListener('click', function () {
+    paused = !paused;
+    btnPause.textContent = paused ? '继续飞行' : '暂停飞行';
+    btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
   });
+  btnClose.addEventListener('click', function () { setOff(true); });
+  btnRestore.addEventListener('click', function () { setOff(false); });
+  board.addEventListener('mouseenter', function () { hovering = true; });
+  board.addEventListener('mouseleave', function () { hovering = false; });
+  window.addEventListener('resize', function () { clamp(); render(performance.now()); });
+
+  setOff(off);
 })();
 </script>

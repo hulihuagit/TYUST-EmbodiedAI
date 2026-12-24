@@ -11,6 +11,7 @@
 #   tags                 关键词标签
 #   abstract_zh          中文摘要
 #   featured             是否标记为重点成果（可选）
+#   member_names         团队中文成员姓名（英文论文用于自动匹配成员卡片标识，可选）
 
 papers:
   - title_zh: "基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法"
@@ -64,6 +65,8 @@ papers:
       - "Zhihua Cui"
       - "Lihua Hu"
       - "Jianhua Hu"
+    member_names:
+      - "付明源"
     venue_zh: "Applied Soft Computing"
     venue_en: "Applied Soft Computing"
     year: 2026
