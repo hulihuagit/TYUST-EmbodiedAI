@@ -190,3 +190,14 @@ groups:
         research: "计算机视觉"
         emails:
           - "songyk12137@163.com"
+
+  - title: "本科生"
+    title_en: "Undergraduate Students"
+    members:
+      - name: "吕睿"
+        photo: "lvrui.jpg"
+        origin: "江苏徐州"
+        role: "2025级本科 · 电子信息工程"
+        research: "具身智能、事件相机"
+        emails:
+          - "robbieht32@gmail.com"

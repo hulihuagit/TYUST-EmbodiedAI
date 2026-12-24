@@ -33,22 +33,24 @@ TYUST-EmbodiedAI/
 ├── _data/
 │   ├── research.yml                # 研究方向 + 项目列表（首页与 research 页使用）
 │   ├── members.yml                 # 团队成员数据（分组、姓名、照片、籍贯、研究方向、邮箱、简介）
-│   └── publications.yml            # 发表成果数据（首页与成果页使用）
+│   ├── publications.yml            # 发表成果数据（首页与成果页使用）
+│   └── honors.yml                  # 成果光荣榜数据（首页使用）
 ├── _includes/
 │   ├── header.html                 # 页头：logo「具身智能研究中心」+ 导航（首页/成果/关于）
 │   ├── footer.html                 # 页脚：© 2026 具身智能研究中心
+│   ├── honor_board.html            # 成果光荣榜：金色荣誉卡片 + 全屏飞屏特效（可关闭）
 │   ├── members_section.html        # 团队成员区：一人一行（左图右文+右侧点赞）
 │   ├── member_likes.html           # 点赞按钮（只有红心，无文字、无数字）
 │   └── member_likes_assets.html    # 点赞模块 CSS+JS（普通飘心 / 张欢专属烟花特效）
 ├── _layouts/default.html           # 默认布局（CSS 链接带 ?v= 版本参数，见「踩坑」）
-├── index.html                      # 首页：hero + 数据概览 + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
+├── index.html                      # 首页：hero + 成果光荣榜 + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
 ├── about.html                      # 关于我们：简介、研究方向、团队成员、联系方式
 ├── publications.html               # 成果页：按年份分组的论文卡片
 ├── research.html                   # 研究方向总览
 ├── research/*.html                 # 各方向详情页
 ├── assets/
 │   ├── css/style.css               # 全站样式（含首页/成果页新版视觉与成员列表样式）
-│   ├── images/members/*.jpg        # 21 位成员照片（3:4 竖版，宽约 400px）
+│   ├── images/members/*.jpg        # 22 位成员照片（3:4 竖版，宽约 400px）
 │   └── papers/*.pdf                # 成果页可下载的论文 PDF
 ├── projects/                       # 项目介绍页（index.html）+（目前为空的数据/代码目录）
 │   ├── event_camera/UAV-Tracking-System/index.html
@@ -80,7 +82,7 @@ groups:
         special_like: true         # 可选：点击点赞时触发炫酷烟花特效（外观与他人一致）
 ```
 
-成员分组：教师 5 人（胡立华、余淼、姚晓玲、牛雪莹、崔红艳）、博士研究生 2 人（何永强、张欢）、硕士研究生 14 人（尹荣荣、石凯志、范成龙、白浪、付明源、闫智超、郝利刚、姚月云、李晨雪、高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤）。
+成员分组：教师 5 人（胡立华、余淼、姚晓玲、牛雪莹、崔红艳）、博士研究生 2 人（何永强、张欢）、硕士研究生 14 人（尹荣荣、石凯志、范成龙、白浪、付明源、闫智超、郝利刚、姚月云、李晨雪、高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤）、本科生 1 人（吕睿）。
 
 ### 研究方向与项目（`_data/research.yml`）
 - 方向：触觉感知 Tactile Sensing、姿态估计 Pose Estimation、事件相机 Event Camera
@@ -112,7 +114,7 @@ groups:
    - `fb69deb` 成员照片、5 位新成员、删除声望值、简化点赞按钮
    - `9408e16` 一人一行排版 + 3:4 照片 + 点赞点击后自动恢复 + CSS 版本参数
    - `ea8a88e` 付明源籍贯（经 GitHub API 提交）
-10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼（含飞书照片）；首页改为数据驱动的丰富版式（hero、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一，不区分中心成员加粗。
+10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼、本科生吕睿（含飞书照片）；首页改为数据驱动的丰富版式（hero、成果光荣榜、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一；首页新增 `_data/honors.yml` + `_includes/honor_board.html` 成果光荣榜（范成龙、尹荣荣，含全屏飞屏特效与开关）。
 
 ---
 
@@ -128,7 +130,7 @@ groups:
 
 ### 3. GitHub Pages 静态资源缓存
 - 修改 CSS 后访客可能仍用旧样式（照片撑爆卡片）。
-- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224d`，每次改样式记得更新版本号。
+- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224e`，每次改样式记得更新版本号。
 
 ### 4. 代理 / 网络
 - git 全局 proxy 配置的 `127.0.0.1:7890` 可能失效；Clash Verge 实际端口会变（曾为 `7897`）。
