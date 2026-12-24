@@ -1,22 +1,192 @@
-# 具身智能研究中心 Website
+# 具身智能研究中心 网站（TYUST-EmbodiedAI）
 
-具身智能研究中心网站
+基于 Jekyll + GitHub Pages 的静态网站，线上地址：
 
-## 本地运行
+- https://hulihuagit.github.io/TYUST-EmbodiedAI/
+- 仓库：`hulihuagit/TYUST-EmbodiedAI`（`main` 分支）
+- 相关独立仓库：`hulihuagit/TYUST-AncientArch`（古建方向，同技术栈，独立维护）
 
-```bash
-gem install bundler jekyll
-bundle exec jekyll serve
+> 网站原为「太原科技大学 具身智能实验室」，现已更名为「具身智能研究中心 / Embodied Intelligence Research Center」，是一个综合多家单位研究力量的开放性研究组织。
+> 页面上的「太原科技大学」「Taiyuan University of Science and Technology」「具身智能实验室」等文字已全部移除；仓库名、`baseurl`、GitHub URL 以及成员邮箱域名（如 `@tyust.edu.cn`）仍然保留。
+
+---
+
+## 一、当前任务 / 待办
+
+### 1. 「成果 Publications」页新增论文（待确认方案，尚未开始）
+- 目前 `publications.html` 只有占位符和一段注释模板，暂无真实论文。
+- 计划改为数据驱动：新增 `_data/publications.yml`，由 `publications.html` 模板渲染。
+- 待办：
+  - [ ] 确认论文数据字段与展示形式（标题/作者/期刊会议/年份/链接/缩略图/BibTeX 等）
+  - [ ] 新建 `_data/publications.yml` 并录入论文
+  - [ ] 重写 `publications.html` 的渲染模板与样式
+  - [ ] 可选：按年份/类型筛选、BibTeX 复制、代表论文高亮
+
+### 2. 其他后续
+- 成员信息与飞书汇总页保持同步：`_data/members.yml` + `assets/images/members/`
+- 项目代码目前全部隐藏（只保留介绍页与下载链接）；如要公开，把代码复制回 `projects/.../` 对应目录后提交即可
+- 如需重新启用「声望值」模块，数据字段与公式需另行设计（当前已整体移除）
+
+---
+
+## 二、目录结构与关键文件
+
+```
+TYUST-EmbodiedAI/
+├── _config.yml                     # 站点标题、description、url、baseurl、features 开关
+├── _data/
+│   ├── research.yml                # 研究方向 + 项目列表（首页与 research 页使用）
+│   └── members.yml                 # 团队成员数据（分组、姓名、照片、籍贯、研究方向、邮箱、简介）
+├── _includes/
+│   ├── header.html                 # 页头：logo「具身智能研究中心」+ 导航（首页/成果/关于）
+│   ├── footer.html                 # 页脚：© 2026 具身智能研究中心
+│   ├── members_section.html        # 团队成员区：一人一行（左图右文+右侧点赞）
+│   ├── member_likes.html           # 点赞按钮（只有红心，无文字、无数字）
+│   └── member_likes_assets.html    # 点赞模块 CSS+JS（普通飘心 / 张欢专属烟花特效）
+├── _layouts/default.html           # 默认布局（CSS 链接带 ?v= 版本参数，见「踩坑」）
+├── index.html                      # 首页：hero + 研究方向列表式展示（含项目）
+├── about.html                      # 关于我们：简介、研究方向、团队成员、联系方式
+├── publications.html               # 成果页（目前为占位）
+├── research.html                   # 研究方向总览
+├── research/*.html                 # 各方向详情页
+├── assets/
+│   ├── css/style.css               # 全站样式（含成员列表样式）
+│   └── images/members/*.jpg        # 20 位成员照片（3:4 竖版，宽约 400px）
+├── projects/                       # 项目介绍页（index.html）+（目前为空的数据/代码目录）
+│   ├── event_camera/UAV-Tracking-System/index.html
+│   └── tactile_sensing/{friction-detection,magnetic-sensor,mambavision-tactile}/index.html
+├── _site/                          # Jekyll 构建产物（已 gitignore，不要提交）
+└── .gitignore                      # _site/、*.exe、data/ 等
 ```
 
-## 部署
+### 模块开关（`_config.yml`）
+```yaml
+features:
+  member_likes: true   # 设为 false 可整体隐藏点赞模块（按钮、样式、脚本全部消失，无需删代码）
+```
 
-推送到 GitHub 仓库 `hulihuagit/TYUST-EmbodiedAI` 的 `main` 分支即可自动部署。
+### 团队成员数据字段（`_data/members.yml`）
+```yaml
+groups:
+  - title: "教师"
+    title_en: "Faculty"
+    members:
+      - name: "胡立华"
+        photo: "hulihua.jpg"       # 对应 assets/images/members/ 下的文件名
+        origin: "山西忻州"          # 籍贯（可选）
+        role: "教授 · 博士生导师"    # 职称/年级
+        research: "三维视觉、姿态估计、特征匹配"
+        emails:
+          - "hlh@tyust.edu.cn"
+        bio: "……"                  # 可选，折叠显示（「更多介绍」）
+        special_like: true         # 可选：点击点赞时触发炫酷烟花特效（外观与他人一致）
+```
 
-## 添加论文
+成员分组：教师 4 人（胡立华、姚晓玲、牛雪莹、崔红艳）、博士研究生 2 人（何永强、张欢）、硕士研究生 14 人（尹荣荣、石凯志、范成龙、白浪、付明源、闫智超、郝利刚、姚月云、李晨雪、高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤）。
 
-编辑 `publications.html`，参考模板添加论文条目。
+### 研究方向与项目（`_data/research.yml`）
+- 方向：触觉感知 Tactile Sensing、姿态估计 Pose Estimation、事件相机 Event Camera
+- 项目：`projects` 下每项包含 `name`、`url`、`homepage_description`
+  - 触觉感知：触觉摩擦检测、磁触觉传感器、MambaVision触觉识别
+  - 事件相机：无人机追踪系统
 
-## 添加项目
+---
 
-编辑 `_data/research.yml`，在对应方向的 `projects` 下添加项目信息。
+## 三、已完成内容（按时间线）
+
+1. **建站与部署**：Jekyll + GitHub Pages，配置 `baseurl: "/TYUST-EmbodiedAI"`，修正用户名拼写（`hulihuitgit` → `hulihuagit`），移除测试占位项目（test1/test2）和 `CrowdCounting-P2PNet-main`。
+2. **首页与导航**：移除导航栏「研究 Research」；首页改为列表式（方向名+描述+项目列表）。
+3. **项目页面**：
+   - 无人机追踪系统：上传项目代码 → 大文件放 GitHub Releases → 项目详情页（hero + 下载按钮）→ 按要求隐藏代码、只保留介绍页。
+   - 触觉感知三个项目（触觉摩擦检测、磁触觉传感器、MambaVision触觉识别）：代码按原始目录结构上传 → 后按要求全部隐藏，仅留项目介绍页与数据集下载链接。**项目作者姓名不在网站显示**。
+   - 数据集：触觉摩擦检测（Releases，23MB zip）、磁触觉传感器（Releases，115MB zip）、MambaVision（百度网盘，提取码见下）。
+4. **更名与去标识**：全站改为「具身智能研究中心 / Embodied Intelligence Research Center」，移除「太原科技大学」及英文相关文字。
+5. **团队成员模块**（关于页）：从飞书汇总页读取 20 位成员资料与照片，按教师/博士/硕士分组展示；后改为**统一一人一行、左图右文、3:4 竖版照片**（桌面 96×128、手机 72×96），点赞红心固定在行尾右侧。
+6. **点赞模块**：红心按钮（无文字、无数字）；普通成员点击后红心短暂变红并飘出小心心，约 0.5 秒自动恢复默认（无需二次点击取消）；**张欢**按钮外观与其他人完全一致，但点击触发全屏烟花/星形/心形粒子、Emoji 飘浮与光晕特效；点赞状态不再持久化保存。
+7. **声望值模块**：曾按「被引×10 + 浏览×1 + 点赞×3」做了一版，后按用户要求**整体删除**（模板、样式、脚本、`_data/prestige.yml` 均已移除）。
+8. **信息修正**：姚晓玲（山西忻州）、付明源（山东威海）；新增成员高蕾、龚晓杰、李佳慧、要嘉宁、宋宇坤；飞书里龚晓杰邮箱多了一个空格，已按 `gongxiaojie@tyust.edu.cn` 录入。
+9. **历史关键提交**（由旧到新）：
+   - `75ef184` 首页/导航/项目整理 + 无人机追踪系统（不含大文件）
+   - `69f0433` 项目页下载链接；`d77ee6c` 项目页 redesigned
+   - `2bc707c` 触觉感知两个项目；`23b2544`/`522bcbe`/`35aa676`/`990dab5` MambaVision 项目（目录结构对齐、数据集名称修正、恢复页面）
+   - `be87c9f`、`7340840` 隐藏项目代码
+   - `4c541fa` 更名 + 去 TYUST 标识 + 成员/点赞/声望值模块
+   - `fb69deb` 成员照片、5 位新成员、删除声望值、简化点赞按钮
+   - `9408e16` 一人一行排版 + 3:4 照片 + 点赞点击后自动恢复 + CSS 版本参数
+   - `ea8a88e` 付明源籍贯（经 GitHub API 提交）
+
+---
+
+## 四、踩过的坑与注意事项
+
+### 1. 大文件导致 push 失败
+- 152MB 的 `.exe` 和 6470 个 `data/` 图片文件曾进入 git 提交，导致 `git push` 超时 / HTTP 408。
+- 解决：`.gitignore` 加入 `*.exe`、`data/`；大文件放 **GitHub Releases**（单文件上限约 2GB）；若大文件已进历史，需要 `git reset --soft origin/main` 重新整理提交并 `git push --force`（重写历史清除大对象）。
+
+### 2. Liquid 无限递归
+- 在 HTML 注释里写了 `{% include members_section.html %}`，Liquid 仍会执行它导致 `SystemStackError: stack level too deep`。
+- 规则：**注释中不要写真实 Liquid 标签**。
+
+### 3. GitHub Pages 静态资源缓存
+- 修改 CSS 后访客可能仍用旧样式（照片撑爆卡片）。
+- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224b`，每次改样式记得更新版本号。
+
+### 4. 代理 / 网络
+- git 全局 proxy 配置的 `127.0.0.1:7890` 可能失效；Clash Verge 实际端口会变（曾为 `7897`）。
+- 可用：`git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push`
+- 代理未开时 `github.com` 直连会 reset，但 `api.github.com` 可能仍可直连：可用 GitHub API（Contents/Git Data API）提交改动；之后本地 `git fetch` + `git reset --hard origin/main` 同步（远端生成的 commit SHA 可能和本地不同，但 tree 内容一致）。
+
+### 5. 上传 Releases / 接口调用
+- 环境没有 `gh` CLI；用 `curl.exe` + GitHub REST API：
+  - 创建 release：`POST /repos/{owner}/{repo}/releases`
+  - 上传 asset：`POST https://uploads.github.com/repos/{owner}/{repo}/releases/{id}/assets?name=...`，`-H "Content-Type: application/octet-stream" --data-binary "@file"`
+- PowerShell 里 `curl` 是 `Invoke-WebRequest` 的别名，要写 `curl.exe`。
+
+### 6. 飞书资料获取
+- 飞书 wiki 需登录，`curl` 直接抓取会 401/跳登录页；让用户在浏览器登录后，用内置浏览器读取页面文本与图片。
+- 飞书文档图片（`internal-api-drive-stream` / `blob:`）在页面内 `fetch(..., {credentials:'include'})` 可拿到；曾用「注入 overlay 显示图片 → 浏览器截图 → PIL 裁剪并缩放」导出 20 张成员照片。
+
+### 7. 控制台中文乱码
+- PowerShell 输出中文通常乱码（GBK），是显示问题；文件本身是 UTF-8，正常。
+
+### 8. Jekyll 改动配置需重启
+- 修改 `_config.yml` 后 `jekyll serve` 不会热更新，需重启；修改其它文件会自动 regenerates。
+
+---
+
+## 五、常见操作
+
+```bash
+# 本地预览（自动热更新）
+bundle exec jekyll serve
+
+# 构建检查
+bundle exec jekyll build
+
+# 提交与推送（代理端口以实际为准，如 7897）
+git add -A && git commit -m "msg"
+git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push
+```
+
+- **新增/修改项目**：编辑 `_data/research.yml`，在对应方向的 `projects` 下加 `name`、`url`（形如 `/TYUST-EmbodiedAI/projects/<direction>/<slug>/`）、`homepage_description`；在 `projects/<direction>/<slug>/index.html` 写项目页（含 hero、按钮、简介等）。
+- **新增/修改成员**：编辑 `_data/members.yml`；照片放入 `assets/images/members/`，建议 3:4 竖版、宽约 400px、JPG。
+- **新增/修改研究方向**：编辑 `_data/research.yml` 的 `directions`。
+
+---
+
+## 六、下载资源记录（GitHub Releases / 网盘）
+
+| 项目 | 资源 | 大小 | 位置 |
+|------|------|------|------|
+| 无人机追踪系统 | UAV-Tracking-System.exe | 145MB | Releases tag `v1.0` |
+| 无人机追踪系统 | data.tar.gz | 428MB | Releases tag `v1.0` |
+| 触觉摩擦检测 | friction-detection-dataset.zip | 23MB | Releases tag `friction-detection-v1.0` |
+| 磁触觉传感器 | magnetic-sensor-raw-dataset.zip | 115MB | Releases tag `magnetic-sensor-v1.0` |
+| MambaVision触觉识别 | 数据集 | — | 百度网盘 https://pan.baidu.com/s/1h2CGqVUyBnSIP2jxkEkblA?pwd=f1k8 提取码 `f1k8` |
+
+下载前缀：`https://github.com/hulihuagit/TYUST-EmbodiedAI/releases/download/<tag>/<filename>`
+
+---
+
+## 七、安全提醒
+- 仓库内不要写入 GitHub token 等凭证；此前使用过的 token 已多次暴露，建议到 GitHub 设置中撤销并重新生成。
