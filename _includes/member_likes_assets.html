@@ -40,6 +40,14 @@
 }
 .like-btn.is-active .like-btn-icon { animation: like-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
 .like-btn.is-celebrating { animation: like-party 0.5s ease-in-out infinite; }
+/* 已发表论文学生：克制的香槟金点缀 */
+.like-btn.is-published-active {
+  color: #fff;
+  background: linear-gradient(135deg, #d9b56b, #b0843c);
+  border-color: #b0843c;
+  box-shadow: 0 3px 12px rgba(176, 132, 60, 0.35);
+}
+.like-btn.is-published-active .like-btn-icon { animation: like-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
 
 @keyframes like-pop {
   0% { transform: scale(1); }
@@ -66,6 +74,48 @@
   will-change: transform, opacity;
 }
 .like-float--big { font-size: 1.6rem; }
+.like-float--gold { color: #c8964e; font-size: 0.95rem; }
+
+/* 柔和光环与香槟金微粒 */
+.like-halo {
+  position: fixed;
+  z-index: 9999;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(201, 166, 93, 0.85);
+  box-shadow: 0 0 12px rgba(201, 166, 93, 0.35);
+  pointer-events: none;
+  animation: like-halo 0.75s ease-out forwards;
+}
+@keyframes like-halo {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+.like-spark {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  border-radius: 50%;
+  background: var(--c, #d9b56b);
+  box-shadow: 0 0 6px rgba(217, 181, 107, 0.55);
+  animation: like-spark 0.8s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+.like-spark--star {
+  background: transparent;
+  box-shadow: none;
+  color: var(--c, #d9b56b);
+  font-size: 0.8rem;
+  line-height: 1;
+  width: auto;
+  height: auto;
+}
+@keyframes like-spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1); }
+}
 @keyframes like-float-up {
   0% { opacity: 1; transform: translate(-50%, -50%) scale(var(--scale, 1)) rotate(0deg); }
   60% { opacity: 1; }
@@ -117,6 +167,52 @@
     spawnFloat(btn, '♥');
     setTimeout(function () { spawnFloat(btn, '♥'); }, 90);
     setTimeout(function () { spawnFloat(btn, '♥'); }, 170);
+  }
+
+  // ---- 已发表论文同学：香槟金光环 + 细微粒 + 两颗暖金心 ----
+  function publishedLikeEffect(btn) {
+    if (reduceMotion) {
+      spawnFloat(btn, '♥', 'like-float--gold');
+      return;
+    }
+    var rect = btn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var colors = ['#d9b56b', '#e8c98a', '#e0245e', '#c9a65d', '#f0d9a8'];
+
+    btn.classList.remove('is-published-active');
+    void btn.offsetWidth;
+    btn.classList.add('is-published-active');
+    setTimeout(function () { btn.classList.remove('is-published-active'); }, 620);
+
+    var halo = document.createElement('span');
+    halo.className = 'like-halo';
+    halo.style.left = cx + 'px';
+    halo.style.top = cy + 'px';
+    document.body.appendChild(halo);
+    setTimeout(function () { halo.remove(); }, 800);
+
+    for (var i = 0; i < 10; i++) {
+      (function (idx) {
+        var ang = (Math.PI * 2 * idx) / 10 + (Math.random() * 0.35 - 0.175);
+        var dist = 26 + Math.random() * 30;
+        var sp = document.createElement('span');
+        var star = idx % 3 === 0;
+        sp.className = 'like-spark' + (star ? ' like-spark--star' : '');
+        if (star) sp.textContent = '✦';
+        sp.style.left = cx + 'px';
+        sp.style.top = cy + 'px';
+        sp.style.setProperty('--tx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        sp.style.setProperty('--ty', (Math.sin(ang) * dist - 8).toFixed(1) + 'px');
+        sp.style.setProperty('--c', colors[idx % colors.length]);
+        sp.style.setProperty('--sz', (3 + Math.random() * 3).toFixed(1) + 'px');
+        document.body.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 850);
+      })(i);
+    }
+
+    spawnFloat(btn, '♥', 'like-float--gold');
+    setTimeout(function () { spawnFloat(btn, '♥', 'like-float--gold'); }, 130);
   }
 
   // ---- 指定人员（张欢）专属：全屏烟花 + Emoji + 光晕 ----
@@ -310,6 +406,8 @@
 
         if (btn.getAttribute('data-special') === 'true') {
           fancyLikeEffect(btn);
+        } else if (btn.getAttribute('data-published') === 'true') {
+          publishedLikeEffect(btn);
         } else {
           normalLikeEffect(btn);
         }

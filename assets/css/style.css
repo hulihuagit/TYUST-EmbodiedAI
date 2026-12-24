@@ -1309,8 +1309,7 @@ body {
 /* ============================================================
    团队成员身份标识（教师 / 已发表论文）
    ------------------------------------------------------------
-   克制、静态为主：教师为深金细边与深蓝金徽章，
-   有成果学生为金蓝竖线与浅金徽章（仅 hover 轻微流光）。
+   仅保留克制的细金边与左侧竖线，不额外显示文字徽章。
    数据由 _data/publications.yml 自动匹配。
    ============================================================ */
 .member-card--faculty,
@@ -1362,32 +1361,3 @@ body {
   opacity: 1;
 }
 
-.member-badge {
-  margin-left: auto;
-  display: inline-block;
-  align-self: center;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.12rem 0.55rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.member-badge--faculty {
-  color: #f5e3b8;
-  background: #1b3a6b;
-  border: 1px solid #c9a65d;
-}
-
-.member-badge--published {
-  color: #7a5a24;
-  background: #faf4e6;
-  border: 1px solid #e3cfa1;
-}
-
-@media (max-width: 768px) {
-  .member-badge {
-    margin-left: 0;
-  }
-}

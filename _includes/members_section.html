@@ -2,9 +2,9 @@
      团队成员 Team Members
      ------------------------------------------------------------
      数据在 _data/members.yml 中维护。
-     身份标识由 _data/publications.yml 自动生成：
-       - 教师组：深金细边 +「指导教师」徽章（更庄重）
-       - 有论文的学生：细金蓝竖线 +「已发表论文」徽章 + hover 轻微流光
+     卡片金边/竖线与有成果学生的点赞特效由 _data/publications.yml 自动匹配：
+       - 教师组：香槟金细边 + 深金竖线
+       - 有论文的学生：金蓝竖线 + 更精致的点赞特效
      本模块包含一个可独立开关的子模块（见 _config.yml 的 features）：
        - member_likes    点赞模块（普通特效 / 指定人员炫酷特效）
      如需整体移除团队成员模块，删除 about.html 中
@@ -30,6 +30,8 @@
       {% if published_names contains m.name %}{% assign has_pub = true %}{% endif %}
       {% assign card_modifier = "" %}
       {% if is_faculty %}{% assign card_modifier = " member-card--faculty" %}{% elsif has_pub %}{% assign card_modifier = " member-card--published" %}{% endif %}
+      {% assign pub_like = false %}
+      {% if has_pub and is_faculty == false %}{% assign pub_like = true %}{% endif %}
       <div class="member-card{{ card_modifier }}{% if m.special_like %} member-card--special{% endif %}" data-member="{{ m.name }}">
         {% if m.photo %}
         <img class="member-photo"
@@ -43,11 +45,6 @@
             <span class="member-name">{{ m.name }}</span>
             {% if m.role %}<span class="member-role">{{ m.role }}</span>{% endif %}
             {% if m.origin %}<span class="member-origin">{{ m.origin }}</span>{% endif %}
-            {% if is_faculty %}
-            <span class="member-badge member-badge--faculty" title="中心指导教师">指导教师</span>
-            {% elsif has_pub %}
-            <span class="member-badge member-badge--published" title="已发表学术论文">已发表论文</span>
-            {% endif %}
           </div>
           <p class="member-research"><span class="member-label">研究方向</span>{{ m.research }}</p>
           {% if m.emails and m.emails.size > 0 %}
@@ -65,7 +62,7 @@
         </div>
         <div class="member-actions">
           {% if site.features.member_likes %}
-            {% include member_likes.html name=m.name special=m.special_like %}
+            {% include member_likes.html name=m.name special=m.special_like published=pub_like %}
           {% endif %}
         </div>
       </div>

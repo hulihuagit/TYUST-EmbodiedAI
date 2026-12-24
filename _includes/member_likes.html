@@ -2,6 +2,7 @@
         class="like-btn"
         data-member="{{ include.name }}"
         data-special="{% if include.special %}true{% else %}false{% endif %}"
+        data-published="{% if include.published %}true{% else %}false{% endif %}"
         aria-label="为 {{ include.name }} 点赞">
   <span class="like-btn-icon" aria-hidden="true">♥</span>
 </button>

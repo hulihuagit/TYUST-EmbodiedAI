@@ -33,24 +33,21 @@ TYUST-EmbodiedAI/
 ├── _data/
 │   ├── research.yml                # 研究方向 + 项目列表（首页与 research 页使用）
 │   ├── members.yml                 # 团队成员数据（分组、姓名、照片、籍贯、研究方向、邮箱、简介）
-│   ├── publications.yml            # 发表成果数据（首页与成果页使用）
-│   └── honors.yml                  # 成果光荣榜数据（首页使用）
+│   └── publications.yml            # 发表成果数据（首页与成果页使用）
 ├── _includes/
 │   ├── header.html                 # 页头：logo「具身智能研究中心」+ 导航（首页/成果/关于）
 │   ├── footer.html                 # 页脚：© 2026 具身智能研究中心
-│   ├── honor_board.html            # 成果光荣榜：整块面板在屏幕上飞行（自带 CSS/JS，独立可移除）
-│   ├── members_section.html        # 团队成员区：一人一行（左图右文+身份徽章+右侧点赞）
+│   ├── members_section.html        # 团队成员区：一人一行（左图右文+细金边区分+右侧点赞）
 │   ├── member_likes.html           # 点赞按钮（只有红心，无文字、无数字）
-│   └── member_likes_assets.html    # 点赞模块 CSS+JS（普通飘心 / 张欢专属烟花特效）
+│   └── member_likes_assets.html    # 点赞模块 CSS+JS（普通飘心 / 已发表论文香槟金特效 / 张欢专属烟花）
 ├── _layouts/default.html           # 默认布局（CSS 链接带 ?v= 版本参数，见「踩坑」）
-├── index.html                      # 首页：hero + 成果光荣榜 + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
+├── index.html                      # 首页：hero + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
 ├── about.html                      # 关于我们：简介、研究方向、团队成员、联系方式
 ├── publications.html               # 成果页：按年份分组的论文卡片
 ├── research.html                   # 研究方向总览
 ├── research/*.html                 # 各方向详情页
 ├── assets/
-│   ├── css/style.css               # 全站样式（含首页/成果页新版视觉、成员列表与身份标识）
-│   ├── css/honor_board.css         # 光荣榜独立样式（仅由 honor_board.html 引入）
+│   ├── css/style.css               # 全站样式（含首页/成果页新版视觉、成员列表与细金边区分）
 │   ├── images/members/*.jpg        # 22 位成员照片（3:4 竖版，宽约 400px）
 │   └── papers/*.pdf                # 成果页可下载的论文 PDF
 ├── projects/                       # 项目介绍页（index.html）+（目前为空的数据/代码目录）
@@ -64,10 +61,7 @@ TYUST-EmbodiedAI/
 ```yaml
 features:
   member_likes: true   # 设为 false 可整体隐藏点赞模块（按钮、样式、脚本全部消失，无需删代码）
-  honor_board: true    # 设为 false 可整体去掉成果光荣榜（含独立 CSS/JS，不残留任何代码）
 ```
-
-> 光荣榜完全独立：HTML 在 `_includes/honor_board.html`，样式在 `assets/css/honor_board.css`，数据在 `_data/honors.yml`，不改动 `style.css`。日后不需要时，把 `features.honor_board` 设为 `false` 即可；也可以直接删除上述三个文件与 `index.html` 中的一行 include。
 
 ### 团队成员数据字段（`_data/members.yml`）
 ```yaml
@@ -118,7 +112,7 @@ groups:
    - `fb69deb` 成员照片、5 位新成员、删除声望值、简化点赞按钮
    - `9408e16` 一人一行排版 + 3:4 照片 + 点赞点击后自动恢复 + CSS 版本参数
    - `ea8a88e` 付明源籍贯（经 GitHub API 提交）
-10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼、本科生吕睿（含飞书照片）；首页改为数据驱动的丰富版式（hero、成果光荣榜、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一；首页新增 `_data/honors.yml` + `_includes/honor_board.html` 成果光荣榜（范成龙、尹荣荣）；成员卡片新增克制的身份标识（教师深金「指导教师」，有论文学生浅金「已发表论文」，由 `_data/publications.yml` 自动匹配）；光荣榜改为整块面板飞行，并独立为 `assets/css/honor_board.css` + `features.honor_board` 开关，便于日后一键移除。
+10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼、本科生吕睿（含飞书照片）；首页改为数据驱动的丰富版式（hero、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一；成员卡片按 `_data/publications.yml` 自动匹配，以克制的细金边/竖线区分教师与有成果学生，有成果学生另配香槟金点赞特效（曾尝试「成果光荣榜」飞屏模块，因过于浮夸已整体取消）。
 
 ---
 
@@ -134,7 +128,7 @@ groups:
 
 ### 3. GitHub Pages 静态资源缓存
 - 修改 CSS 后访客可能仍用旧样式（照片撑爆卡片）。
-- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224f`，每次改样式记得更新版本号。
+- 解决：`_layouts/default.html` 里 CSS 链接加版本号：`style.css?v=20261224g`，每次改样式记得更新版本号。
 
 ### 4. 代理 / 网络
 - git 全局 proxy 配置的 `127.0.0.1:7890` 可能失效；Clash Verge 实际端口会变（曾为 `7897`）。
