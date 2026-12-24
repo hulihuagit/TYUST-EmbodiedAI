@@ -1,0 +1,55 @@
+<!-- ============================================================
+     团队成员 Team Members
+     ------------------------------------------------------------
+     数据在 _data/members.yml 中维护。
+     本模块包含两个可独立开关的子模块（见 _config.yml 的 features）：
+       - member_likes    点赞模块（普通特效 / 指定人员炫酷特效）
+       - member_prestige 声望值模块
+     如需整体移除团队成员模块，删除 about.html 中
+     “include members_section.html” 一行即可。
+     ============================================================ -->
+<div class="section members-section">
+  <h2 class="section-title">团队成员 Team Members</h2>
+
+  {% for group in site.data.members.groups %}
+  <div class="members-group">
+    <h3 class="members-group-title">{{ group.title }} <span class="members-group-title-en">{{ group.title_en }}</span></h3>
+    <div class="member-grid">
+      {% for m in group.members %}
+      <div class="member-card{% if m.special_like %} member-card--special{% endif %}" data-member="{{ m.name }}">
+        <div class="member-head">
+          <span class="member-name">{{ m.name }}</span>
+          {% if m.role %}<span class="member-role">{{ m.role }}</span>{% endif %}
+        </div>
+        {% if m.origin %}<p class="member-origin">{{ m.origin }}</p>{% endif %}
+        <p class="member-research"><span class="member-label">研究方向</span>{{ m.research }}</p>
+        {% if m.emails and m.emails.size > 0 %}
+        <p class="member-emails">
+          <span class="member-label">邮箱</span>
+          {% for e in m.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+        </p>
+        {% endif %}
+        {% if m.bio %}
+        <details class="member-bio">
+          <summary>更多介绍</summary>
+          <p>{{ m.bio }}</p>
+        </details>
+        {% endif %}
+
+        <div class="member-actions">
+          {% if site.features.member_likes %}
+            {% include member_likes.html name=m.name special=m.special_like %}
+          {% endif %}
+          {% if site.features.member_prestige %}
+            {% include member_prestige.html member=m %}
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if site.features.member_likes %}{% include member_likes_assets.html %}{% endif %}
+{% if site.features.member_prestige %}{% include member_prestige_assets.html %}{% endif %}

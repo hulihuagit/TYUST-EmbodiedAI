@@ -1,0 +1,13 @@
+{% assign mname = include.member.name %}
+{% assign pdata = site.data.prestige.members[mname] %}
+{% assign p_cit = pdata.citations | default: 0 %}
+{% assign p_views = pdata.views | default: 0 %}
+<span class="prestige-badge"
+      data-member="{{ mname }}"
+      data-citations="{{ p_cit }}"
+      data-views="{{ p_views }}"
+      title="声望值：被引 {{ p_cit }} · 浏览 {{ p_views }} · 点赞 0">
+  <span class="prestige-icon" aria-hidden="true">🏅</span>
+  <span class="prestige-label">声望值</span>
+  <span class="prestige-score">--</span>
+</span>

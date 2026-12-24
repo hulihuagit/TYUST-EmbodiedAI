@@ -294,6 +294,134 @@ body {
   color: var(--text-light);
 }
 
+/* ===== 团队成员 Members ===== */
+.members-section {
+  margin-top: 3rem;
+}
+
+.members-group {
+  margin-bottom: 2rem;
+}
+
+.members-group-title {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin: 1.5rem 0 1rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--highlight);
+}
+
+.members-group-title-en {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-left: 0.3rem;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.member-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.member-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(26, 26, 46, 0.08);
+  border-color: #c9d3e6;
+}
+
+.member-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.member-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.member-role {
+  font-size: 0.78rem;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  white-space: nowrap;
+}
+
+.member-origin {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.member-research,
+.member-emails {
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.member-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: #eef3fb;
+  border-radius: 4px;
+  padding: 0 0.35rem;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+
+.member-emails a {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.member-emails a:hover {
+  text-decoration: underline;
+}
+
+.member-bio {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.member-bio summary {
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+
+.member-bio p {
+  margin-top: 0.5rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.member-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 768px) {
   .header-container {
     flex-wrap: wrap;

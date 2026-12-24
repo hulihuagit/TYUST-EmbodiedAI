@@ -1,6 +1,6 @@
-title: TYUST-EmbodiedAI
-description: "Embodied Intelligence Lab - 太原科技大学 具身智能实验室"
-url: "https://tyust-embodiedai.github.io"
+title: 具身智能研究中心
+description: "Embodied Intelligence Research Center - 具身智能研究中心"
+url: "https://hulihuagit.github.io"
 baseurl: "/TYUST-EmbodiedAI"
 
 markdown: kramdown
@@ -16,3 +16,8 @@ defaults:
       layout: default
 
 lang: zh-CN
+
+# 功能模块开关（设为 false 即可快速隐藏/移除对应模块，不用删代码）
+features:
+  member_likes: true
+  member_prestige: true

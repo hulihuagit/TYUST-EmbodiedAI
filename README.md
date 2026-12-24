@@ -1,6 +1,6 @@
-# TYUST-EmbodiedAI Lab Website
+# 具身智能研究中心 Website
 
-太原科技大学 具身智能实验室网站
+具身智能研究中心网站
 
 ## 本地运行
 
@@ -11,7 +11,7 @@ bundle exec jekyll serve
 
 ## 部署
 
-推送到 GitHub 仓库 `TYUST-EmbodiedAI.github.io` 即可自动部署。
+推送到 GitHub 仓库 `hulihuagit/TYUST-EmbodiedAI` 的 `main` 分支即可自动部署。
 
 ## 添加论文
 

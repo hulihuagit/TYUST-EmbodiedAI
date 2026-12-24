@@ -1,0 +1,121 @@
+<!-- ============================================================
+     声望值模块资源（CSS + JS）
+     如需整体移除声望值模块：把 _config.yml 中 features.member_prestige 改为 false
+     ============================================================ -->
+<style>
+.prestige-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff7e0, #ffe9b8);
+  border: 1px solid #f0cf86;
+  color: #8a5a00;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: help;
+  user-select: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.prestige-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(240, 180, 0, 0.25);
+}
+.prestige-score { font-weight: 800; }
+.prestige-badge.prestige--senior {
+  background: linear-gradient(135deg, #e8f3ff, #c9e2ff);
+  border-color: #9cc7f5;
+  color: #135a9c;
+}
+.prestige-badge.prestige--master {
+  background: linear-gradient(135deg, #f3e8ff, #dcc8ff);
+  border-color: #c09bf0;
+  color: #5a2a9c;
+}
+.prestige-badge.prestige--legend {
+  background: linear-gradient(90deg, #ffd700, #ff9a00, #ff2d75, #7b61ff, #4cc9f0, #ffd700);
+  background-size: 300% 100%;
+  border-color: #ffcf33;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  animation: prestige-rainbow 4s linear infinite;
+}
+@keyframes prestige-rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+</style>
+
+<div id="prestige-config"
+     data-w-citations="{{ site.data.prestige.weights.citations }}"
+     data-w-views="{{ site.data.prestige.weights.views }}"
+     data-w-likes="{{ site.data.prestige.weights.likes }}"
+     hidden></div>
+
+<script>
+(function () {
+  var cfgEl = document.getElementById('prestige-config');
+  if (!cfgEl) return;
+
+  var W = {
+    citations: parseFloat(cfgEl.getAttribute('data-w-citations')) || 0,
+    views: parseFloat(cfgEl.getAttribute('data-w-views')) || 0,
+    likes: parseFloat(cfgEl.getAttribute('data-w-likes')) || 0
+  };
+
+  var LIKES_KEY = 'embodied-member-likes-v1';
+  var VIEWS_KEY = 'embodied-member-views-v1';
+
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var badges = document.querySelectorAll('.prestige-badge');
+  if (!badges.length) return;
+
+  // 每次打开页面，为每位成员记一次浏览
+  var views = read(VIEWS_KEY);
+  Array.prototype.forEach.call(badges, function (b) {
+    var n = b.getAttribute('data-member');
+    views[n] = (views[n] || 0) + 1;
+  });
+  write(VIEWS_KEY, views);
+
+  function render() {
+    var views = read(VIEWS_KEY);
+    var likes = read(LIKES_KEY);
+
+    Array.prototype.forEach.call(badges, function (b) {
+      var name = b.getAttribute('data-member');
+      var cit = parseFloat(b.getAttribute('data-citations')) || 0;
+      var v = (parseFloat(b.getAttribute('data-views')) || 0) + (views[name] || 0);
+      var lk = (likes[name] && likes[name].count) || 0;
+      var score = Math.round(cit * W.citations + v * W.views + lk * W.likes);
+
+      var scoreEl = b.querySelector('.prestige-score');
+      if (scoreEl) scoreEl.textContent = String(score);
+      b.title = '声望值：被引 ' + cit + ' · 浏览 ' + v + ' · 点赞 ' + lk;
+
+      b.classList.remove('prestige--senior', 'prestige--master', 'prestige--legend');
+      if (score >= 300) b.classList.add('prestige--legend');
+      else if (score >= 100) b.classList.add('prestige--master');
+      else if (score >= 30) b.classList.add('prestige--senior');
+    });
+  }
+
+  render();
+
+  // 点赞状态变化后刷新声望值
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.like-btn')) {
+      setTimeout(render, 0);
+    }
+  });
+})();
+</script>

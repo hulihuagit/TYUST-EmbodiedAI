@@ -1,0 +1,389 @@
+<!-- ============================================================
+     点赞模块资源（CSS + JS）
+     如需整体移除点赞模块：把 _config.yml 中 features.member_likes 改为 false
+     ============================================================ -->
+<style>
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #e0245e;
+  background: #fff5f7;
+  border: 1px solid #ffd0da;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s, box-shadow 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.like-btn:hover {
+  background: #ffe9ef;
+  box-shadow: 0 2px 10px rgba(224, 36, 94, 0.18);
+  transform: translateY(-1px);
+}
+.like-btn:active { transform: scale(0.96); }
+.like-btn-icon { display: inline-block; transition: transform 0.2s ease; }
+.like-btn.is-liked {
+  color: #fff;
+  background: linear-gradient(135deg, #ff7a9c, #e0245e);
+  border-color: #e0245e;
+  box-shadow: 0 3px 12px rgba(224, 36, 94, 0.35);
+}
+.like-btn.is-liked .like-btn-icon { animation: like-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.like-btn.is-bumping .like-btn-count { animation: like-bump 0.35s ease; }
+
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.6) rotate(-12deg); }
+  100% { transform: scale(1); }
+}
+@keyframes like-bump {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-4px) scale(1.15); }
+  100% { transform: translateY(0); }
+}
+
+/* 指定人员（张欢）专属炫酷按钮 */
+.like-btn--special {
+  color: #fff;
+  background: linear-gradient(90deg, #ff2d75, #ff9a00, #ffe600, #3ddc97, #4cc9f0, #7b61ff, #ff2d75);
+  background-size: 300% 100%;
+  border: none;
+  font-weight: 700;
+  animation: like-rainbow 3s linear infinite;
+  box-shadow: 0 0 12px rgba(255, 45, 117, 0.55), 0 0 24px rgba(123, 97, 255, 0.35);
+}
+.like-btn--special:hover {
+  box-shadow: 0 0 18px rgba(255, 45, 117, 0.75), 0 0 36px rgba(123, 97, 255, 0.5);
+}
+.like-btn--special.is-liked {
+  color: #fff;
+  background: linear-gradient(90deg, #ff2d75, #ff9a00, #ffe600, #3ddc97, #4cc9f0, #7b61ff, #ff2d75);
+  background-size: 300% 100%;
+  box-shadow: 0 0 22px rgba(255, 45, 117, 0.85), 0 0 44px rgba(123, 97, 255, 0.6), 0 0 60px rgba(255, 230, 0, 0.35);
+}
+.like-btn--special.is-celebrating {
+  animation: like-rainbow 1s linear infinite, like-party 0.5s ease-in-out infinite;
+}
+@keyframes like-rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+@keyframes like-party {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.12) rotate(-4deg); }
+  75% { transform: scale(1.12) rotate(4deg); }
+}
+
+/* 漂浮小心心 / Emoji */
+.like-float {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  color: #e0245e;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: like-float-up 1s ease-out forwards;
+  will-change: transform, opacity;
+}
+.like-float--big { font-size: 1.6rem; }
+@keyframes like-float-up {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(var(--scale, 1)) rotate(0deg); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 90px)) scale(calc(var(--scale, 1) * 1.2)) rotate(var(--rot, 0deg)); }
+}
+
+/* 全屏烟花与光晕 */
+.like-fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+.like-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+  animation: like-flash-fade 0.7s ease-out forwards;
+}
+@keyframes like-flash-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'embodied-member-likes-v1';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function applyState(btn, state) {
+    var liked = !!(state && state.liked);
+    var count = (state && typeof state.count === 'number') ? state.count : 0;
+    btn.classList.toggle('is-liked', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var countEl = btn.querySelector('.like-btn-count');
+    if (countEl) countEl.textContent = String(count);
+  }
+
+  function bump(btn) {
+    btn.classList.remove('is-bumping');
+    void btn.offsetWidth;
+    btn.classList.add('is-bumping');
+    setTimeout(function () { btn.classList.remove('is-bumping'); }, 400);
+  }
+
+  // ---- 普通点赞：漂浮小心心 ----
+  function spawnFloat(btn, text, extraClass) {
+    if (reduceMotion) return;
+    var rect = btn.getBoundingClientRect();
+    var el = document.createElement('span');
+    el.className = 'like-float' + (extraClass ? ' ' + extraClass : '');
+    el.textContent = text;
+    el.style.left = (rect.left + rect.width / 2 + (Math.random() * 36 - 18)) + 'px';
+    el.style.top = (rect.top + rect.height / 2) + 'px';
+    el.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
+    el.style.setProperty('--scale', (0.8 + Math.random() * 0.6).toFixed(2));
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1100);
+  }
+
+  function normalLikeEffect(btn) {
+    spawnFloat(btn, '♥');
+    setTimeout(function () { spawnFloat(btn, '♥'); }, 90);
+    setTimeout(function () { spawnFloat(btn, '♥'); }, 170);
+  }
+
+  // ---- 指定人员（张欢）专属：全屏烟花 + Emoji + 光晕 ----
+  var palette = ['#ff2d75', '#ff9a00', '#ffe600', '#3ddc97', '#4cc9f0', '#7b61ff', '#ff6bd6', '#ffffff'];
+
+  function fancyLikeEffect(btn) {
+    if (reduceMotion) {
+      spawnFloat(btn, '✨', 'like-float--big');
+      return;
+    }
+
+    // 屏幕光晕闪烁
+    var flash = document.createElement('div');
+    flash.className = 'like-flash';
+    document.body.appendChild(flash);
+    setTimeout(function () { flash.remove(); }, 750);
+
+    // 按钮庆祝动画
+    btn.classList.remove('is-celebrating');
+    void btn.offsetWidth;
+    btn.classList.add('is-celebrating');
+    setTimeout(function () { btn.classList.remove('is-celebrating'); }, 1900);
+
+    // 漂浮 Emoji
+    var emojis = ['✨', '🌟', '💖', '🎉', '🔥', '⭐'];
+    for (var i = 0; i < 12; i++) {
+      (function (idx) {
+        setTimeout(function () {
+          spawnFloat(btn, emojis[idx % emojis.length], 'like-float--big');
+        }, idx * 70);
+      })(i);
+    }
+
+    // 全屏烟花 Canvas
+    var canvas = document.createElement('canvas');
+    canvas.className = 'like-fx-canvas';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    var rect = btn.getBoundingClientRect();
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    var ox = rect.left + rect.width / 2;
+    var oy = rect.top + rect.height / 2;
+
+    var particles = [];
+    var start = performance.now();
+
+    var bursts = [
+      { t: 0, x: ox, y: oy, n: 110, p: 14 },
+      { t: 180, x: W * 0.18, y: H * 0.28, n: 70, p: 12 },
+      { t: 330, x: W * 0.82, y: H * 0.24, n: 70, p: 12 },
+      { t: 480, x: W * 0.5, y: H * 0.16, n: 90, p: 13 },
+      { t: 650, x: W * 0.28, y: H * 0.6, n: 60, p: 11 },
+      { t: 800, x: W * 0.72, y: H * 0.62, n: 60, p: 11 },
+      { t: 980, x: W * 0.5, y: H * 0.35, n: 80, p: 12 }
+    ];
+    var nextBurst = 0;
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function addBurst(x, y, n, power) {
+      for (var i = 0; i < n; i++) {
+        var ang = rand(0, Math.PI * 2);
+        var spd = rand(1.5, power);
+        particles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: rand(2.5, 7),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: ['circle', 'star', 'heart', 'spark'][Math.floor(Math.random() * 4)],
+          life: 1,
+          decay: rand(0.008, 0.018),
+          rot: rand(0, Math.PI * 2),
+          vr: rand(-0.25, 0.25),
+          gravity: rand(0.04, 0.09),
+          drag: rand(0.975, 0.992)
+        });
+      }
+    }
+
+    function drawStar(x, y, r, rot) {
+      ctx.beginPath();
+      for (var i = 0; i < 5; i++) {
+        var a1 = rot + (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        var a2 = a1 + Math.PI / 5;
+        ctx.lineTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r);
+        ctx.lineTo(x + Math.cos(a2) * r * 0.45, y + Math.sin(a2) * r * 0.45);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawHeart(x, y, s, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s * 1.1, -s * 0.35, -s * 0.45, -s * 1.05, 0, -s * 0.42);
+      ctx.bezierCurveTo(s * 0.45, -s * 1.05, s * 1.1, -s * 0.35, 0, s * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSpark(x, y, s, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+      ctx.moveTo(0, -s); ctx.lineTo(0, s);
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.lineWidth = Math.max(1, s * 0.35);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawParticle(p) {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.shape === 'star') {
+        drawStar(p.x, p.y, p.size, p.rot);
+      } else if (p.shape === 'heart') {
+        drawHeart(p.x, p.y, p.size * 0.75, p.rot);
+      } else {
+        drawSpark(p.x, p.y, p.size * 0.9, p.rot);
+      }
+    }
+
+    function frame(now) {
+      var elapsed = now - start;
+
+      // 透明拖尾效果
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'lighter';
+
+      while (nextBurst < bursts.length && elapsed >= bursts[nextBurst].t) {
+        var b = bursts[nextBurst++];
+        addBurst(b.x, b.y, b.n, b.p);
+      }
+
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        drawParticle(p);
+      }
+      ctx.globalAlpha = 1;
+
+      if ((particles.length > 0 || nextBurst < bursts.length) && elapsed < 6000) {
+        requestAnimationFrame(frame);
+      } else {
+        canvas.remove();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function init() {
+    var state = loadState();
+    var btns = document.querySelectorAll('.like-btn');
+    Array.prototype.forEach.call(btns, function (btn) {
+      var name = btn.getAttribute('data-member');
+      applyState(btn, state[name]);
+      btn.addEventListener('click', function () {
+        var st = loadState();
+        var cur = st[name] || { liked: false, count: 0 };
+        if (cur.liked) {
+          cur.liked = false;
+          cur.count = Math.max(0, (cur.count || 0) - 1);
+        } else {
+          cur.liked = true;
+          cur.count = (cur.count || 0) + 1;
+          bump(btn);
+          if (btn.getAttribute('data-special') === 'true') {
+            fancyLikeEffect(btn);
+          } else {
+            normalLikeEffect(btn);
+          }
+        }
+        st[name] = cur;
+        saveState(st);
+        applyState(btn, cur);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
