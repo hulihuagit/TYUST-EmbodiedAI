@@ -3,11 +3,6 @@ layout: default
 title: 首页
 ---
 
-{% assign total_members = 0 %}
-{% for group in site.data.members.groups %}
-  {% assign total_members = total_members | plus: group.members.size %}
-{% endfor %}
-
 <!-- Hero -->
 <section class="home-hero">
   <div class="home-hero-content">
@@ -124,7 +119,8 @@ title: 首页
   </div>
 
   <div class="home-pub-grid">
-    {% for p in site.data.publications.papers limit: 3 %}
+    {% assign home_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
+    {% for p in home_papers limit: 3 %}
     <article class="home-pub-card">
       <div class="home-pub-meta">
         <span class="pub-venue-badge">{{ p.venue_zh }}</span>
@@ -151,7 +147,7 @@ title: 首页
   <div>
     <span class="section-eyebrow">JOIN &amp; COLLABORATE</span>
     <h2>欢迎交流与合作</h2>
-    <p>中心现有 {{ total_members }} 位成员，诚邀对具身智能、视觉感知与三维重建感兴趣的同学和同行加入与交流。</p>
+    <p>诚邀对具身智能、视觉感知与三维重建感兴趣的同行加入与交流。</p>
   </div>
   <a class="hero-btn hero-btn--solid" href="{{ '/about' | relative_url }}">了解团队成员与联系方式</a>
 </section>
