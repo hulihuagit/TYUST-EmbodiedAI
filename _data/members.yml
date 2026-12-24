@@ -1,19 +1,20 @@
 # 团队成员数据
 # 字段说明：
 #   name        姓名（必填）
+#   photo       照片文件名（放在 assets/images/members/ 下）
 #   role        职称 / 年级（如：教授 · 博士生导师、2024级硕士）
 #   origin      籍贯（可选）
 #   research    研究方向
 #   emails      电子邮箱列表（可选）
 #   bio         详细介绍（可选，折叠显示）
-#   special_like 是否使用超炫酷点赞特效（可选，true）
-#   prestige    声望值模块使用的数据（可选）：citations（被引数）、views（点击/浏览数）
+#   special_like 点击点赞时是否使用超炫酷特效（可选，true；按钮外观与其他人一致）
 
 groups:
   - title: "教师"
     title_en: "Faculty"
     members:
       - name: "胡立华"
+        photo: "hulihua.jpg"
         origin: "山西忻州"
         role: "教授 · 博士生导师"
         research: "三维视觉、姿态估计、特征匹配"
@@ -22,12 +23,15 @@ groups:
         bio: "主要从事计算机视觉、机器学习、视觉大数据及机器视觉检测研究，聚焦摄像机标定、图像特征提取、古建筑三维重建与深度学习视觉应用。主持国家自然科学基金面上、青年项目3项，承担省部级及企业委托项目10余项，参与国家重点研发计划、国家“863”子课题等10余项。围绕古建筑数字化保护与三维重建理论及应用，提出了一系列古建筑特征匹配、单幅图像景深估计、视觉字典生成与自动标注方法，设计并开发了面向古建数字化保护的三维重建系统。以第一或通讯作者发表30篇，出版专著1部，获授权发明专利6项。主讲《计算机视觉》《机器学习》《三维视觉》等课程，累计培养硕博研究生40余人。"
 
       - name: "姚晓玲"
+        photo: "yaoxiaoling.jpg"
+        origin: "山西忻州"
         role: "讲师 · 硕士生导师"
         research: "机器视觉、古建筑三维重建"
         emails:
           - "2025026@tyust.edu.cn"
 
       - name: "牛雪莹"
+        photo: "niuxueying.jpg"
         origin: "山西灵石"
         role: "讲师 · 硕士生导师"
         research: "多视图聚类与古建筑数字化保护"
@@ -35,6 +39,7 @@ groups:
           - "xueyingniu@tyust.edu.cn"
 
       - name: "崔红艳"
+        photo: "cuihongyan.jpg"
         origin: "山西运城"
         role: "讲师 · 2024级博士"
         research: "计算机视觉、事件相机频率检测"
@@ -45,6 +50,7 @@ groups:
     title_en: "PhD Students"
     members:
       - name: "何永强"
+        photo: "heyongqiang.jpg"
         origin: "山西原平"
         role: "2025级博士"
         research: "具身智能、三维环境导航"
@@ -53,6 +59,7 @@ groups:
           - "yongqiang20220824@gmail.com"
 
       - name: "张欢"
+        photo: "zhanghuan.jpg"
         origin: "山西忻州"
         role: "2026级博士"
         research: "具身智能、机器视觉"
@@ -64,6 +71,7 @@ groups:
     title_en: "Master Students"
     members:
       - name: "尹荣荣"
+        photo: "yinrongrong.jpg"
         origin: "山西晋中"
         role: "2024级硕士"
         research: "计算机视觉"
@@ -71,6 +79,7 @@ groups:
           - "s202420211047@stu.tyust.edu.cn"
 
       - name: "石凯志"
+        photo: "shikaizhi.jpg"
         origin: "山西忻州"
         role: "2024级硕士"
         research: "具身智能触觉感知"
@@ -78,6 +87,7 @@ groups:
           - "taiylaok@163.com"
 
       - name: "范成龙"
+        photo: "fanchenglong.jpg"
         origin: "河南洛阳"
         role: "2024级硕士"
         research: "视觉–触觉多模态感知与融合"
@@ -85,6 +95,7 @@ groups:
           - "s202420110933@stu.tyust.edu.cn"
 
       - name: "白浪"
+        photo: "bailang.jpg"
         origin: "山西运城"
         role: "2024级硕士"
         research: "具身智能触觉感知"
@@ -92,12 +103,14 @@ groups:
           - "1367261675@qq.com"
 
       - name: "付明源"
+        photo: "fumingyuan.jpg"
         role: "2024级硕士"
         research: "三维点云配准与多目标优化"
         emails:
           - "s202420111353@stu.tyust.edu.cn"
 
       - name: "闫智超"
+        photo: "yanzhichao.jpg"
         origin: "山西太原"
         role: "2025级硕士"
         research: "基于事件相机的单目标跟踪"
@@ -105,6 +118,7 @@ groups:
           - "3039716734@qq.com"
 
       - name: "郝利刚"
+        photo: "haoligang.jpg"
         origin: "山西大同"
         role: "2025级硕士"
         research: "计算机视觉"
@@ -112,6 +126,7 @@ groups:
           - "2025914424@qq.com"
 
       - name: "姚月云"
+        photo: "yaoyueyun.jpg"
         origin: "河北张家口"
         role: "2025级硕士"
         research: "计算机视觉"
@@ -119,8 +134,49 @@ groups:
           - "yaoyueyun@tyust.edu.cn"
 
       - name: "李晨雪"
+        photo: "lichenxue.jpg"
         origin: "山西长治"
         role: "2025级硕士"
         research: "计算机视觉"
         emails:
           - "lichenxue@tyust.edu.cn"
+
+      - name: "高蕾"
+        photo: "gaolei.jpg"
+        origin: "山西临汾"
+        role: "2025级硕士"
+        research: "计算机视觉"
+        emails:
+          - "gl252626@163.com"
+
+      - name: "龚晓杰"
+        photo: "gongxiaojie.jpg"
+        origin: "山西大同"
+        role: "2026级硕士"
+        research: "视觉-触觉感知"
+        emails:
+          - "gongxiaojie@tyust.edu.cn"
+
+      - name: "李佳慧"
+        photo: "lijiahui.jpg"
+        origin: "山西长治"
+        role: "2026级硕士"
+        research: "计算机视觉"
+        emails:
+          - "1620700059@qq.com"
+
+      - name: "要嘉宁"
+        photo: "yaojianing.jpg"
+        origin: "山西太原"
+        role: "2026级硕士"
+        research: "足式机器人（机器狗）轨迹规划"
+        emails:
+          - "1405316559@qq.com"
+
+      - name: "宋宇坤"
+        photo: "songyukun.jpg"
+        origin: "山西太原"
+        role: "2026级硕士"
+        research: "计算机视觉"
+        emails:
+          - "songyk12137@163.com"

@@ -341,6 +341,28 @@ body {
   border-color: #c9d3e6;
 }
 
+.member-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.member-photo {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f2f4f8;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .member-head {
   display: flex;
   align-items: baseline;

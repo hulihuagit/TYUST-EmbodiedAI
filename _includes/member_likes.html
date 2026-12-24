@@ -1,10 +1,8 @@
 <button type="button"
-        class="like-btn{% if include.special %} like-btn--special{% endif %}"
+        class="like-btn"
         data-member="{{ include.name }}"
         data-special="{% if include.special %}true{% else %}false{% endif %}"
         aria-label="为 {{ include.name }} 点赞"
         aria-pressed="false">
   <span class="like-btn-icon" aria-hidden="true">♥</span>
-  <span class="like-btn-label">点赞</span>
-  <span class="like-btn-count">0</span>
 </button>
