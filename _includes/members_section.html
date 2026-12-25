@@ -2,9 +2,9 @@
      团队成员 Team Members
      ------------------------------------------------------------
      数据在 _data/members.yml 中维护。
-     卡片金边/竖线与有成果学生的点赞特效由 _data/publications.yml 自动匹配：
+     教师卡片金边/竖线与有成果学生的点赞特效由 _data/publications.yml 自动匹配：
        - 教师组：香槟金细边 + 深金竖线
-       - 有论文的学生：金蓝竖线 + 更精致的点赞特效
+       - 有论文的学生：仅保留更精致的点赞特效，卡片无特殊边框
      本模块包含一个可独立开关的子模块（见 _config.yml 的 features）：
        - member_likes    点赞模块（普通特效 / 指定人员炫酷特效）
      如需整体移除团队成员模块，删除 about.html 中
@@ -29,7 +29,7 @@
       {% assign has_pub = false %}
       {% if published_names contains m.name %}{% assign has_pub = true %}{% endif %}
       {% assign card_modifier = "" %}
-      {% if is_faculty %}{% assign card_modifier = " member-card--faculty" %}{% elsif has_pub %}{% assign card_modifier = " member-card--published" %}{% endif %}
+      {% if is_faculty %}{% assign card_modifier = " member-card--faculty" %}{% endif %}
       {% assign pub_like = false %}
       {% if has_pub and is_faculty == false %}{% assign pub_like = true %}{% endif %}
       <div class="member-card{{ card_modifier }}{% if m.special_like %} member-card--special{% endif %}" data-member="{{ m.name }}">

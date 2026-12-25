@@ -1370,58 +1370,27 @@ body {
 }
 
 /* ============================================================
-   团队成员身份标识（教师 / 已发表论文）
+   团队成员身份标识（教师）
    ------------------------------------------------------------
-   仅保留克制的细金边与左侧竖线，不额外显示文字徽章。
-   数据由 _data/publications.yml 自动匹配。
+   仅教师卡片保留克制的细金边与左侧竖线，不额外显示文字徽章；
+   学生卡片统一为普通边框，有成果学生仅保留点赞特效。
    ============================================================ */
-.member-card--faculty,
-.member-card--published {
+.member-card--faculty {
   position: relative;
   overflow: hidden;
-}
-
-.member-card--faculty {
   border-color: #dcc79a;
   background: linear-gradient(90deg, #fffdf8 0%, #fff 30%);
 }
 
-.member-card--faculty::before,
-.member-card--published::before {
+.member-card--faculty::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
   width: 3px;
-  pointer-events: none;
-}
-
-.member-card--faculty::before {
   background: #b58d46;
-}
-
-.member-card--published::before {
-  background: linear-gradient(180deg, #c9a65d, #1b4f8a);
-}
-
-.member-card--published::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(201, 166, 93, 0.10), transparent);
-  transform: skewX(-20deg);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s, left 0.55s ease;
-}
-
-.member-card--published:hover::after {
-  left: 120%;
-  opacity: 1;
 }
 
 /* ============================================================
