@@ -88,21 +88,26 @@ title: 首页
       </div>
       <p class="direction-desc">{{ dir.description_zh }}</p>
       {% if dir.projects and dir.projects.size > 0 %}
+      {% assign has_media = false %}
+      {% for project in dir.projects %}{% if project.media %}{% assign has_media = true %}{% endif %}{% endfor %}
       <div class="direction-projects">
         <div class="direction-projects-label">代表项目</div>
-        {% for project in dir.projects %}
-        <div class="direction-project-row{% if project.media %} direction-project-row--media{% endif %}">
-          <a class="direction-project" href="{{ project.url }}" target="_blank" rel="noopener">
+        <div class="direction-projects-grid{% if has_media %} direction-projects-grid--media{% endif %}">
+          {% for project in dir.projects %}
+          <a class="direction-project" style="grid-row: {{ forloop.index0 | plus: 1 }}; grid-column: 1;"
+             href="{{ project.url }}" target="_blank" rel="noopener">
             <span class="project-arrow">&#9656;</span>
             <span class="project-text">
               <strong>{{ project.name }}</strong>
               <small>{{ project.homepage_description }}</small>
             </span>
           </a>
+          {% endfor %}
+          {% for project in dir.projects %}
           {% if project.media %}
-          <div class="direction-media-group{% if project.media.size > 1 %} direction-media-group--stack{% endif %}">
+          <div class="direction-media-group" style="grid-row: {{ forloop.index0 | plus: 1 }} / span 2; grid-column: 2;">
             {% for m in project.media %}
-            <figure class="direction-media{% if m.compact %} direction-media--compact{% endif %}">
+            <figure class="direction-media{% if m.compact %} direction-media--compact{% endif %}{% if m.small %} direction-media--small{% endif %}">
               {% if m.type == "image" %}
               <img src="{{ m.src }}" alt="{{ m.caption | default: project.name }}" loading="lazy">
               {% else %}
@@ -119,8 +124,8 @@ title: 首页
             {% endfor %}
           </div>
           {% endif %}
+          {% endfor %}
         </div>
-        {% endfor %}
       </div>
       {% endif %}
     </div>

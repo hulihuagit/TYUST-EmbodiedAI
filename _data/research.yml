@@ -6,6 +6,7 @@
 #       caption: "展示说明（可选，不填则不显示图注）"
 #       portrait: true  （竖屏素材，按原始比例显示，不裁切）
 #       compact: true   （小尺寸配图，按自然比例显示）
+#       small: true     （更小的配图，用于多图堆叠或紧凑视频）
 # 不配置 media 的项目只显示文字；无代表项目的方向不写 projects 字段。
 directions:
   - title_en: "Tactile Sensing"
@@ -30,10 +31,10 @@ directions:
         media:
           - type: "image"
             src: "/TYUST-EmbodiedAI/assets/images/tactile-vision-input.png"
-            compact: true
+            small: true
           - type: "image"
             src: "/TYUST-EmbodiedAI/assets/images/tactile-query.png"
-            compact: true
+            small: true
 
   - title_en: "Dynamic Vision"
     title_zh: "动态视觉"
@@ -47,12 +48,12 @@ directions:
           - type: "video"
             src: "/TYUST-EmbodiedAI/assets/videos/uav-tracking.mp4"
             caption: "无人机追踪系统演示 · 事件相机视角"
-            compact: true
+            small: true
 
   - title_en: "Pose Estimation"
     title_zh: "姿态估计"
     description_en: "Object and human pose estimation for robotic manipulation."
-    description_zh: "研究无 CAD 模板的物体六自由度位姿与尺寸估计、人体运动姿态分析。"
+    description_zh: "研究物体六自由度位姿与尺寸估计、人体运动姿态分析。"
 
   - title_en: "Motion Planning"
     title_zh: "运动规划"

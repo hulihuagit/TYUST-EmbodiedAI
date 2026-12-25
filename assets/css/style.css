@@ -834,20 +834,28 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* 带展示媒体的代表项目：文字在左，视频/图片在右 */
-.direction-project-row + .direction-project-row {
-  margin-top: 0.2rem;
-}
-
-.direction-project-row--media {
+/* 代表项目：文字行等高排布，媒体固定在右侧对应行，保证上下间隔均匀 */
+.direction-projects-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 1.2rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.6rem;
 }
 
-.direction-project-row--media .direction-project {
-  padding-top: 0.25rem;
+.direction-projects-grid--media {
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 1.2rem;
+  grid-auto-rows: 82px;
+  row-gap: 0.7rem;
+  align-items: center;
+}
+
+.direction-projects-grid--media .direction-project {
+  align-self: center;
+  padding: 0.25rem 0.6rem;
+}
+
+.direction-projects-grid--media .direction-media-group {
+  align-self: center;
 }
 
 .direction-project {
@@ -909,6 +917,10 @@ body {
   background: var(--surface);
 }
 
+.direction-media--small {
+  width: 130px;
+}
+
 .direction-media video,
 .direction-media img {
   display: block;
@@ -944,9 +956,16 @@ body {
     padding: 1.4rem 1.2rem;
   }
 
-  .direction-project-row--media {
+  .direction-projects-grid--media {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-auto-rows: auto;
+    row-gap: 0.8rem;
+  }
+
+  .direction-projects-grid--media .direction-project,
+  .direction-projects-grid--media .direction-media-group {
+    grid-row: auto !important;
+    grid-column: 1 !important;
   }
 
   .direction-media-group {
