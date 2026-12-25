@@ -102,6 +102,14 @@ papers:
 # 一、科研项目（按起始年份倒序）
 # ---------------------------------------------------------------------------
 projects:
+  - owner: "牛雪莹"
+    title: "面向古建筑图像特征匹配的流形解耦多视图聚类分析"
+    fund: "山西省自然科学基金青年项目"
+    grant: "202603021220554"
+    period: "2026.12–2029.12"
+    year: 2026
+    role: "负责人"
+
   # 按项目起始年份倒序排列；未注明起止时间的项目排在最后（year 留空，页面显示 —）
   - owner: "胡立华"
     title: "面向古建三维重建的图像特征网格聚类和匹配方法研究"
@@ -111,7 +119,7 @@ projects:
     year: 2023
     role: "主持"
 
-  - owner: "姚晓玲"
+  - owner: "姚晓玲、牛雪莹"
     title: "面向天体光谱大数据分析的属性分组加权离群检测研究"
     fund: "国家自然科学基金面上项目"
     grant: "62172293"
@@ -150,13 +158,6 @@ projects:
     year: 2019
     role: "本校负责人"
 
-  - owner: "胡立华"
-    title: "校博士启动基金"
-    fund: "校博士启动基金"
-    grant: "20162009"
-    period: "2016.1–2018.12"
-    year: 2016
-    role: "主持"
 
   - owner: "胡立华"
     title: "面向大型机械装备逆向工程的多目视觉测量方法研究"
@@ -190,10 +191,6 @@ projects:
     year: 2006
     role: "参与"
 
-  - owner: "胡立华"
-    title: "校青年基金"
-    fund: "校青年基金"
-    role: "主持"
 
   - owner: "余淼"
     title: "基于受限齐次 posiforms 表达的图割并行及分布式计算研究"
@@ -222,6 +219,29 @@ projects:
 # 二、教师学术论文（按年份倒序）
 # ---------------------------------------------------------------------------
 faculty_papers:
+  # 牛雪莹 — 2026
+  - owner: "牛雪莹"
+    year: 2026
+    authors: "牛雪莹; 赵晓杰; 张继福"
+    title: "隐子空间引导的不完整多视图图补全与聚类"
+    venue: "吉林大学学报(理学版)"
+    venue_zh: "吉林大学学报(理学版)"
+    detail: "64(5): 1119–1128"
+    doi: "10.13413/j.cnki.jdxblxb.2025271"
+    doi_url: "https://doi.org/10.13413/j.cnki.jdxblxb.2025271"
+    pdf: "assets/papers/LatentSubspace-IMVC-2026.pdf"
+
+  - owner: "牛雪莹"
+    year: 2026
+    authors: "曹佳雯; 牛雪莹; 张继福"
+    title: "基于可靠点扩散的多视图聚类"
+    venue: "计算机应用（网络首发）"
+    venue_zh: "计算机应用（网络首发）"
+    detail: "2026-10-27"
+    doi: "10.11772/j.issn.1001-9081.2026050555"
+    url: "https://link.cnki.net/urlid/51.1307.TP.20261026.1505.012"
+    pdf: "assets/papers/ReliableDiffusion-MVC-2026.pdf"
+
   # 姚晓玲
   - owner: "姚晓玲"
     year: 2025
@@ -229,7 +249,6 @@ faculty_papers:
     title: "LrpcSIDE: Unsupervised Depth Estimation Powered by Left-Right Point Cloud Consistency"
     venue: "IEEE Transactions on Instrumentation and Measurement"
     detail: "74: 1–11"
-    note: "唯一第一作者"
 
   - owner: "姚晓玲"
     year: 2024
@@ -237,7 +256,6 @@ faculty_papers:
     title: "Unsupervised Single Image-Based Depth Estimation Powered by Coplanarity-Driven Disparity Derivation"
     venue: "Engineering Applications of Artificial Intelligence"
     detail: "138: 109432"
-    note: "唯一第一作者"
 
   - owner: "姚晓玲"
     year: 2024
@@ -245,7 +263,6 @@ faculty_papers:
     title: "Reconstructing the Local Structures of Chinese Ancient Architecture Using Unsupervised Depth Estimation"
     venue: "Heritage Science"
     detail: "12(1): 1–13"
-    note: "共同第一作者"
 
   - owner: "姚晓玲"
     year: 2022
@@ -253,7 +270,6 @@ faculty_papers:
     title: "Combining Intrinsic Dimension and Local Tangent Space for Manifold Spectral Clustering Image Segmentation"
     venue: "Soft Computing"
     detail: "26(18): 9557–9572"
-    note: "唯一第一作者"
 
   - owner: "姚晓玲"
     year: 2020
@@ -297,7 +313,6 @@ faculty_papers:
     title: "Progressive pose attention transfer for person image generation"
     venue: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
     detail: "Long Beach, California, United States"
-    note: "CCF-A 类会议"
 
   - owner: "余淼"
     year: 2017
@@ -305,7 +320,6 @@ faculty_papers:
     title: "Dynamic Graph Cuts in Parallel"
     venue: "IEEE Transactions on Image Processing"
     detail: "26(8): 3775–3788"
-    note: "CCF-A 类期刊"
 
   - owner: "余淼"
     year: 2016
@@ -313,7 +327,6 @@ faculty_papers:
     title: "Dynamic Parallel and Distributed Graph Cuts"
     venue: "IEEE Transactions on Image Processing"
     detail: "25(12): 5511–5525"
-    note: "CCF-A 类期刊"
 
   # 胡立华 — 2023
   - owner: "胡立华"
@@ -363,7 +376,6 @@ faculty_papers:
     title: "基于动态拓展的特征匹配方法"
     venue: "计算机工程与设计"
     detail: "43(03): 778–785"
-    note: "DOI: 10.16208/j.issn1000-7024.2022.03.025"
 
   - owner: "胡立华"
     year: 2022
@@ -500,7 +512,6 @@ faculty_papers:
     title: "Accurate and efficient ground to-aerial model alignment"
     venue: "Pattern Recognition"
     detail: "76(4): 288–302"
-    note: "SCI"
 
   - owner: "胡立华"
     year: 2018
@@ -530,7 +541,6 @@ faculty_papers:
     title: "Energy-based multi-view piecewise planar stereo"
     venue: "Science China"
     detail: "(03): 32–49"
-    note: "SCI"
 
   - owner: "胡立华"
     year: 2017
@@ -582,7 +592,6 @@ faculty_papers:
     title: "Singular points in the optical center distribution of P3P solutions"
     venue: "Mathematical Problems in Engineering"
     detail: "2015"
-    note: "SCI"
 
   - owner: "胡立华"
     year: 2015

@@ -1791,10 +1791,6 @@ body {
   line-height: 1.55;
 }
 
-.paper-note {
-  color: #7a5a24;
-}
-
 .paper-side {
   flex-shrink: 0;
   display: flex;
@@ -1910,6 +1906,107 @@ body {
 
 .output-section--latest {
   margin-bottom: 3.8rem;
+}
+
+/* ---------- 最新成果滑窗 ---------- */
+.carousel-controls {
+  flex-shrink: 0;
+  align-self: flex-end;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.carousel-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #d7e4f7;
+  background: #f2f6fc;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 2px 2px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.95rem;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cdd8e8;
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+
+.carousel-dot:hover {
+  background: #9db6da;
+}
+
+.carousel-dot.is-active {
+  width: 22px;
+  background: var(--highlight);
+}
+
+.carousel.is-searching .carousel-track {
+  display: block;
+  transform: none !important;
+}
+
+.output-section--latest.is-searching .carousel-controls,
+.carousel.is-searching .carousel-dots {
+  display: none;
+}
+
+.carousel.is-searching .carousel-slide + .carousel-slide {
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .output-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- 关于页成员与风采之间的分割线 ---------- */
+.about-divider {
+  height: 1px;
+  margin: 3rem 0 0;
+  border: none;
+  background: linear-gradient(90deg, transparent, #cfd6e2 6%, #cfd6e2 94%, transparent);
 }
 
 /* ---------- 学生风采（关于页：喜报式荣誉墙，暖红鎏金） ---------- */

@@ -13,6 +13,12 @@ title: 科研成果
 {% for p in latest_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
 {% for p in faculty_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
 {% assign all_papers = all_papers | sort: "year" | reverse %}
+{% assign latest_year = all_papers.first.year %}
+{% assign student_latest = site.data.publications.papers | where: "year", latest_year | sort: "home_priority" | reverse %}
+{% assign faculty_latest = site.data.publications.faculty_papers | where: "year", latest_year %}
+{% assign latest_papers = "" | split: "," %}
+{% for p in student_latest %}{% assign latest_papers = latest_papers | push: p %}{% endfor %}
+{% for p in faculty_latest %}{% assign latest_papers = latest_papers | push: p %}{% endfor %}
 
 <section class="page-hero">
   <span class="page-eyebrow">RESEARCH OUTPUT</span>
@@ -37,71 +43,88 @@ title: 科研成果
   <a href="#software"><span class="output-nav-num">04</span> 软著 <small>Software</small></a>
 </nav>
 
-<!-- 最新成果推送 -->
+<!-- 最新成果推送（滑窗：最新一年教师与学生论文） -->
 <section id="latest" class="output-section output-section--latest">
   <header class="output-heading">
     <div class="output-heading-main">
-      <span class="output-index output-index--latest">NEW</span>
+      <span class="output-index output-index--latest">{{ latest_year }}</span>
       <div>
         <h2>最新成果推送 <span class="output-heading-en">Latest Research</span></h2>
-        <p>中心成员近期发表或在线发表的学术论文</p>
+        <p>{{ latest_year }} 年中心教师与同学发表的学术论文</p>
       </div>
+    </div>
+    <div class="carousel-controls" aria-label="切换最新成果">
+      <button type="button" class="carousel-btn" data-dir="-1" aria-label="上一条">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="carousel-btn" data-dir="1" aria-label="下一条">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
   </header>
 
-  <div class="pub-cards">
-    {% for p in latest_papers %}
-    <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
-      <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
-      <div class="pub-card-body">
-        <div class="pub-card-top">
-          <span class="pub-venue-badge">{{ p.venue_zh }}</span>
-          {% if p.featured %}<span class="pub-latest-badge">最新成果</span>{% endif %}
-          {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
-        </div>
+  <div class="carousel" id="latestCarousel">
+    <div class="carousel-track">
+      {% for p in latest_papers %}
+      <div class="carousel-slide">
+        <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
+          <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          <div class="pub-card-body">
+            <div class="pub-card-top">
+              <span class="pub-venue-badge">{{ p.venue_zh | default: p.venue }}</span>
+              {% if p.owner %}<span class="pub-latest-badge">{{ p.owner }}</span>{% endif %}
+              {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
+            </div>
 
-        <h4 class="pub-title-zh">{{ p.title_zh }}</h4>
-        {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
+            <h4 class="pub-title-zh">{{ p.title_zh | default: p.title }}</h4>
+            {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
 
-        <p class="pub-authors">{{ p.authors | join: ", " }}</p>
+            <p class="pub-authors">{% if p.authors.first %}{{ p.authors | join: ", " }}{% else %}{{ p.authors }}{% endif %}</p>
 
-        <p class="pub-venue-line">
-          <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
-        </p>
+            <p class="pub-venue-line">
+              <em>{{ p.venue_en | default: p.venue }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.detail %}, {{ p.detail }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
+            </p>
 
-        {% if p.tags and p.tags.size > 0 %}
-        <div class="pub-tags">
-          {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
-        </div>
-        {% endif %}
+            {% if p.tags and p.tags.size > 0 %}
+            <div class="pub-tags">
+              {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+            </div>
+            {% endif %}
 
-        {% if p.abstract_zh or p.abstract_en %}
-        <details class="pub-abstract">
-          <summary>查看摘要 Abstract</summary>
-          {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
-          {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
-        </details>
-        {% endif %}
+            {% if p.abstract_zh or p.abstract_en %}
+            <details class="pub-abstract">
+              <summary>查看摘要 Abstract</summary>
+              {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
+              {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
+            </details>
+            {% endif %}
 
-        <div class="pub-actions">
-          {% if p.pdf %}
-          <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
-            <span class="btn-icon">&#128196;</span> 下载 PDF
-          </a>
-          {% endif %}
-          {% if p.doi_url %}
-          <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
-            DOI: {{ p.doi }}
-          </a>
-          {% elsif p.url %}
-          <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
-            官方链接 <span class="btn-arrow">&#8599;</span>
-          </a>
-          {% endif %}
-        </div>
+            <div class="pub-actions">
+              {% if p.pdf %}
+              <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
+                <span class="btn-icon">&#128196;</span> 下载 PDF
+              </a>
+              {% endif %}
+              {% if p.doi_url %}
+              <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
+                DOI: {{ p.doi }}
+              </a>
+              {% elsif p.url %}
+              <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
+                官方链接 <span class="btn-arrow">&#8599;</span>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
       </div>
-    </article>
-    {% endfor %}
+      {% endfor %}
+    </div>
+    <div class="carousel-dots" aria-label="成果切换指示">
+      {% for p in latest_papers %}
+      <button type="button" class="carousel-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="第 {{ forloop.index }} 条"></button>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
@@ -135,9 +158,8 @@ title: 科研成果
             {% if p.venue_en %}<em>{{ p.venue_en }}</em>{% elsif p.venue %}<em>{{ p.venue }}</em>{% endif %}
             {% if p.volume %}, {{ p.volume }}{% endif %}
             {% if p.pages %}, {{ p.pages }}{% endif %}
-            {% if p.detail %}, {{ p.detail }}{% endif %}
-            {% if p.note %}<span class="paper-note">（{{ p.note }}）</span>{% endif %}
-          </p>
+          {% if p.detail %}, {{ p.detail }}{% endif %}
+        </p>
         </div>
         <div class="paper-side">
           {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
@@ -208,7 +230,7 @@ title: 科研成果
     <div class="ach-list">
       {% for item in projects %}
       <article class="ach-row ach-row--project">
-        <div class="ach-year">{% if item.year %}{{ item.year }}{% else %}—{% endif %}</div>
+        <div class="ach-year">{% if item.year %}{{ item.year }}{% endif %}</div>
         <div class="ach-row-body">
           <h4 class="ach-title">{{ item.title }}</h4>
           <p class="ach-meta">
@@ -273,9 +295,47 @@ title: 科研成果
   var clearBtn = document.getElementById('outputSearchClear');
   var statusEl = document.getElementById('outputSearchStatus');
   var latest = document.getElementById('latest');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#latest .pub-card'));
+  var carousel = document.getElementById('latestCarousel');
+  var track = carousel.querySelector('.carousel-track');
+  var slides = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-slide'));
+  var dots = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-dot'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('.output-section:not(#latest)'));
-  var allSections = [latest].concat(sections);
+  var current = 0;
+
+  // 最新成果滑窗
+  function showSlide(i) {
+    if (!slides.length) return;
+    current = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function (d, idx) {
+      d.classList.toggle('is-active', idx === current);
+      d.setAttribute('aria-current', idx === current ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.carousel-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      showSlide(current + Number(btn.getAttribute('data-dir')));
+    });
+  });
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () { showSlide(Number(d.getAttribute('data-index'))); });
+  });
+
+  // 触摸滑动
+  var touchStartX = null;
+  carousel.addEventListener('touchstart', function (e) {
+    if (carousel.classList.contains('is-searching')) return;
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  carousel.addEventListener('touchend', function (e) {
+    if (touchStartX === null || carousel.classList.contains('is-searching')) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 40) showSlide(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  showSlide(0);
 
   // 折叠 / 展开
   Array.prototype.forEach.call(document.querySelectorAll('.output-toggle'), function (btn) {
@@ -293,7 +353,10 @@ title: 科研成果
   }
 
   function resetSearch() {
-    cards.forEach(function (c) { c.classList.remove('is-hidden'); });
+    slides.forEach(function (s) { s.classList.remove('is-hidden'); });
+    carousel.classList.remove('is-searching');
+    latest.classList.remove('is-searching');
+    showSlide(0);
     sections.forEach(function (s) {
       s.classList.remove('is-hidden', 'is-search-open');
       getRows(s).forEach(function (r) { r.classList.remove('is-hidden'); });
@@ -314,12 +377,14 @@ title: 科研成果
     var terms = q.split(/\s+/).filter(Boolean);
     var total = 0;
 
-    // 最新成果卡片
+    // 最新成果滑窗（搜索时展开为静态列表）
+    carousel.classList.add('is-searching');
+    latest.classList.add('is-searching');
     var cardHits = 0;
-    cards.forEach(function (c) {
-      var text = c.textContent.toLowerCase();
+    slides.forEach(function (s) {
+      var text = s.textContent.toLowerCase();
       var hit = terms.every(function (t) { return text.indexOf(t) !== -1; });
-      c.classList.toggle('is-hidden', !hit);
+      s.classList.toggle('is-hidden', !hit);
       if (hit) { cardHits++; total++; }
     });
     latest.classList.toggle('is-hidden', cardHits === 0);
