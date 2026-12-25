@@ -1,12 +1,12 @@
 <!-- ============================================================
-     学生风采 Student Spotlight（光荣榜式展示，克制版）
+     学生风采 Student Spotlight（关于页：喜报式荣誉墙）
      ------------------------------------------------------------
      数据由 _data/publications.yml 的 papers 与 _data/members.yml 自动匹配：
        照片取自 members.yml，论文与链接取自 papers。
      移除方式：
        1. 在 _config.yml 将 features.student_spotlight 设为 false；
        2. 或删除 about.html 中的 include 行。
-     设计：仅保留深蓝酒红底 + 细金边 + 静态金环头像与星标，无飞屏与循环动画。
+     设计：暖红鎏金喜报底 + 金边卡片 + 3:4 竖版照片（不裁脸）+ 静态星标，无飞屏与循环动画。
      ============================================================ -->
 {% if site.features.student_spotlight %}
 {% assign spotlight_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
@@ -14,7 +14,7 @@
   <div class="spotlight-board-head">
     <span class="spotlight-board-eyebrow">STUDENT SPOTLIGHT</span>
     <h2 class="spotlight-board-title" id="spotlightTitle">学生风采</h2>
-    <p class="spotlight-board-sub">祝贺中心学生在学术论文方面取得成果</p>
+    <p class="spotlight-board-sub">热烈祝贺中心学生在学术论文方面取得新成果</p>
   </div>
 
   <div class="spotlight-honors">
@@ -31,7 +31,7 @@
         <img class="spotlight-honor-portrait"
              src="{{ '/assets/images/members/' | append: m.photo | relative_url }}"
              alt="{{ p.owner }} 照片"
-             width="88" height="88"
+             width="285" height="400"
              loading="lazy">
         {% endif %}
         <span class="spotlight-honor-star" aria-hidden="true">★</span>

@@ -1009,20 +1009,83 @@ body {
   color: rgba(255, 255, 255, 0.84);
 }
 
-.page-hero-meta {
-  margin-top: 1.1rem;
+/* 成果页搜索 */
+.output-search {
+  margin-top: 1.25rem;
   display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 560px;
+  padding: 0.3rem 0.4rem 0.3rem 0.95rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #fff;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 
-.meta-pill {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.25rem 0.8rem;
+.output-search:focus-within {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.output-search-icon {
+  display: inline-flex;
+  color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.output-search-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 0.35rem 0;
+}
+
+.output-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.output-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.output-search-clear {
+  flex-shrink: 0;
+  border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+
+.output-search-clear:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.output-search-status {
+  min-height: 1.2em;
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.output-search-status.is-empty {
+  color: #ffe1e6;
+}
+
+.is-hidden {
+  display: none !important;
 }
 
 .pub-section {
@@ -1414,17 +1477,6 @@ body {
   letter-spacing: 0.02em;
 }
 
-.output-nav em {
-  font-style: normal;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: #eef3fb;
-  border-radius: 999px;
-  padding: 0.05rem 0.45rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .output-section {
   margin-bottom: 3.6rem;
   scroll-margin-top: 138px;
@@ -1476,15 +1528,50 @@ body {
   margin: 0;
 }
 
-.output-count {
+/* 折叠按钮 */
+.output-toggle {
   flex-shrink: 0;
-  font-size: 0.8rem;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.78rem;
+  font-family: inherit;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent);
-  background: #eaf1fb;
+  background: #f2f6fc;
   border: 1px solid #d7e4f7;
   border-radius: 999px;
-  padding: 0.25rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.output-toggle:hover,
+.output-toggle:focus-visible {
+  background: #e5effb;
+  border-color: #b9d0ef;
+}
+
+.output-toggle-icon {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.output-section.is-collapsed .output-heading {
+  margin-bottom: 0;
+}
+
+.output-section.is-collapsed .output-body {
+  display: none;
+}
+
+.output-section.is-collapsed .output-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.output-section.is-search-open .output-body {
+  display: block;
 }
 
 .output-group {
@@ -1576,14 +1663,18 @@ body {
   white-space: nowrap;
 }
 
-.ach-kind {
-  display: inline-block;
-  font-size: 0.68rem;
-  color: #7a5a24;
-  background: #faf4e6;
-  border: 1px solid #e3cfa1;
-  border-radius: 5px;
-  padding: 0.08rem 0.45rem;
+.ach-year {
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+  background: #eef3fb;
+  border-radius: 6px;
+  padding: 0.22rem 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .ach-row-body {
@@ -1760,6 +1851,11 @@ body {
     padding: 0.85rem 0.95rem;
   }
 
+  .ach-year {
+    width: auto;
+    padding: 0.15rem 0.55rem;
+  }
+
   .ach-row-side {
     width: auto;
     flex-direction: row;
@@ -1816,24 +1912,49 @@ body {
   margin-bottom: 3.8rem;
 }
 
-/* ---------- 学生风采（关于页：光荣榜式展示，克制版） ---------- */
+/* ---------- 学生风采（关于页：喜报式荣誉墙，暖红鎏金） ---------- */
 .spotlight-board {
   position: relative;
   margin-top: 3.2rem;
-  padding: 2rem 2rem 2.2rem;
+  padding: 2.2rem 2rem 2.3rem;
   border-radius: 18px;
   background:
-    radial-gradient(circle at 12% 14%, rgba(201, 166, 93, 0.16), transparent 44%),
-    radial-gradient(circle at 88% 86%, rgba(233, 69, 96, 0.16), transparent 48%),
-    linear-gradient(135deg, #141b36 0%, #1b2a52 52%, #3a2030 100%);
-  border: 1px solid rgba(201, 166, 93, 0.55);
-  box-shadow: 0 14px 36px rgba(15, 34, 68, 0.18);
+    radial-gradient(circle at 50% -12%, rgba(255, 216, 146, 0.3), transparent 56%),
+    radial-gradient(circle at 6% 100%, rgba(255, 198, 124, 0.16), transparent 46%),
+    linear-gradient(140deg, #8e1424 0%, #a81c2c 48%, #7a1020 100%);
+  border: 1px solid #e2b863;
+  box-shadow: 0 16px 40px rgba(120, 18, 32, 0.24), inset 0 0 0 4px rgba(255, 224, 160, 0.07);
   color: #fff;
+  overflow: hidden;
+}
+
+.spotlight-board::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(240, 200, 126, 0.36);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.spotlight-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 220, 150, 0.16) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.spotlight-board > * {
+  position: relative;
+  z-index: 1;
 }
 
 .spotlight-board-head {
   text-align: center;
-  margin-bottom: 1.55rem;
+  margin-bottom: 1.7rem;
 }
 
 .spotlight-board-eyebrow {
@@ -1841,16 +1962,17 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.24em;
-  color: #d9b26a;
+  color: rgba(255, 226, 170, 0.78);
 }
 
 .spotlight-board-title {
   display: inline-block;
-  margin: 0.35rem 0 0.4rem;
-  font-size: 1.7rem;
+  margin: 0.4rem 0 0.45rem;
+  font-size: 1.78rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #f3e3bd;
+  letter-spacing: 0.14em;
+  color: #ffe9b8;
+  text-shadow: 0 2px 0 rgba(70, 6, 14, 0.45), 0 6px 18px rgba(60, 4, 12, 0.35);
 }
 
 .spotlight-board-title::before,
@@ -1858,14 +1980,14 @@ body {
   content: "\2726";
   font-size: 0.72rem;
   font-weight: 400;
-  color: #c9a65d;
+  color: #f0c978;
   vertical-align: 0.32em;
   margin: 0 0.7rem;
 }
 
 .spotlight-board-sub {
-  font-size: 0.86rem;
-  color: rgba(243, 227, 189, 0.74);
+  font-size: 0.88rem;
+  color: rgba(255, 231, 188, 0.86);
   margin: 0;
 }
 
@@ -1876,64 +1998,58 @@ body {
 }
 
 .spotlight-honor {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
-  background: rgba(255, 250, 235, 0.06);
-  border: 1px solid rgba(201, 166, 93, 0.38);
+  gap: 0.95rem;
+  background: linear-gradient(160deg, rgba(255, 240, 210, 0.15), rgba(255, 225, 170, 0.05));
+  border: 1px solid rgba(240, 200, 124, 0.55);
   border-radius: 14px;
-  padding: 1.05rem 1.05rem 1.1rem;
-  transition: transform 0.22s, border-color 0.22s, background 0.22s;
+  padding: 1rem 1.05rem 1.05rem;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.24), 0 8px 20px rgba(60, 8, 16, 0.22);
+  transition: transform 0.22s, border-color 0.22s, background 0.22s, box-shadow 0.22s;
 }
 
 .spotlight-honor:hover {
   transform: translateY(-3px);
-  border-color: rgba(217, 178, 106, 0.75);
-  background: rgba(255, 250, 235, 0.09);
+  border-color: #f3d188;
+  background: linear-gradient(160deg, rgba(255, 245, 222, 0.21), rgba(255, 228, 176, 0.09));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.35), 0 12px 26px rgba(50, 6, 12, 0.28);
 }
 
 .spotlight-honor-portrait-wrap {
   position: relative;
   flex-shrink: 0;
-  width: 84px;
-  height: 84px;
-}
-
-.spotlight-honor-portrait-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  border: 1px solid rgba(217, 178, 106, 0.45);
-  pointer-events: none;
+  width: 96px;
 }
 
 .spotlight-honor-portrait {
   display: block;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
+  width: 96px;
+  height: auto;
+  aspect-ratio: 285 / 400;
   object-fit: cover;
-  object-position: top center;
-  border: 2px solid #c9a65d;
-  background: #1b2a52;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  object-position: center;
+  border-radius: 10px;
+  border: 2px solid #e6c073;
+  background: #6d1220;
+  box-shadow: 0 6px 16px rgba(40, 0, 8, 0.35);
 }
 
 .spotlight-honor-star {
   position: absolute;
-  right: -3px;
-  bottom: -3px;
-  width: 22px;
-  height: 22px;
+  right: -6px;
+  bottom: -6px;
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e8c98a, #b58d46);
-  border: 1px solid rgba(255, 247, 226, 0.65);
-  color: #3a1c2b;
-  font-size: 0.62rem;
+  background: linear-gradient(135deg, #ffe2a4, #d9a94f);
+  border: 1px solid rgba(255, 247, 226, 0.75);
+  color: #7a1020;
+  font-size: 0.66rem;
   line-height: 1;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
@@ -1948,28 +2064,28 @@ body {
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .spotlight-honor-name {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #f7ead0;
+  letter-spacing: 0.05em;
+  color: #fff1d2;
 }
 
 .spotlight-honor-role {
   font-size: 0.7rem;
-  color: #e9d5a8;
+  color: rgba(255, 231, 188, 0.85);
 }
 
 .spotlight-honor-year {
   margin-left: auto;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #d9b26a;
-  border: 1px solid rgba(217, 178, 106, 0.42);
+  color: #ffe2a6;
+  border: 1px solid rgba(240, 200, 124, 0.55);
   border-radius: 999px;
   padding: 0.04rem 0.45rem;
   font-variant-numeric: tabular-nums;
@@ -1979,14 +2095,14 @@ body {
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.6;
-  color: #f7f3ea;
+  color: #fffaf0;
   margin-bottom: 0.3rem;
 }
 
 .spotlight-honor-venue {
   font-size: 0.74rem;
   line-height: 1.55;
-  color: #d9c79f;
+  color: #f0d5a8;
   margin-bottom: 0.55rem;
 }
 
@@ -1999,14 +2115,14 @@ body {
 .spotlight-honor-links a {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #e9c987;
+  color: #ffe2a6;
   text-decoration: none;
-  border-bottom: 1px solid rgba(217, 178, 106, 0.4);
+  border-bottom: 1px solid rgba(240, 200, 124, 0.45);
 }
 
 .spotlight-honor-links a:hover {
-  color: #fff3d6;
-  border-color: #fff3d6;
+  color: #fff8e6;
+  border-color: #fff8e6;
 }
 
 /* ---------- 科研现场（关于页：3 秒循环视频） ---------- */
@@ -2057,6 +2173,11 @@ body {
 
   .spotlight-honors {
     grid-template-columns: 1fr;
+  }
+
+  .spotlight-honor-portrait-wrap,
+  .spotlight-honor-portrait {
+    width: 84px;
   }
 
   .fieldwork-grid {

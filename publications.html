@@ -3,12 +3,11 @@ layout: default
 title: 科研成果
 ---
 
-{% assign projects = site.data.publications.projects %}
 {% assign latest_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
+{% assign projects = site.data.publications.projects %}
 {% assign faculty_papers = site.data.publications.faculty_papers | sort: "year" | reverse %}
 {% assign patents = site.data.publications.patents %}
 {% assign softwares = site.data.publications.software %}
-{% assign total_papers = latest_papers.size | plus: faculty_papers.size %}
 
 {% assign all_papers = "" | split: "," %}
 {% for p in latest_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
@@ -18,23 +17,27 @@ title: 科研成果
 <section class="page-hero">
   <span class="page-eyebrow">RESEARCH OUTPUT</span>
   <h1>科研成果 <span class="page-hero-en">Research Output</span></h1>
-  <p>汇总中心成员在科研项目、学术论文、发明专利与软件著作权等方面的成果。</p>
-  <div class="page-hero-meta">
-    <span class="meta-pill">{{ projects.size }} 项项目</span>
-    <span class="meta-pill">{{ total_papers }} 篇论文</span>
-    <span class="meta-pill">{{ patents.size }} 项专利</span>
-    <span class="meta-pill">{{ softwares.size }} 项软著</span>
+  <p>汇总中心成员在学术论文、发明专利、科研项目与软件著作权等方面的成果。</p>
+  <div class="output-search">
+    <span class="output-search-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </span>
+    <input type="search" id="outputSearch" class="output-search-input"
+           placeholder="搜索成果：标题、作者、期刊、项目编号…"
+           aria-label="搜索成果" autocomplete="off">
+    <button type="button" id="outputSearchClear" class="output-search-clear" hidden>清除</button>
   </div>
+  <p class="output-search-status" id="outputSearchStatus" aria-live="polite"></p>
 </section>
 
 <nav class="output-nav" aria-label="成果分类导航">
-  <a href="#projects"><span class="output-nav-num">01</span> 项目 <small>Projects</small><em>{{ projects.size }}</em></a>
-  <a href="#papers"><span class="output-nav-num">02</span> 论文 <small>Papers</small><em>{{ total_papers }}</em></a>
-  <a href="#patents"><span class="output-nav-num">03</span> 专利 <small>Patents</small><em>{{ patents.size }}</em></a>
-  <a href="#software"><span class="output-nav-num">04</span> 软著 <small>Software</small><em>{{ softwares.size }}</em></a>
+  <a href="#papers"><span class="output-nav-num">01</span> 论文 <small>Papers</small></a>
+  <a href="#patents"><span class="output-nav-num">02</span> 专利 <small>Patents</small></a>
+  <a href="#projects"><span class="output-nav-num">03</span> 项目 <small>Projects</small></a>
+  <a href="#software"><span class="output-nav-num">04</span> 软著 <small>Software</small></a>
 </nav>
 
-<!-- 00 最新成果推送 -->
+<!-- 最新成果推送 -->
 <section id="latest" class="output-section output-section--latest">
   <header class="output-heading">
     <div class="output-heading-main">
@@ -44,7 +47,6 @@ title: 科研成果
         <p>中心成员近期发表或在线发表的学术论文</p>
       </div>
     </div>
-    <span class="output-count">{{ latest_papers.size }} 篇</span>
   </header>
 
   <div class="pub-cards">
@@ -103,115 +105,123 @@ title: 科研成果
   </div>
 </section>
 
-<!-- 01 项目 -->
-<section id="projects" class="output-section">
+<!-- 01 论文 -->
+<section id="papers" class="output-section">
   <header class="output-heading">
     <div class="output-heading-main">
       <span class="output-index">01</span>
       <div>
-        <h2>科研项目 <span class="output-heading-en">Projects</span></h2>
-        <p>近年主持及参与的国家自然科学基金、省部级、横向与教研项目</p>
+        <h2>学术论文 <span class="output-heading-en">Papers</span></h2>
+        <p>中心成员发表的期刊与会议论文，按发表年份倒序排列</p>
       </div>
     </div>
-    <span class="output-count">{{ projects.size }} 项</span>
+    <button type="button" class="output-toggle" data-target="papersBody" aria-expanded="true" aria-controls="papersBody">
+      <span class="output-toggle-text">收起</span>
+      <svg class="output-toggle-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
   </header>
 
-  {% assign project_groups = projects | group_by: "owner" %}
-  {% for group in project_groups %}
-  <div class="output-group">
-    <h3 class="output-group-title">{{ group.name }} <span>{{ group.items.size }} 项</span></h3>
-    <div class="ach-list">
-      {% for item in group.items %}
-      <article class="ach-row">
-        <div class="ach-row-side">
-          <span class="ach-role">{{ item.role | default: "参与" }}</span>
-          {% if item.category == "教研项目" %}<span class="ach-kind">教研</span>{% endif %}
+  <div class="output-body" id="papersBody">
+    <div class="paper-list">
+      {% for p in all_papers %}
+      <article class="paper-row">
+        <div class="paper-year">{{ p.year }}</div>
+        <div class="paper-body">
+          <p class="paper-authors">
+            {% if p.authors %}{% if p.authors.first %}{{ p.authors | join: "; " }}{% else %}{{ p.authors }}{% endif %}{% endif %}
+          </p>
+          <h4 class="paper-title">{% if p.title_zh %}{{ p.title_zh }}{% else %}{{ p.title }}{% endif %}</h4>
+          <p class="paper-venue">
+            {% if p.venue_en %}<em>{{ p.venue_en }}</em>{% elsif p.venue %}<em>{{ p.venue }}</em>{% endif %}
+            {% if p.volume %}, {{ p.volume }}{% endif %}
+            {% if p.pages %}, {{ p.pages }}{% endif %}
+            {% if p.detail %}, {{ p.detail }}{% endif %}
+            {% if p.note %}<span class="paper-note">（{{ p.note }}）</span>{% endif %}
+          </p>
         </div>
+        <div class="paper-side">
+          {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 02 专利 -->
+<section id="patents" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">02</span>
+      <div>
+        <h2>专利 <span class="output-heading-en">Patents</span></h2>
+        <p>中心成员申请与授权的发明专利及实用新型专利</p>
+      </div>
+    </div>
+    <button type="button" class="output-toggle" data-target="patentsBody" aria-expanded="true" aria-controls="patentsBody">
+      <span class="output-toggle-text">收起</span>
+      <svg class="output-toggle-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </header>
+
+  <div class="output-body" id="patentsBody">
+    <div class="ach-list">
+      {% for item in patents %}
+      <article class="ach-row ach-row--patent">
+        <div class="ach-row-side">
+          <span class="ach-role">{{ item.type }}</span>
+        </div>
+        <div class="ach-row-body">
+          <h4 class="ach-title">{{ item.title }}</h4>
+          <p class="ach-meta">
+            <span>发明人：{{ item.inventors }}</span>
+            <span class="ach-sep">·</span>
+            <span>{{ item.region }}：{{ item.number }}</span>
+            <span class="ach-sep">·</span>
+            <span>{{ item.date }}</span>
+          </p>
+        </div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 03 项目 -->
+<section id="projects" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">03</span>
+      <div>
+        <h2>科研项目 <span class="output-heading-en">Projects</span></h2>
+        <p>近年主持及参与的国家自然科学基金、省部级与横向项目，按年份倒序排列</p>
+      </div>
+    </div>
+    <button type="button" class="output-toggle" data-target="projectsBody" aria-expanded="true" aria-controls="projectsBody">
+      <span class="output-toggle-text">收起</span>
+      <svg class="output-toggle-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </header>
+
+  <div class="output-body" id="projectsBody">
+    <div class="ach-list">
+      {% for item in projects %}
+      <article class="ach-row ach-row--project">
+        <div class="ach-year">{% if item.year %}{{ item.year }}{% else %}—{% endif %}</div>
         <div class="ach-row-body">
           <h4 class="ach-title">{{ item.title }}</h4>
           <p class="ach-meta">
             <span>{{ item.fund }}</span>
             {% if item.grant %}<span class="ach-sep">·</span><span>编号 {{ item.grant }}</span>{% endif %}
             {% if item.period %}<span class="ach-sep">·</span><span>{{ item.period }}</span>{% endif %}
+            {% if item.role %}<span class="ach-sep">·</span><span>{{ item.role }}</span>{% endif %}
           </p>
         </div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
       </article>
       {% endfor %}
     </div>
-  </div>
-  {% endfor %}
-</section>
-
-<!-- 02 论文 -->
-<section id="papers" class="output-section">
-  <header class="output-heading">
-    <div class="output-heading-main">
-      <span class="output-index">02</span>
-      <div>
-        <h2>学术论文 <span class="output-heading-en">Papers</span></h2>
-        <p>中心成员发表的期刊与会议论文，按发表年份倒序排列</p>
-      </div>
-    </div>
-    <span class="output-count">{{ total_papers }} 篇</span>
-  </header>
-
-  <div class="paper-list">
-    {% for p in all_papers %}
-    <article class="paper-row">
-      <div class="paper-year">{{ p.year }}</div>
-      <div class="paper-body">
-        <p class="paper-authors">
-          {% if p.authors %}{% if p.authors.first %}{{ p.authors | join: "; " }}{% else %}{{ p.authors }}{% endif %}{% endif %}
-        </p>
-        <h4 class="paper-title">{% if p.title_zh %}{{ p.title_zh }}{% else %}{{ p.title }}{% endif %}</h4>
-        <p class="paper-venue">
-          {% if p.venue_en %}<em>{{ p.venue_en }}</em>{% elsif p.venue %}<em>{{ p.venue }}</em>{% endif %}
-          {% if p.volume %}, {{ p.volume }}{% endif %}
-          {% if p.pages %}, {{ p.pages }}{% endif %}
-          {% if p.detail %}, {{ p.detail }}{% endif %}
-          {% if p.note %}<span class="paper-note">（{{ p.note }}）</span>{% endif %}
-        </p>
-      </div>
-      <div class="paper-side">
-        {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- 03 专利 -->
-<section id="patents" class="output-section">
-  <header class="output-heading">
-    <div class="output-heading-main">
-      <span class="output-index">03</span>
-      <div>
-        <h2>专利 <span class="output-heading-en">Patents</span></h2>
-        <p>中心成员申请与授权的发明专利及实用新型专利</p>
-      </div>
-    </div>
-    <span class="output-count">{{ patents.size }} 项</span>
-  </header>
-
-  <div class="ach-list">
-    {% for item in patents %}
-    <article class="ach-row ach-row--patent">
-      <div class="ach-row-side">
-        <span class="ach-role">{{ item.type }}</span>
-      </div>
-      <div class="ach-row-body">
-        <h4 class="ach-title">{{ item.title }}</h4>
-        <p class="ach-meta">
-          <span>发明人：{{ item.inventors }}</span>
-          <span class="ach-sep">·</span>
-          <span>{{ item.region }}：{{ item.number }}</span>
-          <span class="ach-sep">·</span>
-          <span>{{ item.date }}</span>
-        </p>
-      </div>
-      <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
-    </article>
-    {% endfor %}
   </div>
 </section>
 
@@ -225,29 +235,118 @@ title: 科研成果
         <p>中心成员登记的软件著作权</p>
       </div>
     </div>
-    <span class="output-count">{{ softwares.size }} 项</span>
+    <button type="button" class="output-toggle" data-target="softwareBody" aria-expanded="true" aria-controls="softwareBody">
+      <span class="output-toggle-text">收起</span>
+      <svg class="output-toggle-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
   </header>
 
-  <div class="ach-list">
-    {% for item in softwares %}
-    <article class="ach-row ach-row--patent">
-      <div class="ach-row-side">
-        <span class="ach-role">登记</span>
-      </div>
-      <div class="ach-row-body">
-        <h4 class="ach-title">{{ item.title }}</h4>
-        <p class="ach-meta">
-          <span>著作权人：{{ item.authors }}</span>
-          <span class="ach-sep">·</span>
-          <span>{{ item.region }}：{{ item.number }}</span>
-          <span class="ach-sep">·</span>
-          <span>{{ item.date }}</span>
-        </p>
-      </div>
-      <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
-    </article>
-    {% endfor %}
+  <div class="output-body" id="softwareBody">
+    <div class="ach-list">
+      {% for item in softwares %}
+      <article class="ach-row ach-row--patent">
+        <div class="ach-row-side">
+          <span class="ach-role">登记</span>
+        </div>
+        <div class="ach-row-body">
+          <h4 class="ach-title">{{ item.title }}</h4>
+          <p class="ach-meta">
+            <span>著作权人：{{ item.authors }}</span>
+            <span class="ach-sep">·</span>
+            <span>{{ item.region }}：{{ item.number }}</span>
+            <span class="ach-sep">·</span>
+            <span>{{ item.date }}</span>
+          </p>
+        </div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
 <div class="pub-footnote">成果数据依据教师个人主页与简历整理，将持续更新 · Research output is continuously updated</div>
+
+<script>
+(function () {
+  var searchInput = document.getElementById('outputSearch');
+  var clearBtn = document.getElementById('outputSearchClear');
+  var statusEl = document.getElementById('outputSearchStatus');
+  var latest = document.getElementById('latest');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#latest .pub-card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.output-section:not(#latest)'));
+  var allSections = [latest].concat(sections);
+
+  // 折叠 / 展开
+  Array.prototype.forEach.call(document.querySelectorAll('.output-toggle'), function (btn) {
+    btn.addEventListener('click', function () {
+      var section = btn.closest('.output-section');
+      section.classList.remove('is-search-open');
+      var collapsed = section.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.querySelector('.output-toggle-text').textContent = collapsed ? '展开' : '收起';
+    });
+  });
+
+  function getRows(section) {
+    return Array.prototype.slice.call(section.querySelectorAll('.paper-row, .ach-row'));
+  }
+
+  function resetSearch() {
+    cards.forEach(function (c) { c.classList.remove('is-hidden'); });
+    sections.forEach(function (s) {
+      s.classList.remove('is-hidden', 'is-search-open');
+      getRows(s).forEach(function (r) { r.classList.remove('is-hidden'); });
+    });
+    latest.classList.remove('is-hidden');
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-empty');
+  }
+
+  function runSearch(raw) {
+    var q = raw.trim().toLowerCase();
+    if (!q) {
+      resetSearch();
+      clearBtn.hidden = true;
+      return;
+    }
+    clearBtn.hidden = false;
+    var terms = q.split(/\s+/).filter(Boolean);
+    var total = 0;
+
+    // 最新成果卡片
+    var cardHits = 0;
+    cards.forEach(function (c) {
+      var text = c.textContent.toLowerCase();
+      var hit = terms.every(function (t) { return text.indexOf(t) !== -1; });
+      c.classList.toggle('is-hidden', !hit);
+      if (hit) { cardHits++; total++; }
+    });
+    latest.classList.toggle('is-hidden', cardHits === 0);
+
+    // 论文 / 专利 / 项目 / 软著
+    sections.forEach(function (s) {
+      var hits = 0;
+      getRows(s).forEach(function (r) {
+        var text = r.textContent.toLowerCase();
+        var hit = terms.every(function (t) { return text.indexOf(t) !== -1; });
+        r.classList.toggle('is-hidden', !hit);
+        if (hit) hits++;
+      });
+      total += hits;
+      s.classList.toggle('is-hidden', hits === 0);
+      s.classList.toggle('is-search-open', hits > 0);
+    });
+
+    statusEl.textContent = total === 0 ? '没有找到匹配的成果，试试其他关键词。' : '';
+    statusEl.classList.toggle('is-empty', total === 0);
+  }
+
+  searchInput.addEventListener('input', function () { runSearch(searchInput.value); });
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    runSearch('');
+    searchInput.focus();
+  });
+})();
+</script>
