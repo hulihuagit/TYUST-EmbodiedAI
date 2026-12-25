@@ -1,6 +1,7 @@
 # 中心成果数据（项目 / 论文 / 专利 / 软著）
 #
-# papers          中心学生代表性论文（首页「最新成果」、成员点赞特效由此数据驱动）
+# papers          中心学生最新论文（首页「最新成果」、成果页「最新成果推送」与「学生风采」、成员点赞特效由此数据驱动）
+#   owner              学生姓名（用于成果页论文总表归属标签与「学生风采」照片匹配）
 #   title_zh / title_en  中英文标题
 #   authors              作者列表
 #   venue_zh / venue_en  期刊或会议名称
@@ -11,7 +12,7 @@
 #   pdf                  PDF 文件路径（相对站点根目录，可选）
 #   tags                 关键词标签
 #   abstract_zh          中文摘要
-#   featured             是否标记为重点成果（可选）
+#   featured             是否高亮为最新成果卡片（可选）
 #   member_names         团队中文成员姓名（英文论文用于自动匹配成员点赞特效，可选）
 #   home_priority        首页「最新成果」排序权重，数值越大越靠前（可选，默认 0）
 #
@@ -21,7 +22,8 @@
 # software        计算机软件著作权
 
 papers:
-  - title_zh: "基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法"
+  - owner: "范成龙"
+    title_zh: "基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法"
     title_en: "Visual-Tactile Multimodal Learning via Hierarchical Tactile-Guided Spatial Attention and Dynamic Temporal Fusion"
     authors:
       - "范成龙"
@@ -44,7 +46,8 @@ papers:
     featured: true
     home_priority: 2
 
-  - title_zh: "融合几何先验优化与结构一致性约束的3DGS新视角合成"
+  - owner: "尹荣荣"
+    title_zh: "融合几何先验优化与结构一致性约束的3DGS新视角合成"
     title_en: "Novel View Synthesis via 3D Gaussian Splatting with Geometric Prior Optimization and Structural Consistency Constraints"
     authors:
       - "尹荣荣"
@@ -68,7 +71,8 @@ papers:
     featured: true
     home_priority: 1
 
-  - title_zh: "A bilevel approach to correspondence–transformation co-optimization in point cloud registration"
+  - owner: "付明源"
+    title_zh: "A bilevel approach to correspondence–transformation co-optimization in point cloud registration"
     authors:
       - "Mingyuan Fu"
       - "Zhihua Cui"

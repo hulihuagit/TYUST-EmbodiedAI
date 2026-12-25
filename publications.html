@@ -4,14 +4,14 @@ title: 科研成果
 ---
 
 {% assign projects = site.data.publications.projects %}
-{% assign featured_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
+{% assign latest_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
 {% assign faculty_papers = site.data.publications.faculty_papers | sort: "year" | reverse %}
 {% assign patents = site.data.publications.patents %}
 {% assign softwares = site.data.publications.software %}
-{% assign total_papers = featured_papers.size | plus: faculty_papers.size %}
+{% assign total_papers = latest_papers.size | plus: faculty_papers.size %}
 
 {% assign all_papers = "" | split: "," %}
-{% for p in featured_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
+{% for p in latest_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
 {% for p in faculty_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
 {% assign all_papers = all_papers | sort: "year" | reverse %}
 
@@ -33,6 +33,75 @@ title: 科研成果
   <a href="#patents"><span class="output-nav-num">03</span> 专利 <small>Patents</small><em>{{ patents.size }}</em></a>
   <a href="#software"><span class="output-nav-num">04</span> 软著 <small>Software</small><em>{{ softwares.size }}</em></a>
 </nav>
+
+<!-- 00 最新成果推送 -->
+<section id="latest" class="output-section output-section--latest">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index output-index--latest">NEW</span>
+      <div>
+        <h2>最新成果推送 <span class="output-heading-en">Latest Research</span></h2>
+        <p>中心成员近期发表或在线发表的学术论文</p>
+      </div>
+    </div>
+    <span class="output-count">{{ latest_papers.size }} 篇</span>
+  </header>
+
+  <div class="pub-cards">
+    {% for p in latest_papers %}
+    <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
+      <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+      <div class="pub-card-body">
+        <div class="pub-card-top">
+          <span class="pub-venue-badge">{{ p.venue_zh }}</span>
+          {% if p.featured %}<span class="pub-latest-badge">最新成果</span>{% endif %}
+          {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
+        </div>
+
+        <h4 class="pub-title-zh">{{ p.title_zh }}</h4>
+        {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
+
+        <p class="pub-authors">{{ p.authors | join: ", " }}</p>
+
+        <p class="pub-venue-line">
+          <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
+        </p>
+
+        {% if p.tags and p.tags.size > 0 %}
+        <div class="pub-tags">
+          {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if p.abstract_zh or p.abstract_en %}
+        <details class="pub-abstract">
+          <summary>查看摘要 Abstract</summary>
+          {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
+          {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
+        </details>
+        {% endif %}
+
+        <div class="pub-actions">
+          {% if p.pdf %}
+          <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
+            <span class="btn-icon">&#128196;</span> 下载 PDF
+          </a>
+          {% endif %}
+          {% if p.doi_url %}
+          <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
+            DOI: {{ p.doi }}
+          </a>
+          {% elsif p.url %}
+          <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
+            官方链接 <span class="btn-arrow">&#8599;</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
 <!-- 01 项目 -->
 <section id="projects" class="output-section">
@@ -88,63 +157,6 @@ title: 科研成果
     <span class="output-count">{{ total_papers }} 篇</span>
   </header>
 
-  <h3 class="output-subhead">代表性成果 <span>Featured Papers</span></h3>
-  <div class="pub-cards">
-    {% for p in featured_papers %}
-    <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
-      <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
-      <div class="pub-card-body">
-        <div class="pub-card-top">
-          <span class="pub-venue-badge">{{ p.venue_zh }}</span>
-          {% if p.featured %}<span class="pub-featured-badge">代表性成果</span>{% endif %}
-          {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
-        </div>
-
-        <h4 class="pub-title-zh">{{ p.title_zh }}</h4>
-        {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
-
-        <p class="pub-authors">{{ p.authors | join: ", " }}</p>
-
-        <p class="pub-venue-line">
-          <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
-        </p>
-
-        {% if p.tags and p.tags.size > 0 %}
-        <div class="pub-tags">
-          {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
-        </div>
-        {% endif %}
-
-        {% if p.abstract_zh or p.abstract_en %}
-        <details class="pub-abstract">
-          <summary>查看摘要 Abstract</summary>
-          {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
-          {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
-        </details>
-        {% endif %}
-
-        <div class="pub-actions">
-          {% if p.pdf %}
-          <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
-            <span class="btn-icon">&#128196;</span> 下载 PDF
-          </a>
-          {% endif %}
-          {% if p.doi_url %}
-          <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
-            DOI: {{ p.doi }}
-          </a>
-          {% elsif p.url %}
-          <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
-            官方链接 <span class="btn-arrow">&#8599;</span>
-          </a>
-          {% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-
-  <h3 class="output-subhead output-subhead--spaced">全部论文一览 <span>All Papers</span></h3>
   <div class="paper-list">
     {% for p in all_papers %}
     <article class="paper-row">
@@ -164,8 +176,6 @@ title: 科研成果
       </div>
       <div class="paper-side">
         {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
-        {% if p.pdf %}<a class="paper-link" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
-        {% if p.doi_url %}<a class="paper-link" href="{{ p.doi_url }}" target="_blank" rel="noopener">DOI</a>{% elsif p.url %}<a class="paper-link" href="{{ p.url }}" target="_blank" rel="noopener">链接</a>{% endif %}
       </div>
     </article>
     {% endfor %}
@@ -241,5 +251,88 @@ title: 科研成果
     {% endfor %}
   </div>
 </section>
+
+<!-- 学生风采：照片 + 成果，由 papers.yml 与 members.yml 自动匹配 -->
+{% if site.features.student_spotlight %}
+<section id="spotlight" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">05</span>
+      <div>
+        <h2>学生风采 <span class="output-heading-en">Student Highlights</span></h2>
+        <p>发表学术论文的中心学生</p>
+      </div>
+    </div>
+    <span class="output-count">{{ latest_papers.size }} 位</span>
+  </header>
+
+  <div class="spotlight-grid">
+    {% for p in latest_papers %}
+    {% assign m = nil %}
+    {% for group in site.data.members.groups %}
+      {% for member in group.members %}
+        {% if member.name == p.owner %}{% assign m = member %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    <article class="spotlight-card">
+      <div class="spotlight-photo-wrap">
+        {% if m and m.photo %}
+        <img class="spotlight-photo"
+             src="{{ '/assets/images/members/' | append: m.photo | relative_url }}"
+             alt="{{ p.owner }} 照片"
+             loading="lazy">
+        {% endif %}
+      </div>
+      <div class="spotlight-body">
+        <div class="spotlight-head">
+          <span class="spotlight-name">{{ p.owner }}</span>
+          {% if m and m.role %}<span class="spotlight-role">{{ m.role }}</span>{% endif %}
+          <span class="spotlight-year">{{ p.year }}</span>
+        </div>
+        <h3 class="spotlight-paper">{% if p.title_zh %}{{ p.title_zh }}{% else %}{{ p.title }}{% endif %}</h3>
+        {% if p.title_en %}<p class="spotlight-paper-en">{{ p.title_en }}</p>{% endif %}
+        <p class="spotlight-venue">
+          <em>{{ p.venue_en | default: p.venue_zh }}</em>
+          {% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}, {{ p.year }}
+        </p>
+        <div class="spotlight-links">
+          {% if p.pdf %}<a href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">全文 PDF</a>{% endif %}
+          {% if p.doi_url %}<a href="{{ p.doi_url }}" target="_blank" rel="noopener">DOI</a>{% elsif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">官方链接</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 科研现场：事件相机小组数据采集影像 -->
+{% if site.features.research_in_action %}
+<section id="fieldwork" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">06</span>
+      <div>
+        <h2>科研现场 <span class="output-heading-en">Research in Action</span></h2>
+        <p>事件相机小组在投入地采集数据</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="fieldwork-grid">
+    <figure class="fieldwork-item">
+      <video controls preload="metadata" playsinline
+             src="{{ '/assets/videos/event-camera-realsense.mp4' | relative_url }}"
+             aria-label="Intel RealSense Viewer 数据采集画面"></video>
+    </figure>
+    <figure class="fieldwork-item">
+      <video controls preload="metadata" playsinline
+             src="{{ '/assets/videos/event-camera-arenaview.mp4' | relative_url }}"
+             aria-label="ArenaView MP 数据采集画面"></video>
+    </figure>
+  </div>
+  <p class="fieldwork-caption">事件相机小组在投入地采集数据</p>
+</section>
+{% endif %}
 
 <div class="pub-footnote">成果数据依据教师个人主页与简历整理，将持续更新 · Research output is continuously updated</div>

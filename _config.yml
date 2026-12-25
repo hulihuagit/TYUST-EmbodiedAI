@@ -20,3 +20,5 @@ lang: zh-CN
 # 功能模块开关（设为 false 即可快速隐藏/移除对应模块，不用删代码）
 features:
   member_likes: true
+  student_spotlight: true
+  research_in_action: true

@@ -16,8 +16,9 @@
 ### 1. 「科研成果」页（已完成 2026-12-25）
 - 已改为数据驱动：`_data/publications.yml` + `publications.html` 模板渲染，按 **项目 / 论文 / 专利 / 软著** 四大板块罗列，顶部提供吸顶锚点导航。
 - 数据来源：胡立华老师主页（https://cs.tyust.edu.cn/info/1114/1867.htm）、余淼老师主页（https://xt.zut.edu.cn/info/1019/2398.htm）、姚晓玲老师简历 PDF，以及中心学生 3 篇论文（范成龙、尹荣荣、付明源，PDF 存放于 `assets/papers/`）。
-- 当前收录：22 项项目（含教研）、65 篇论文（3 篇代表性成果卡片 + 全量论文一览）、4 项专利、1 项软著；付明源论文按在线发表年归入 2026，卷期标注为 `204 (2027)`。
-- 代表性成果卡片支持：中英文标题、期刊卷期页码、DOI/官方链接、关键词标签、折叠摘要、PDF 下载；全量论文一览为紧凑学术列表，作者字体统一不加粗。
+- 当前收录：22 项项目（含教研）、65 篇论文（3 篇「最新成果推送」卡片 + 全量论文一览）、4 项专利、1 项软著；付明源论文按在线发表年归入 2026，卷期标注为 `204 (2027)`。
+- 「最新成果推送」置于成果页开头，卡片支持：中英文标题、期刊卷期页码、DOI/官方链接、关键词标签、折叠摘要、PDF 下载；全量论文一览为紧凑学术列表，学生与老师条目格式统一（右侧显示归属标签），作者字体统一不加粗。
+- 页面末尾新增「学生风采」（照片 + 论文成果，由 `papers` 与 `members.yml` 自动匹配）和「科研现场」（两段事件相机小组数据采集视频，`assets/videos/`），均可通过 `_config.yml` 的 `features` 开关隐藏。
 
 ### 2. 其他后续
 - 成员信息与飞书汇总页保持同步：`_data/members.yml` + `assets/images/members/`（飞书来源：https://miymrl0seaa.feishu.cn/wiki/G46wwBIiCi7sq3kbnUbcCrhDnFj）
@@ -44,13 +45,14 @@ TYUST-EmbodiedAI/
 ├── _layouts/default.html           # 默认布局（CSS 链接带 ?v= 版本参数，见「踩坑」）
 ├── index.html                      # 首页：hero + 中心简介 + 研究方向卡片 + 最新成果 + 合作入口
 ├── about.html                      # 关于我们：简介、研究方向、团队成员、联系方式
-├── publications.html               # 科研成果页：项目 / 论文 / 专利 / 软著四栏展示
+├── publications.html               # 科研成果页：最新成果推送 + 项目 / 论文 / 专利 / 软著 + 学生风采 + 科研现场
 ├── research.html                   # 研究方向总览
 ├── research/*.html                 # 各方向详情页
 ├── assets/
 │   ├── css/style.css               # 全站样式（含首页/成果页新版视觉、成员列表与细金边区分）
 │   ├── images/members/*.jpg        # 22 位成员照片（3:4 竖版，宽约 400px）
-│   └── papers/*.pdf                # 成果页可下载的论文 PDF
+│   ├── papers/*.pdf                # 成果页可下载的论文 PDF
+│   └── videos/*.mp4                # 「科研现场」事件相机小组数据采集视频
 ├── projects/                       # 项目介绍页（index.html）+（目前为空的数据/代码目录）
 │   ├── event_camera/UAV-Tracking-System/index.html
 │   └── tactile_sensing/{friction-detection,magnetic-sensor,mambavision-tactile}/index.html
@@ -61,7 +63,9 @@ TYUST-EmbodiedAI/
 ### 模块开关（`_config.yml`）
 ```yaml
 features:
-  member_likes: true   # 设为 false 可整体隐藏点赞模块（按钮、样式、脚本全部消失，无需删代码）
+  member_likes: true        # 设为 false 可整体隐藏点赞模块（按钮、样式、脚本全部消失，无需删代码）
+  student_spotlight: true   # 设为 false 隐藏「学生风采」模块
+  research_in_action: true  # 设为 false 隐藏「科研现场」视频模块
 ```
 
 ### 团队成员数据字段（`_data/members.yml`）
@@ -114,7 +118,8 @@ groups:
    - `9408e16` 一人一行排版 + 3:4 照片 + 点赞点击后自动恢复 + CSS 版本参数
    - `ea8a88e` 付明源籍贯（经 GitHub API 提交）
 10. **2026-12-24 更新**：全站「组织」改为「团队」；新增教师余淼、本科生吕睿（含飞书照片）；首页改为数据驱动的丰富版式（hero、中心简介、研究方向卡片、最新成果、合作入口）；成果页上线 `_data/publications.yml` 与 3 篇论文（范成龙、尹荣荣、付明源），PDF 存于 `assets/papers/`；成果页作者字体统一；成员卡片按 `_data/publications.yml` 自动匹配，以克制的细金边/竖线区分教师与有成果学生，有成果学生另配香槟金点赞特效（曾尝试「成果光荣榜」飞屏模块，因过于浮夸已整体取消）。
-11. **2026-12-25 更新**：成果页按「项目 / 论文 / 专利 / 软著」四栏重构，新增胡立华、余淼、姚晓玲三位老师的项目 22 项、教师论文 62 篇、专利 4 项、软著 1 项；`_data/publications.yml` 扩充为 `papers`（首页代表性成果）、`projects`、`faculty_papers`、`patents`、`software` 五个顶层键。
+11. **2026-12-25 更新**：成果页按「项目 / 论文 / 专利 / 软著」四栏重构，新增胡立华、余淼、姚晓玲三位老师的项目 22 项、教师论文 62 篇、专利 4 项、软著 1 项；`_data/publications.yml` 扩充为 `papers`（首页最新成果）、`projects`、`faculty_papers`、`patents`、`software` 五个顶层键。
+12. **2026-12-25 二次更新**：学生三条论文补 `owner` 字段，论文总表与教师条目格式统一；原「代表性成果」卡片改名「最新成果推送」并移至成果页开头；页尾新增「学生风采」（照片 + 成果）与「科研现场」（两段事件相机小组数据采集视频，替代「项目剪影」命名），两者可在 `_config.yml` 中独立开关。
 
 ---
 
@@ -184,7 +189,7 @@ git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 pus
 - **新增/修改成员**：编辑 `_data/members.yml`；照片放入 `assets/images/members/`，建议 3:4 竖版、宽约 400px、JPG。
 - **新增/修改研究方向**：编辑 `_data/research.yml` 的 `directions`。
 - **新增/修改科研成果**：编辑 `_data/publications.yml`：
-  - `papers`：中心学生代表性论文（首页「最新成果」与成员点赞特效依赖此键），PDF 放入 `assets/papers/`，可用 `home_priority` 调整首页排序；
+  - `papers`：中心学生最新论文（首页「最新成果」、成果页「最新成果推送」与「学生风采」、成员点赞特效依赖此键），`owner` 用于论文总表归属标签及学生风采照片匹配，PDF 放入 `assets/papers/`，可用 `home_priority` 调整排序；
   - `projects` / `faculty_papers` / `patents` / `software`：项目、教师论文、专利、软著，成果页自动按年份与归属渲染。
   > 旧版说明（已废弃，仅作历史记录）：早期成果页只有静态占位，原方式是「编辑 `publications.html`，参考模板添加论文条目」。现在成果页已改为数据驱动，`publications.html` 只负责渲染，新增论文请改 `_data/publications.yml`，不要再直接在 `publications.html` 里增删条目。
 
