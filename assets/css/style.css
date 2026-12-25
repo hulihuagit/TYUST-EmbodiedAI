@@ -1386,13 +1386,6 @@ body {
   border-color: var(--accent);
 }
 
-.pub-footnote {
-  text-align: center;
-  font-size: 0.84rem;
-  color: var(--muted);
-  padding: 1.5rem 0 0.5rem;
-}
-
 /* ---------- 响应式 ---------- */
 @media (max-width: 960px) {
   .about-grid {
