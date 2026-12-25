@@ -72,7 +72,8 @@ title: 科研成果
           <div class="pub-card-body">
             <div class="pub-card-top">
               <span class="pub-venue-badge">{{ p.venue_zh | default: p.venue }}</span>
-              {% if p.owner %}<span class="pub-latest-badge">{{ p.owner }}</span>{% endif %}
+              {% assign p_members = p.members | default: p.owner %}
+              {% if p_members %}<span class="pub-latest-badge">{{ p_members }}</span>{% endif %}
               {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
             </div>
 
@@ -162,7 +163,8 @@ title: 科研成果
         </p>
         </div>
         <div class="paper-side">
-          {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
+          {% assign p_members = p.members | default: p.owner %}
+          {% if p_members %}<span class="ach-owner">{{ p_members }}</span>{% endif %}
         </div>
       </article>
       {% endfor %}
@@ -201,7 +203,7 @@ title: 科研成果
             {% if item.date %}<span class="ach-sep">·</span><span>{{ item.date }}</span>{% endif %}
           </p>
         </div>
-        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.members | default: item.owner }}</span></div>
       </article>
       {% endfor %}
     </div>
@@ -238,7 +240,7 @@ title: 科研成果
             {% if item.role %}<span class="ach-sep">·</span><span>{{ item.role }}</span>{% endif %}
           </p>
         </div>
-        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.members | default: item.owner }}</span></div>
       </article>
       {% endfor %}
     </div>
@@ -278,7 +280,7 @@ title: 科研成果
             <span>{{ item.date }}</span>
           </p>
         </div>
-        <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+        <div class="ach-row-tag"><span class="ach-owner">{{ item.members | default: item.owner }}</span></div>
       </article>
       {% endfor %}
     </div>

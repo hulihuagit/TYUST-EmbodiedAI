@@ -1,9 +1,10 @@
 # 首页研究方向数据
-# 每个方向下的 projects 可附带可选 media 字段，用于在代表项目下方展示图片或视频：
+# 每个方向下的 projects 可附带可选 media 字段，用于在该代表项目右侧展示图片或视频：
 #   media:
 #     type: "video" 或 "image"
 #     src: "/TYUST-EmbodiedAI/assets/videos/xxx.mp4" 或图片路径
 #     caption: "展示说明（可选）"
+#     portrait: true  （竖屏素材，按原始比例显示，不裁切）
 # 不配置 media 的项目只显示文字；日后新增展示素材只需在此添加几行即可。
 directions:
   - title_en: "Tactile Sensing"
@@ -37,6 +38,7 @@ directions:
           type: "video"
           src: "/TYUST-EmbodiedAI/assets/videos/uav-tracking.mp4"
           caption: "无人机追踪系统演示 · 事件相机视角"
+          portrait: true
 
   - title_en: "Pose Estimation"
     title_zh: "姿态估计"
