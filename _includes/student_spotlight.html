@@ -1,0 +1,60 @@
+<!-- ============================================================
+     学生风采 Student Spotlight（光荣榜式展示，克制版）
+     ------------------------------------------------------------
+     数据由 _data/publications.yml 的 papers 与 _data/members.yml 自动匹配：
+       照片取自 members.yml，论文与链接取自 papers。
+     移除方式：
+       1. 在 _config.yml 将 features.student_spotlight 设为 false；
+       2. 或删除 about.html 中的 include 行。
+     设计：仅保留深蓝酒红底 + 细金边 + 静态金环头像与星标，无飞屏与循环动画。
+     ============================================================ -->
+{% if site.features.student_spotlight %}
+{% assign spotlight_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
+<section class="spotlight-board" aria-labelledby="spotlightTitle">
+  <div class="spotlight-board-head">
+    <span class="spotlight-board-eyebrow">STUDENT SPOTLIGHT</span>
+    <h2 class="spotlight-board-title" id="spotlightTitle">学生风采</h2>
+    <p class="spotlight-board-sub">祝贺中心学生在学术论文方面取得成果</p>
+  </div>
+
+  <div class="spotlight-honors">
+    {% for p in spotlight_papers %}
+    {% assign m = nil %}
+    {% for group in site.data.members.groups %}
+      {% for member in group.members %}
+        {% if member.name == p.owner %}{% assign m = member %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    <article class="spotlight-honor">
+      <div class="spotlight-honor-portrait-wrap">
+        {% if m and m.photo %}
+        <img class="spotlight-honor-portrait"
+             src="{{ '/assets/images/members/' | append: m.photo | relative_url }}"
+             alt="{{ p.owner }} 照片"
+             width="88" height="88"
+             loading="lazy">
+        {% endif %}
+        <span class="spotlight-honor-star" aria-hidden="true">★</span>
+      </div>
+      <div class="spotlight-honor-info">
+        <div class="spotlight-honor-top">
+          <h3 class="spotlight-honor-name">{{ p.owner }}</h3>
+          {% if m and m.role %}<span class="spotlight-honor-role">{{ m.role }}</span>{% endif %}
+          <span class="spotlight-honor-year">{{ p.year }}</span>
+        </div>
+        <p class="spotlight-honor-paper">
+          {% if p.title_en %}《{{ p.title_zh }}》{% else %}{{ p.title_zh | default: p.title }}{% endif %}
+        </p>
+        <p class="spotlight-honor-venue">
+          <em>{{ p.venue_en | default: p.venue_zh }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}, {{ p.year }}
+        </p>
+        <div class="spotlight-honor-links">
+          {% if p.pdf %}<a href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">全文 PDF</a>{% endif %}
+          {% if p.doi_url %}<a href="{{ p.doi_url }}" target="_blank" rel="noopener">DOI</a>{% elsif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">官方链接</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

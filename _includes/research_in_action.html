@@ -1,0 +1,34 @@
+<!-- ============================================================
+     科研现场 Research in Action
+     ------------------------------------------------------------
+     两段 3 秒循环视频（静音自动循环）与封面图，位于 assets/videos 与 assets/images。
+     移除方式：
+       1. 在 _config.yml 将 features.research_in_action 设为 false；
+       2. 或删除 about.html 中的 include 行。
+     ============================================================ -->
+{% if site.features.research_in_action %}
+<section class="fieldwork-section" aria-labelledby="fieldworkTitle">
+  <header class="section-heading fieldwork-head">
+    <span class="section-eyebrow">RESEARCH IN ACTION</span>
+    <h2 class="section-title" id="fieldworkTitle">科研现场</h2>
+    <p class="section-subtitle">事件相机课题组的同学们正在认真投入地采集数据</p>
+  </header>
+
+  <div class="fieldwork-grid">
+    <figure class="fieldwork-item">
+      <video autoplay loop muted playsinline preload="metadata"
+             poster="{{ '/assets/images/event-camera-realsense.jpg' | relative_url }}"
+             aria-label="事件相机课题组数据采集画面：Intel RealSense Viewer">
+        <source src="{{ '/assets/videos/event-camera-realsense.mp4' | relative_url }}" type="video/mp4">
+      </video>
+    </figure>
+    <figure class="fieldwork-item">
+      <video autoplay loop muted playsinline preload="metadata"
+             poster="{{ '/assets/images/event-camera-arenaview.jpg' | relative_url }}"
+             aria-label="事件相机课题组数据采集画面：ArenaView MP">
+        <source src="{{ '/assets/videos/event-camera-arenaview.mp4' | relative_url }}" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+{% endif %}
