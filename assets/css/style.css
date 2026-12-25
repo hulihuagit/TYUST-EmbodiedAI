@@ -1361,3 +1361,440 @@ body {
   opacity: 1;
 }
 
+/* ============================================================
+   科研成果页：项目 / 论文 / 专利 / 软著
+   ============================================================ */
+.output-nav {
+  position: sticky;
+  top: 60px;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 0 0 2.5rem;
+  padding: 0.65rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+}
+
+.output-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.55rem 0.4rem;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.output-nav a:hover,
+.output-nav a:focus-visible {
+  background: #eaf1fb;
+  color: var(--accent);
+}
+
+.output-nav-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--highlight);
+  font-variant-numeric: tabular-nums;
+}
+
+.output-nav small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.output-nav em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: #eef3fb;
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.output-section {
+  margin-bottom: 3.6rem;
+  scroll-margin-top: 138px;
+}
+
+.output-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--primary);
+}
+
+.output-heading-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.output-index {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #d7e1f2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.output-heading h2 {
+  font-size: 1.55rem;
+  margin: 0 0 0.2rem;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.output-heading-en {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.3rem;
+  letter-spacing: 0.02em;
+}
+
+.output-heading p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.output-count {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: #eaf1fb;
+  border: 1px solid #d7e4f7;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+}
+
+.output-group {
+  margin-bottom: 1.8rem;
+}
+
+.output-group:last-child {
+  margin-bottom: 0;
+}
+
+.output-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.02rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--accent);
+}
+
+.output-group-title span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.output-subhead {
+  font-size: 1.05rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--highlight);
+}
+
+.output-subhead span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+.output-subhead--spaced {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 项目 / 专利 / 软著行 ---------- */
+.ach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ach-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.95rem 1.15rem;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.ach-row:hover {
+  border-color: #c5d5ec;
+  box-shadow: var(--shadow-sm);
+}
+
+.ach-row-side {
+  flex-shrink: 0;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding-top: 0.1rem;
+}
+
+.ach-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: #eaf1fb;
+  border: 1px solid #d7e4f7;
+  border-radius: 5px;
+  padding: 0.12rem 0.5rem;
+  white-space: nowrap;
+}
+
+.ach-kind {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: #7a5a24;
+  background: #faf4e6;
+  border: 1px solid #e3cfa1;
+  border-radius: 5px;
+  padding: 0.08rem 0.45rem;
+}
+
+.ach-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ach-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--primary);
+  margin: 0 0 0.3rem;
+}
+
+.ach-meta {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.ach-sep {
+  margin: 0 0.4rem;
+  color: #b8c4d6;
+}
+
+.ach-status {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.7rem;
+  color: #4b6b52;
+  background: #eef6f0;
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+}
+
+.ach-row-tag {
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
+.ach-owner {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f3f6fb;
+  border: 1px solid #e2e9f4;
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap;
+}
+
+/* ---------- 论文总表 ---------- */
+.paper-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.paper-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid #edf1f7;
+  transition: background 0.16s;
+}
+
+.paper-row:last-child {
+  border-bottom: none;
+}
+
+.paper-row:nth-child(even) {
+  background: #fbfcfe;
+}
+
+.paper-row:hover {
+  background: #f0f5fc;
+}
+
+.paper-year {
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: #eef3fb;
+  border-radius: 6px;
+  padding: 0.22rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.paper-authors {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0 0.2rem;
+  line-height: 1.5;
+}
+
+.paper-title {
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--primary);
+  margin: 0 0 0.2rem;
+}
+
+.paper-venue {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.paper-note {
+  color: #7a5a24;
+}
+
+.paper-side {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.1rem;
+}
+
+.paper-link {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--highlight);
+  text-decoration: none;
+  border: 1px solid #f2c3cc;
+  border-radius: 5px;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+
+.paper-link:hover {
+  background: var(--highlight);
+  color: #fff;
+  border-color: var(--highlight);
+}
+
+@media (max-width: 960px) {
+  .output-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .output-heading {
+    align-items: flex-start;
+  }
+
+  .output-heading h2 {
+    font-size: 1.3rem;
+  }
+
+  .output-heading-en,
+  .output-nav small {
+    display: none;
+  }
+
+  .output-index {
+    font-size: 1.5rem;
+  }
+
+  .ach-row,
+  .paper-row {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .ach-row-side {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ach-row-side .ach-role,
+  .ach-row-tag {
+    order: -1;
+  }
+
+  .ach-row-body,
+  .paper-body {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .paper-year {
+    order: 0;
+    width: auto;
+    padding: 0.15rem 0.55rem;
+  }
+
+  .paper-side {
+    order: 2;
+    margin-left: auto;
+  }
+}

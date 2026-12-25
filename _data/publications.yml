@@ -1,5 +1,6 @@
-# 发表成果数据
-# 字段说明：
+# 中心成果数据（项目 / 论文 / 专利 / 软著）
+#
+# papers          中心学生代表性论文（首页「最新成果」、成员点赞特效由此数据驱动）
 #   title_zh / title_en  中英文标题
 #   authors              作者列表
 #   venue_zh / venue_en  期刊或会议名称
@@ -13,6 +14,11 @@
 #   featured             是否标记为重点成果（可选）
 #   member_names         团队中文成员姓名（英文论文用于自动匹配成员点赞特效，可选）
 #   home_priority        首页「最新成果」排序权重，数值越大越靠前（可选，默认 0）
+#
+# projects        科研项目与教研项目
+# faculty_papers  教师发表的学术论文（按年份倒序展示）
+# patents         授权/公开专利
+# software        计算机软件著作权
 
 papers:
   - title_zh: "基于分层触觉引导空间注意力和动态时序融合的视觉-触觉多模态学习方法"
@@ -87,3 +93,696 @@ papers:
     abstract_en: "3D point cloud registration is fundamental to 3D reconstruction, simultaneous localization and mapping (SLAM), autonomous driving, and robotic perception. Mainstream methods often treat correspondence construction and transformation estimation as separate stages in a sequential pipeline. This decoupled design provides limited feedback between correspondence quality and transformation estimation, which can cause false correspondences, insufficient spatial coverage, and convergence to local optima in complex scenes. To address these issues, we propose BilevelReg, an approximate bilevel multi-objective registration framework that jointly models correspondence selection and rigid transformation estimation. At the upper level, NSGA-II selects high-quality correspondences by considering matching confidence, geometric accuracy, spatial coverage, and transformation identifiability. At the lower level, SE(3)-PSO searches the rigid-transformation space to improve global exploration in non-convex registration. The two levels are coupled by transformation-quality feedback, allowing correspondence evolution and transformation estimation to guide each other across iterations. BilevelReg further introduces a hyperbolic geometric consistency term to capture global structural inconsistencies and a preserve-prune-expand (PPE) candidate-pool mechanism to update correspondences according to the current transformation estimate. Experiments on the Stanford, 3DMatch, and KITTI benchmarks show that BilevelReg achieves competitive rotation estimation accuracy and cross-scene stability in complex environments. These results support bilevel co-optimization as an effective framework for robust point cloud registration."
     featured: true
     home_priority: 3
+
+# ---------------------------------------------------------------------------
+# 一、科研项目与教研项目
+# ---------------------------------------------------------------------------
+projects:
+  - owner: "胡立华"
+    title: "面向古建三维重建的图像特征网格聚类和匹配方法研究"
+    fund: "国家自然科学基金面上项目"
+    grant: "62273248"
+    period: "2023.1–2026.12"
+    amount: "54万"
+    role: "主持"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "基于RGBD的复杂物体检测方法"
+    fund: "北京工商大学重点实验室项目"
+    grant: "IIBD-2021-KF08"
+    period: "2021.8–2023.7"
+    amount: "3万"
+    role: "负责人"
+    status: "在研"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "基于RGBD的复杂物体分割与识别系统"
+    fund: "横向项目"
+    period: "2021.5–2023.6"
+    amount: "45万"
+    role: "负责人"
+    status: "在研"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "P3P问题多解之间的伴随现象研究"
+    fund: "国家自然科学基金"
+    grant: "61873264"
+    period: "2019.1–2022.12"
+    amount: "76万"
+    role: "本校负责人"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "面向大型机械装备逆向工程的多目视觉测量方法研究"
+    fund: "国家自然科学基金青年项目"
+    grant: "61402316"
+    period: "2015.1–2017.12"
+    amount: "27万"
+    role: "主持"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "校博士启动基金"
+    fund: "校博士启动基金"
+    grant: "20162009"
+    period: "2016.1–2018.12"
+    amount: "20万"
+    role: "主持"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "海底图像大场景拼接方法研究"
+    fund: "辽宁省自然科学基金"
+    grant: "2020-KF-22-14"
+    period: "2020.5–2022.5"
+    amount: "5万"
+    role: "第二负责人"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "海量高维天体光谱数据挖掘及其并行化研究"
+    fund: "国家自然科学基金"
+    grant: "61272263"
+    period: "2013.1–2016.12"
+    role: "参与"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "基于加权和约束概念格的数据挖掘方法与天体光谱数据挖掘技术"
+    fund: "国家自然科学基金"
+    grant: "60773014"
+    period: "2008.1–2010.12"
+    role: "参与"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "基于背景知识的数据挖掘方法及其在LAMOST中的应用"
+    fund: "国家自然科学基金"
+    grant: "60573075"
+    period: "2006.1–2008.12"
+    role: "参与"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "校青年基金"
+    fund: "校青年基金"
+    amount: "0.5万"
+    role: "主持"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "胡立华"
+    title: "省级研究生教改项目"
+    fund: "省级研究生教改项目"
+    grant: "2022YJJG194"
+    period: "2022.7–2024.7"
+    category: "教研项目"
+
+  - owner: "胡立华"
+    title: "校级计算机视觉技术应用产教融合研究生联合培养示范基地"
+    fund: "校级联合培养示范基地"
+    grant: "JD2022005"
+    period: "2022.7–2024.7"
+    category: "教研项目"
+
+  - owner: "胡立华"
+    title: "省级大学生创新项目指导教师"
+    fund: "省级大学生创新项目"
+    grant: "2020375"
+    period: "2020.8–2021.7"
+    category: "教研项目"
+
+  - owner: "胡立华"
+    title: "省级大学生创新项目指导教师"
+    fund: "省级大学生创新项目"
+    grant: "2019369"
+    period: "2019.8–2020.8"
+    category: "教研项目"
+
+  - owner: "胡立华"
+    title: "校级教改项目"
+    fund: "校级教改项目"
+    grant: "201847"
+    period: "2018.5–2019.5"
+    role: "负责人"
+    category: "教研项目"
+
+  - owner: "胡立华"
+    title: "校级大学生创新项目指导教师"
+    fund: "校级大学生创新项目"
+    period: "2018.5–2019.5"
+    category: "教研项目"
+
+  - owner: "余淼"
+    title: "基于受限齐次 posiforms 表达的图割并行及分布式计算研究"
+    fund: "国家自然科学基金面上项目"
+    grant: "61873293"
+    role: "主持"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "余淼"
+    title: "城市级大场景中快速鲁棒的相机定位方法研究"
+    fund: "国家自然科学基金青年项目"
+    grant: "61802361"
+    role: "合作单位负责人"
+    status: "已结题"
+    category: "科研项目"
+
+  - owner: "余淼"
+    title: "面向小样本弱特征的轻量化织物疵点检测算法研究"
+    fund: "国家自然科学基金面上项目"
+    grant: "62472463"
+    role: "参与（排名第三）"
+    status: "在研"
+    category: "科研项目"
+
+  - owner: "余淼"
+    title: "基于DeepSeek大语言模型客房服务机器人原型系统开发"
+    fund: "横向项目"
+    role: "主持"
+    status: "在研"
+    category: "科研项目"
+
+  - owner: "姚晓玲"
+    title: "面向天体光谱大数据分析的属性分组加权离群检测研究"
+    fund: "国家自然科学基金面上项目"
+    grant: "62172293"
+    period: "2022.1–2025.12"
+    amount: "60万"
+    role: "参与"
+    status: "资助期满"
+    category: "科研项目"
+
+# ---------------------------------------------------------------------------
+# 二、教师学术论文（按年份倒序）
+# ---------------------------------------------------------------------------
+faculty_papers:
+  # 姚晓玲
+  - owner: "姚晓玲"
+    year: 2025
+    authors: "Xiaoling Yao; Lihua Hu; Yang Ma; Jifu Zhang"
+    title: "LrpcSIDE: Unsupervised Depth Estimation Powered by Left-Right Point Cloud Consistency"
+    venue: "IEEE Transactions on Instrumentation and Measurement"
+    detail: "74: 1–11"
+    note: "唯一第一作者"
+
+  - owner: "姚晓玲"
+    year: 2024
+    authors: "Xiaoling Yao; Lihua Hu; Yang Ma; Jifu Zhang"
+    title: "Unsupervised Single Image-Based Depth Estimation Powered by Coplanarity-Driven Disparity Derivation"
+    venue: "Engineering Applications of Artificial Intelligence"
+    detail: "138: 109432"
+    note: "唯一第一作者"
+
+  - owner: "姚晓玲"
+    year: 2024
+    authors: "Xiaoling Yao; Lihua Hu; Jifu Zhang"
+    title: "Reconstructing the Local Structures of Chinese Ancient Architecture Using Unsupervised Depth Estimation"
+    venue: "Heritage Science"
+    detail: "12(1): 1–13"
+    note: "共同第一作者"
+
+  - owner: "姚晓玲"
+    year: 2022
+    authors: "Xiaoling Yao; Rongguo Zhang; Jing Hu; Kai Chang; Xiaojun Liu; Jian Zhao"
+    title: "Combining Intrinsic Dimension and Local Tangent Space for Manifold Spectral Clustering Image Segmentation"
+    venue: "Soft Computing"
+    detail: "26(18): 9557–9572"
+    note: "唯一第一作者"
+
+  - owner: "姚晓玲"
+    year: 2020
+    authors: "张荣国; 姚晓玲; 赵建; 胡静; 刘小君"
+    title: "融入局部几何特征的流形谱聚类图像分割"
+    venue: "模式识别与人工智能"
+    detail: "33(4): 313–324"
+
+  # 余淼
+  - owner: "余淼"
+    year: 2025
+    authors: "Chunlei Li; Renwei Ba; Xueping Wang; Miao Yu; Xiao Li; Di Huang"
+    title: "Structure Representation With Adaptive and Compact Facial Graph for Micro-Expression Recognition"
+    venue: "IEEE Transactions on Biometrics, Behavior, and Identity Science"
+    detail: "7(2): 256–269"
+
+  - owner: "余淼"
+    year: 2025
+    authors: "Chunlei Li; Can Cheng; Miao Yu; Zhoufeng Liu; Di Huang"
+    title: "Joint Coarse to Fine-Grained Spatio-Temporal Modeling for Video Action Recognition"
+    venue: "IEEE Transactions on Biometrics, Behavior, and Identity Science"
+    detail: "Early Access"
+
+  - owner: "余淼"
+    year: 2025
+    authors: "Chunlei Li; Zeliang Huang; Miao Yu; Shuili Tang"
+    title: "Enhanced fabric detection network with retained low-level texture features and adaptive anchors"
+    venue: "Journal of Industrial Textiles"
+    detail: "Early Access"
+
+  - owner: "余淼"
+    year: 2025
+    authors: "Zeliang Huang; Chunlei Li; Miao Yu; Shuili Tang"
+    title: "Compact Spatial Arrangement of Multiple Sparse Filters for Fabric Defect Detection"
+    venue: "Journal of Industrial Textiles"
+    detail: "Early Access"
+
+  - owner: "余淼"
+    year: 2019
+    authors: "Zhen Zhu; Tengteng Huang; Baoguang Shi; Miao Yu; Bofei Wang; Xiang Bai"
+    title: "Progressive pose attention transfer for person image generation"
+    venue: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    detail: "Long Beach, California, United States"
+    note: "CCF-A 类会议"
+
+  - owner: "余淼"
+    year: 2017
+    authors: "Miao Yu; Shuhan Shen; Zhanyi Hu"
+    title: "Dynamic Graph Cuts in Parallel"
+    venue: "IEEE Transactions on Image Processing"
+    detail: "26(8): 3775–3788"
+    note: "CCF-A 类期刊"
+
+  - owner: "余淼"
+    year: 2016
+    authors: "Miao Yu; Shuhan Shen; Zhanyi Hu"
+    title: "Dynamic Parallel and Distributed Graph Cuts"
+    venue: "IEEE Transactions on Image Processing"
+    detail: "25(12): 5511–5525"
+    note: "CCF-A 类期刊"
+
+  # 胡立华 — 2023
+  - owner: "胡立华"
+    year: 2023
+    authors: "Wang Mingyang; Hu Lihua; et al."
+    title: "AMNet: a new RGB-D instance segmentation network based on attention and multi-modality"
+    venue: "The Visual Computer"
+
+  - owner: "胡立华"
+    year: 2023
+    authors: "Hu Lihua; Liang Wenhao; et al."
+    title: "AdaHOSVD: An Adaptive Higher-Order Singular Value Decomposition Method for Point Cloud Denoising"
+    venue: "Pattern Analysis and Applications"
+
+  - owner: "胡立华"
+    year: 2023
+    authors: "Cai Z; Zhang S; Guo P; Zhang J; Hu L"
+    title: "AM-RP Stacking PILers: Random projection stacking pseudoinverse learning algorithm based on attention mechanism"
+    venue: "The Visual Computer"
+    detail: "1–13"
+
+  - owner: "胡立华"
+    year: 2023
+    authors: "Xueying Niu; Chaowei Zhang; Xiaojie Zhao; Lihua Hu; Jifu Zhang"
+    title: "A multi-view ensemble clustering approach using joint affinity matrix"
+    venue: "Expert Systems with Applications"
+    detail: "216: 119484"
+
+  # 胡立华 — 2022
+  - owner: "胡立华"
+    year: 2022
+    authors: "Hu L; Nie Y; Zhang J; et al."
+    title: "GMC_FM: a grid and multi-density-based method for matching ancient Chinese architectural images"
+    venue: "Machine Vision and Applications"
+    detail: "33(2): 1–13"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "胡立华; 左威健; 张继福"
+    title: "采用逆近邻与影响空间的图像特征误匹配剔除方法"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "34(03): 449–458"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "左威健; 胡立华; 刘爱琴; 张素兰; 马瑞"
+    title: "基于动态拓展的特征匹配方法"
+    venue: "计算机工程与设计"
+    detail: "43(03): 778–785"
+    note: "DOI: 10.16208/j.issn1000-7024.2022.03.025"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "蔡振姣; 张素兰; 李晓明; 张继福; 胡立华; 杨海峰"
+    title: "面向三维重建的增强运动一致性与引导扩散特征匹配"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "34(02): 273–282"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "胡立华; 阴文庄; 邢思远; 张继福; 董秋雷; 胡占义"
+    title: "基于单幅图像学习景深的古建局部三维重建和精度评测"
+    venue: "激光与光电子学进展"
+    detail: "59(14): 226–235"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "荣梦琪; 胡立华; 董秋雷; 胡占义"
+    title: "随机赋值权重的深度网络具有物体分类能力"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "34(07): 1068–1074"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "刘爱琴; 胡立华; 张素兰; 张继福; 荀亚玲; 胡静"
+    title: "基于成果导向的云计算与云存储课程教学改革"
+    venue: "计算机教育"
+    detail: "(06): 158–162"
+
+  - owner: "胡立华"
+    year: 2022
+    authors: "Zhang Sulan; Chen Songzan; Zhang Jifu; Cai Zhenjiao; Hu Lihua"
+    title: "Image annotation of ancient chinese architecture based on visual attention mechanism and GCN"
+    venue: "Multimedia Tools and Applications"
+    detail: "1–18"
+
+  # 胡立华 — 2021
+  - owner: "胡立华"
+    year: 2021
+    authors: "Hu L; Zhang J; Li X"
+    title: "An Algebraic Proof of the Necessary and Sufficient Condition for a P3P Problem Having a Pair of Point-Sharing Solutions"
+    venue: "Journal of Mathematical Imaging and Vision"
+    detail: "63(9): 1179–1184"
+
+  - owner: "胡立华"
+    year: 2021
+    authors: "Hu L; Liu H; Zhang J; et al."
+    title: "KR-DBSCAN: A density-based clustering algorithm based on reverse nearest neighbor and influence space"
+    venue: "Expert Systems with Applications"
+    detail: "186"
+
+  - owner: "胡立华"
+    year: 2021
+    authors: "Bo Liu; Lihua Hu; Qiulei Dong"
+    title: "An Iterative Co-Training Transductive Framework for Zero Shot Learning"
+    venue: "IEEE Transactions on Image Processing"
+
+  - owner: "胡立华"
+    year: 2021
+    authors: "胡立华; 左威健; 聂瑶瑶"
+    title: "基于加权相似性度量的特征匹配方法"
+    venue: "计算机应用"
+    detail: "41(02): 511–516"
+
+  - owner: "胡立华"
+    year: 2021
+    authors: "马瑞; 胡立华; 左威健; 刘爱琴"
+    title: "基于基本块分组与融合的特征直线检测算法"
+    venue: "计算机技术与发展"
+    detail: "31(09): 67–74"
+
+  - owner: "胡立华"
+    year: 2021
+    authors: "刘爱琴; 荀亚玲; 胡立华; 张素兰; 张继福; 赵红燕"
+    title: "疫情期间的计算机网络线上教学模式"
+    venue: "计算机教育"
+    detail: "(05): 36–40"
+
+  # 胡立华 — 2020
+  - owner: "胡立华"
+    year: 2020
+    authors: "聂瑶瑶; 胡立华; 张继福; 张素兰"
+    title: "基于网格多密度的古建筑图像特征匹配方法"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "32(03): 437–444"
+
+  - owner: "胡立华"
+    year: 2020
+    authors: "孟磊; 张素兰; 胡立华; 张继福"
+    title: "基于低秩稀疏分解优化的图像标签完备"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "32(01): 36–44"
+
+  - owner: "胡立华"
+    year: 2020
+    authors: "李雯莉; 张素兰; 张继福; 胡立华"
+    title: "基于卷积神经网络和概念格的图像语义完备标注"
+    venue: "小型微型计算机系统"
+    detail: "41(09): 1979–1986"
+
+  - owner: "胡立华"
+    year: 2020
+    authors: "胡立华; 马瑞; 张名师; 左威健"
+    title: "基于改进蚁群算法的智能小车路径规划方法"
+    venue: "太原科技大学学报"
+    detail: "41(06): 463–469"
+
+  - owner: "胡立华"
+    year: 2020
+    authors: "曲霄红; 张名师; 胡立华"
+    title: "基于树莓派的智能小车路径规划方法及系统研究"
+    venue: "山西大同大学学报(自然科学版)"
+    detail: "36(03): 48–51, 81"
+
+  - owner: "胡立华"
+    year: 2020
+    authors: "杨凯婷; 张素兰; 张继福; 胡立华; 杨海峰"
+    title: "基于视觉和语义互学习的标签完备标注"
+    venue: "小型微型计算机系统"
+    detail: "网络首发 1–7"
+
+  # 胡立华 — 2019
+  - owner: "胡立华"
+    year: 2019
+    authors: "武慧琼; 张素兰; 张继福; 胡立华"
+    title: "一种基于三支决策的花卉图像分类"
+    venue: "小型微型计算机系统"
+    detail: "40(07): 1558–1563"
+
+  # 胡立华 — 2018
+  - owner: "胡立华"
+    year: 2018
+    authors: "Gao X; Hu L; Cui H N; Shen S H; Hu Z Y"
+    title: "Accurate and efficient ground to-aerial model alignment"
+    venue: "Pattern Recognition"
+    detail: "76(4): 288–302"
+    note: "SCI"
+
+  - owner: "胡立华"
+    year: 2018
+    authors: "董秋雷; 胡立华; 胡占义"
+    title: "相机前加红外滤光片对相机成像模型的影响"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "30(09): 1598–1603"
+
+  - owner: "胡立华"
+    year: 2018
+    authors: "李哲妍; 张素兰; 胡立华; 张继福"
+    title: "融合元胞自动机和特征加权花卉图像分类方法"
+    venue: "太原科技大学学报"
+    detail: "39(03): 203–209"
+
+  - owner: "胡立华"
+    year: 2018
+    authors: "舒茂; 胡立华; 董秋雷; 许华荣; 胡占义"
+    title: "基于学习的鲁棒三维射影重建"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "30(02): 309–317"
+
+  # 胡立华 — 2017
+  - owner: "胡立华"
+    year: 2017
+    authors: "Wang W; Lihua Hu; Zhanyi Hu"
+    title: "Energy-based multi-view piecewise planar stereo"
+    venue: "Science China"
+    detail: "(03): 32–49"
+    note: "SCI"
+
+  - owner: "胡立华"
+    year: 2017
+    authors: "Zhu L J; Shen S H; Hu L H; Hu Z Y"
+    title: "Variational Building Modeling from Urban MVS Meshes"
+    venue: "The 5th International Conference on 3D Vision (3DV)"
+    detail: "Qingdao, China: 318–326"
+
+  - owner: "胡立华"
+    year: 2017
+    authors: "Xiaofeng Sun; Shuhan Shen; Hainan Cui; Lihua Hu; Zhanyi Hu"
+    title: "Geographic, Geometrical and Semantic Reconstruction of Urban Scene from High Resolution Oblique Aerial Images"
+    venue: "IEEE/CAA Journal of Automatica Sinica"
+    detail: "1–13"
+
+  - owner: "胡立华"
+    year: 2017
+    authors: "王俊伟; 张素兰; 胡立华"
+    title: "一种基于二进制分辨矩阵的视觉单词约简方法"
+    venue: "太原科技大学学报"
+    detail: "38(05): 359–364"
+
+  - owner: "胡立华"
+    year: 2017
+    authors: "王波; 胡立华; 张彩霞; 许华荣"
+    title: "P3P问题的解与本质二次曲线对交点之间的关系"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "29(06): 1022–1027"
+
+  - owner: "胡立华"
+    year: 2017
+    authors: "曲霄红; 胡立华"
+    title: "基于计算机视觉的大型机械装备逆向工程的研究"
+    venue: "山西大同大学学报(自然科学版)"
+    detail: "33(01): 10–15"
+
+  # 胡立华 — 2016
+  - owner: "胡立华"
+    year: 2016
+    authors: "王亚平; 张素兰; 张继福; 胡立华"
+    title: "基于模糊概念格的视觉单词生成方法"
+    venue: "小型微型计算机系统"
+    detail: "37(08): 1868–1872"
+
+  # 胡立华 — 2015
+  - owner: "胡立华"
+    year: 2015
+    authors: "Hu L H; Wang B; Zhang J"
+    title: "Singular points in the optical center distribution of P3P solutions"
+    venue: "Mathematical Problems in Engineering"
+    detail: "2015"
+    note: "SCI"
+
+  - owner: "胡立华"
+    year: 2015
+    authors: "胡立华; 张继福; 张素兰"
+    title: "大型物体视觉测量模拟和精度分析"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "27(12): 2272–2281"
+
+  - owner: "胡立华"
+    year: 2015
+    authors: "胡立华; 张继福; 张素兰; 李晓明"
+    title: "基于单幅图像的摄像机畸变参数估计方法"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "27(09): 1743–1749"
+
+  - owner: "胡立华"
+    year: 2015
+    authors: "傅康平; 王伟; 胡立华; 胡占义"
+    title: "结构化场景重建中一种融合直线信息的平面拟合方法"
+    venue: "中国科学: 信息科学"
+    detail: "45(07): 889–902"
+
+  - owner: "胡立华"
+    year: 2015
+    authors: "张素兰; 张继福; 胡立华; 褚萌"
+    title: "基于形式概念分析的图像场景语义标注模型"
+    venue: "计算机应用"
+    detail: "35(04): 1093–1096"
+
+  - owner: "胡立华"
+    year: 2015
+    authors: "钟利华; 张素兰; 胡立华; 张继福"
+    title: "基于概念格层次分析的视觉词典生成方法"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "27(01): 136–141"
+
+  # 胡立华 — 2014 及以前
+  - owner: "胡立华"
+    year: 2014
+    authors: "胡立华; 张继福"
+    title: "关于Hough变换最小化参数空间的一点讨论"
+    venue: "计算机辅助设计与图形学学报"
+    detail: "26(08): 1258–1262"
+
+  - owner: "胡立华"
+    year: 2014
+    authors: "胡立华; 张继福"
+    title: "基于图像的四边形自动检测方法"
+    venue: "小型微型计算机系统"
+    detail: "35(08): 1911–1915"
+
+  - owner: "胡立华"
+    year: 2012
+    authors: "张素兰; 郭平; 张继福; 胡立华"
+    title: "图像语义自动标注及其粒度分析方法"
+    venue: "自动化学报"
+    detail: "38(05): 688–697"
+
+  - owner: "胡立华"
+    year: 2011
+    authors: "胡立华; 张继福; 张素兰"
+    title: "一种基于剪枝的横向分块概念格构造算法"
+    venue: "小型微型计算机系统"
+    detail: "32(07): 1394–1399"
+
+  - owner: "胡立华"
+    year: 2008
+    authors: "张继福; 蒋义勇; 胡立华; 蔡江辉; 张素兰"
+    title: "基于概念格的天体光谱离群数据识别方法"
+    venue: "自动化学报"
+    detail: "(09): 1060–1066"
+
+  - owner: "胡立华"
+    year: 2006
+    authors: "张继福; 张素兰; 胡立华"
+    title: "约束概念格及其构造方法"
+    venue: "智能系统学报"
+    detail: "(02): 31–38"
+
+  - owner: "胡立华"
+    year: 2006
+    authors: "胡立华; 张继福; 张素兰"
+    title: "基于剪枝的概念格渐进式构造"
+    venue: "计算机应用"
+    detail: "(07): 1659–1661"
+
+  - owner: "胡立华"
+    year: 2006
+    authors: "胡立华; 张继福; 张素兰"
+    title: "基于概念格的分类规则提取算法及其应用"
+    venue: "全国第17届计算机科学与技术应用（CACIS）学术会议论文集"
+    detail: "4"
+
+# ---------------------------------------------------------------------------
+# 三、专利
+# ---------------------------------------------------------------------------
+patents:
+  - owner: "胡立华"
+    title: "基于卷积神经网络和概念格的图像语义完备标注方法"
+    inventors: "张素兰; 李雯莉; 胡立华; 张继福; 杨海峰"
+    number: "CN111079840B"
+    region: "山西省"
+    date: "2022-07-01"
+    type: "发明专利"
+
+  - owner: "胡立华"
+    title: "一种基于子空间聚类的机械产品质量分析方法"
+    inventors: "庞宁; 张继福; 胡立华"
+    number: "CN112434923A"
+    region: "山西省"
+    date: "2021-03-02"
+    type: "发明专利"
+
+  - owner: "胡立华"
+    title: "一种产品电子监管码检测装置"
+    inventors: "胡立华; 胡建华"
+    number: "CN204314929U"
+    region: "山西省"
+    date: "2015-05-06"
+    type: "实用新型"
+
+  - owner: "胡立华"
+    title: "基于约束频繁模式的天体光谱数据相关性分析方法及系统"
+    inventors: "赵旭俊; 张继福; 蔡江辉; 胡立华; 杨海峰"
+    number: "CN101071078"
+    region: "山西省"
+    date: "2007-11-14"
+    type: "发明专利"
+
+# ---------------------------------------------------------------------------
+# 四、软件著作权
+# ---------------------------------------------------------------------------
+software:
+  - owner: "胡立华"
+    title: "基于影像空间的古建筑三维重建软件 V1.0"
+    authors: "梁文浩; 胡立华"
+    number: "2021SR0775211"
+    region: "山西省"
+    date: "2021-06-01"

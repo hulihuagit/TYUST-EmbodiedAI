@@ -1,81 +1,72 @@
 ---
 layout: default
-title: 发表成果
+title: 科研成果
 ---
 
-{% assign papers = site.data.publications.papers | sort: "year" | reverse %}
-{% assign latest_year = papers.first.year %}
-{% assign earliest_year = papers.last.year %}
+{% assign projects = site.data.publications.projects %}
+{% assign featured_papers = site.data.publications.papers | sort: "home_priority" | reverse %}
+{% assign faculty_papers = site.data.publications.faculty_papers | sort: "year" | reverse %}
+{% assign patents = site.data.publications.patents %}
+{% assign softwares = site.data.publications.software %}
+{% assign total_papers = featured_papers.size | plus: faculty_papers.size %}
+
+{% assign all_papers = "" | split: "," %}
+{% for p in featured_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
+{% for p in faculty_papers %}{% assign all_papers = all_papers | push: p %}{% endfor %}
+{% assign all_papers = all_papers | sort: "year" | reverse %}
 
 <section class="page-hero">
   <span class="page-eyebrow">RESEARCH OUTPUT</span>
-  <h1>发表成果 <span class="page-hero-en">Publications</span></h1>
-  <p>记录中心成员在视觉感知、多模态融合与三维重建等方向的最新研究成果。</p>
+  <h1>科研成果 <span class="page-hero-en">Research Output</span></h1>
+  <p>汇总中心成员在科研项目、学术论文、发明专利与软件著作权等方面的成果。</p>
   <div class="page-hero-meta">
-    <span class="meta-pill">{{ papers.size }} 篇论文</span>
-    <span class="meta-pill">{{ latest_year }}{% if earliest_year != latest_year %} – {{ earliest_year }}{% endif %}</span>
+    <span class="meta-pill">{{ projects.size }} 项项目</span>
+    <span class="meta-pill">{{ total_papers }} 篇论文</span>
+    <span class="meta-pill">{{ patents.size }} 项专利</span>
+    <span class="meta-pill">{{ softwares.size }} 项软著</span>
   </div>
 </section>
 
-<section class="pub-section">
-  {% assign papers_by_year = papers | group_by: "year" %}
-  {% for year_group in papers_by_year %}
-  <div class="pub-year">
-    <div class="pub-year-label">
-      <span class="pub-year-num">{{ year_group.name }}</span>
-      <span class="pub-year-line"></span>
+<nav class="output-nav" aria-label="成果分类导航">
+  <a href="#projects"><span class="output-nav-num">01</span> 项目 <small>Projects</small><em>{{ projects.size }}</em></a>
+  <a href="#papers"><span class="output-nav-num">02</span> 论文 <small>Papers</small><em>{{ total_papers }}</em></a>
+  <a href="#patents"><span class="output-nav-num">03</span> 专利 <small>Patents</small><em>{{ patents.size }}</em></a>
+  <a href="#software"><span class="output-nav-num">04</span> 软著 <small>Software</small><em>{{ softwares.size }}</em></a>
+</nav>
+
+<!-- 01 项目 -->
+<section id="projects" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">01</span>
+      <div>
+        <h2>科研项目 <span class="output-heading-en">Projects</span></h2>
+        <p>近年主持及参与的国家自然科学基金、省部级、横向与教研项目</p>
+      </div>
     </div>
+    <span class="output-count">{{ projects.size }} 项</span>
+  </header>
 
-    <div class="pub-cards">
-      {% for p in year_group.items %}
-      <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
-        <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
-        <div class="pub-card-body">
-          <div class="pub-card-top">
-            <span class="pub-venue-badge">{{ p.venue_zh }}</span>
-            {% if p.featured %}<span class="pub-featured-badge">代表性成果</span>{% endif %}
-            {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
-          </div>
-
-          <h2 class="pub-title-zh">{{ p.title_zh }}</h2>
-          {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
-
-          <p class="pub-authors">{{ p.authors | join: ", " }}</p>
-
-          <p class="pub-venue-line">
-            <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
+  {% assign project_groups = projects | group_by: "owner" %}
+  {% for group in project_groups %}
+  <div class="output-group">
+    <h3 class="output-group-title">{{ group.name }} <span>{{ group.items.size }} 项</span></h3>
+    <div class="ach-list">
+      {% for item in group.items %}
+      <article class="ach-row">
+        <div class="ach-row-side">
+          <span class="ach-role">{{ item.role | default: "参与" }}</span>
+          {% if item.category == "教研项目" %}<span class="ach-kind">教研</span>{% endif %}
+        </div>
+        <div class="ach-row-body">
+          <h4 class="ach-title">{{ item.title }}</h4>
+          <p class="ach-meta">
+            <span>{{ item.fund }}</span>
+            {% if item.grant %}<span class="ach-sep">·</span><span>编号 {{ item.grant }}</span>{% endif %}
+            {% if item.period %}<span class="ach-sep">·</span><span>{{ item.period }}</span>{% endif %}
+            {% if item.amount %}<span class="ach-sep">·</span><span>{{ item.amount }}</span>{% endif %}
+            {% if item.status %}<span class="ach-status">{{ item.status }}</span>{% endif %}
           </p>
-
-          {% if p.tags and p.tags.size > 0 %}
-          <div class="pub-tags">
-            {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
-          </div>
-          {% endif %}
-
-          {% if p.abstract_zh or p.abstract_en %}
-          <details class="pub-abstract">
-            <summary>查看摘要 Abstract</summary>
-            {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
-            {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
-          </details>
-          {% endif %}
-
-          <div class="pub-actions">
-            {% if p.pdf %}
-            <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
-              <span class="btn-icon">&#128196;</span> 下载 PDF
-            </a>
-            {% endif %}
-            {% if p.doi_url %}
-            <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
-              DOI: {{ p.doi }}
-            </a>
-            {% elsif p.url %}
-            <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
-              官方链接 <span class="btn-arrow">&#8599;</span>
-            </a>
-            {% endif %}
-          </div>
         </div>
       </article>
       {% endfor %}
@@ -84,4 +75,171 @@ title: 发表成果
   {% endfor %}
 </section>
 
-<div class="pub-footnote">更多成果正在整理更新中 · More publications coming soon</div>
+<!-- 02 论文 -->
+<section id="papers" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">02</span>
+      <div>
+        <h2>学术论文 <span class="output-heading-en">Papers</span></h2>
+        <p>中心成员发表的期刊与会议论文，按发表年份倒序排列</p>
+      </div>
+    </div>
+    <span class="output-count">{{ total_papers }} 篇</span>
+  </header>
+
+  <h3 class="output-subhead">代表性成果 <span>Featured Papers</span></h3>
+  <div class="pub-cards">
+    {% for p in featured_papers %}
+    <article class="pub-card{% if p.featured %} pub-card--featured{% endif %}">
+      <div class="pub-card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+      <div class="pub-card-body">
+        <div class="pub-card-top">
+          <span class="pub-venue-badge">{{ p.venue_zh }}</span>
+          {% if p.featured %}<span class="pub-featured-badge">代表性成果</span>{% endif %}
+          {% if p.date %}<span class="pub-date">{{ p.date }}</span>{% endif %}
+        </div>
+
+        <h4 class="pub-title-zh">{{ p.title_zh }}</h4>
+        {% if p.title_en %}<p class="pub-title-en">{{ p.title_en }}</p>{% endif %}
+
+        <p class="pub-authors">{{ p.authors | join: ", " }}</p>
+
+        <p class="pub-venue-line">
+          <em>{{ p.venue_en }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% if p.year %}, {{ p.year }}{% endif %}
+        </p>
+
+        {% if p.tags and p.tags.size > 0 %}
+        <div class="pub-tags">
+          {% for tag in p.tags %}<span class="pub-tag">{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if p.abstract_zh or p.abstract_en %}
+        <details class="pub-abstract">
+          <summary>查看摘要 Abstract</summary>
+          {% if p.abstract_zh %}<p>{{ p.abstract_zh }}</p>{% endif %}
+          {% if p.abstract_en %}<p>{{ p.abstract_en }}</p>{% endif %}
+        </details>
+        {% endif %}
+
+        <div class="pub-actions">
+          {% if p.pdf %}
+          <a class="pub-btn pub-btn--primary" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">
+            <span class="btn-icon">&#128196;</span> 下载 PDF
+          </a>
+          {% endif %}
+          {% if p.doi_url %}
+          <a class="pub-btn pub-btn--outline" href="{{ p.doi_url }}" target="_blank" rel="noopener">
+            DOI: {{ p.doi }}
+          </a>
+          {% elsif p.url %}
+          <a class="pub-btn pub-btn--outline" href="{{ p.url }}" target="_blank" rel="noopener">
+            官方链接 <span class="btn-arrow">&#8599;</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <h3 class="output-subhead output-subhead--spaced">全部论文一览 <span>All Papers</span></h3>
+  <div class="paper-list">
+    {% for p in all_papers %}
+    <article class="paper-row">
+      <div class="paper-year">{{ p.year }}</div>
+      <div class="paper-body">
+        <p class="paper-authors">
+          {% if p.authors %}{% if p.authors.first %}{{ p.authors | join: "; " }}{% else %}{{ p.authors }}{% endif %}{% endif %}
+        </p>
+        <h4 class="paper-title">{% if p.title_zh %}{{ p.title_zh }}{% else %}{{ p.title }}{% endif %}</h4>
+        <p class="paper-venue">
+          {% if p.venue_en %}<em>{{ p.venue_en }}</em>{% elsif p.venue %}<em>{{ p.venue }}</em>{% endif %}
+          {% if p.volume %}, {{ p.volume }}{% endif %}
+          {% if p.pages %}, {{ p.pages }}{% endif %}
+          {% if p.detail %}, {{ p.detail }}{% endif %}
+          {% if p.note %}<span class="paper-note">（{{ p.note }}）</span>{% endif %}
+        </p>
+      </div>
+      <div class="paper-side">
+        {% if p.owner %}<span class="ach-owner">{{ p.owner }}</span>{% endif %}
+        {% if p.pdf %}<a class="paper-link" href="{{ p.pdf | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+        {% if p.doi_url %}<a class="paper-link" href="{{ p.doi_url }}" target="_blank" rel="noopener">DOI</a>{% elsif p.url %}<a class="paper-link" href="{{ p.url }}" target="_blank" rel="noopener">链接</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 03 专利 -->
+<section id="patents" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">03</span>
+      <div>
+        <h2>专利 <span class="output-heading-en">Patents</span></h2>
+        <p>中心成员申请与授权的发明专利及实用新型专利</p>
+      </div>
+    </div>
+    <span class="output-count">{{ patents.size }} 项</span>
+  </header>
+
+  <div class="ach-list">
+    {% for item in patents %}
+    <article class="ach-row ach-row--patent">
+      <div class="ach-row-side">
+        <span class="ach-role">{{ item.type }}</span>
+      </div>
+      <div class="ach-row-body">
+        <h4 class="ach-title">{{ item.title }}</h4>
+        <p class="ach-meta">
+          <span>发明人：{{ item.inventors }}</span>
+          <span class="ach-sep">·</span>
+          <span>{{ item.region }}：{{ item.number }}</span>
+          <span class="ach-sep">·</span>
+          <span>{{ item.date }}</span>
+        </p>
+      </div>
+      <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 04 软著 -->
+<section id="software" class="output-section">
+  <header class="output-heading">
+    <div class="output-heading-main">
+      <span class="output-index">04</span>
+      <div>
+        <h2>软件著作权 <span class="output-heading-en">Software Copyrights</span></h2>
+        <p>中心成员登记的软件著作权</p>
+      </div>
+    </div>
+    <span class="output-count">{{ softwares.size }} 项</span>
+  </header>
+
+  <div class="ach-list">
+    {% for item in softwares %}
+    <article class="ach-row ach-row--patent">
+      <div class="ach-row-side">
+        <span class="ach-role">登记</span>
+      </div>
+      <div class="ach-row-body">
+        <h4 class="ach-title">{{ item.title }}</h4>
+        <p class="ach-meta">
+          <span>著作权人：{{ item.authors }}</span>
+          <span class="ach-sep">·</span>
+          <span>{{ item.region }}：{{ item.number }}</span>
+          <span class="ach-sep">·</span>
+          <span>{{ item.date }}</span>
+        </p>
+      </div>
+      <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="pub-footnote">成果数据依据教师个人主页与简历整理，将持续更新 · Research output is continuously updated</div>
