@@ -304,7 +304,7 @@ title: 科研成果
 </section>
 {% endif %}
 
-<!-- 科研现场：事件相机小组数据采集影像 -->
+<!-- 科研现场：事件相机小组数据采集画面 -->
 {% if site.features.research_in_action %}
 <section id="fieldwork" class="output-section">
   <header class="output-heading">
@@ -319,14 +319,12 @@ title: 科研成果
 
   <div class="fieldwork-grid">
     <figure class="fieldwork-item">
-      <video controls preload="metadata" playsinline
-             src="{{ '/assets/videos/event-camera-realsense.mp4' | relative_url }}"
-             aria-label="Intel RealSense Viewer 数据采集画面"></video>
+      <img src="{{ '/assets/images/event-camera-realsense.jpg' | relative_url }}"
+           alt="Intel RealSense Viewer 数据采集画面" loading="lazy">
     </figure>
     <figure class="fieldwork-item">
-      <video controls preload="metadata" playsinline
-             src="{{ '/assets/videos/event-camera-arenaview.mp4' | relative_url }}"
-             aria-label="ArenaView MP 数据采集画面"></video>
+      <img src="{{ '/assets/images/event-camera-arenaview.jpg' | relative_url }}"
+           alt="ArenaView MP 数据采集画面" loading="lazy">
     </figure>
   </div>
   <p class="fieldwork-caption">事件相机小组在投入地采集数据</p>
