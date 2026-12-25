@@ -1611,16 +1611,6 @@ body {
   color: #b8c4d6;
 }
 
-.ach-status {
-  display: inline-block;
-  margin-left: 0.45rem;
-  font-size: 0.7rem;
-  color: #4b6b52;
-  background: #eef6f0;
-  border-radius: 4px;
-  padding: 0.05rem 0.4rem;
-}
-
 .ach-row-tag {
   flex-shrink: 0;
   padding-top: 0.1rem;

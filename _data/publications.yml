@@ -107,7 +107,6 @@ projects:
     fund: "国家自然科学基金面上项目"
     grant: "62273248"
     period: "2023.1–2026.12"
-    amount: "54万"
     role: "主持"
     category: "科研项目"
 
@@ -116,18 +115,14 @@ projects:
     fund: "北京工商大学重点实验室项目"
     grant: "IIBD-2021-KF08"
     period: "2021.8–2023.7"
-    amount: "3万"
     role: "负责人"
-    status: "在研"
     category: "科研项目"
 
   - owner: "胡立华"
     title: "基于RGBD的复杂物体分割与识别系统"
     fund: "横向项目"
     period: "2021.5–2023.6"
-    amount: "45万"
     role: "负责人"
-    status: "在研"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -135,7 +130,6 @@ projects:
     fund: "国家自然科学基金"
     grant: "61873264"
     period: "2019.1–2022.12"
-    amount: "76万"
     role: "本校负责人"
     category: "科研项目"
 
@@ -144,9 +138,7 @@ projects:
     fund: "国家自然科学基金青年项目"
     grant: "61402316"
     period: "2015.1–2017.12"
-    amount: "27万"
     role: "主持"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -154,9 +146,7 @@ projects:
     fund: "校博士启动基金"
     grant: "20162009"
     period: "2016.1–2018.12"
-    amount: "20万"
     role: "主持"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -164,7 +154,6 @@ projects:
     fund: "辽宁省自然科学基金"
     grant: "2020-KF-22-14"
     period: "2020.5–2022.5"
-    amount: "5万"
     role: "第二负责人"
     category: "科研项目"
 
@@ -174,7 +163,6 @@ projects:
     grant: "61272263"
     period: "2013.1–2016.12"
     role: "参与"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -183,7 +171,6 @@ projects:
     grant: "60773014"
     period: "2008.1–2010.12"
     role: "参与"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -192,15 +179,12 @@ projects:
     grant: "60573075"
     period: "2006.1–2008.12"
     role: "参与"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
     title: "校青年基金"
     fund: "校青年基金"
-    amount: "0.5万"
     role: "主持"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "胡立华"
@@ -250,7 +234,6 @@ projects:
     fund: "国家自然科学基金面上项目"
     grant: "61873293"
     role: "主持"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "余淼"
@@ -258,7 +241,6 @@ projects:
     fund: "国家自然科学基金青年项目"
     grant: "61802361"
     role: "合作单位负责人"
-    status: "已结题"
     category: "科研项目"
 
   - owner: "余淼"
@@ -266,14 +248,12 @@ projects:
     fund: "国家自然科学基金面上项目"
     grant: "62472463"
     role: "参与（排名第三）"
-    status: "在研"
     category: "科研项目"
 
   - owner: "余淼"
     title: "基于DeepSeek大语言模型客房服务机器人原型系统开发"
     fund: "横向项目"
     role: "主持"
-    status: "在研"
     category: "科研项目"
 
   - owner: "姚晓玲"
@@ -281,9 +261,7 @@ projects:
     fund: "国家自然科学基金面上项目"
     grant: "62172293"
     period: "2022.1–2025.12"
-    amount: "60万"
     role: "参与"
-    status: "资助期满"
     category: "科研项目"
 
 # ---------------------------------------------------------------------------
