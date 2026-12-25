@@ -24,6 +24,7 @@ groups:
 
       - name: "胡建华"
         photo: "hujianhua.jpg"
+        origin: "山西忻州"
         role: "研究员 · 硕士生导师"
         research: "具身智能机器人、柔性控制系统、高性能增材制造"
         emails:
