@@ -841,8 +841,8 @@ body {
 
 .direction-project-row--media {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 380px);
-  gap: 1.6rem;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.2rem;
   align-items: start;
 }
 
@@ -852,7 +852,7 @@ body {
 
 .direction-project {
   display: flex;
-  gap: 0.55rem;
+  gap: 0.6rem;
   align-items: flex-start;
   text-decoration: none;
   padding: 0.55rem 0.6rem;
@@ -866,22 +866,22 @@ body {
 
 .project-arrow {
   color: var(--highlight);
-  font-size: 0.75rem;
-  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
 }
 
 .project-text strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 1.02rem;
   color: var(--accent);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .project-text small {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .direction-projects--empty {
@@ -890,37 +890,31 @@ body {
   text-align: center;
 }
 
-/* 方向代表项目展示媒体（图片 / 循环视频） */
+/* 方向代表项目展示媒体（图片 / 循环视频，小尺寸、按原比例） */
+.direction-media-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: center;
+  justify-self: center;
+}
+
 .direction-media {
   margin: 0;
+  width: 220px;
+  max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   overflow: hidden;
-  background: #0f172a;
+  background: var(--surface);
 }
 
 .direction-media video,
 .direction-media img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #0f172a;
-}
-
-/* 竖屏素材：按原比例显示，不裁切、不留黑边 */
-.direction-media--portrait {
-  width: 230px;
-  max-width: 100%;
-  justify-self: center;
-  background: var(--surface);
-}
-
-.direction-media--portrait video,
-.direction-media--portrait img {
-  width: 100%;
   height: auto;
-  aspect-ratio: 360 / 610;
+  aspect-ratio: auto;
   object-fit: contain;
   background: #0f172a;
 }
@@ -928,20 +922,20 @@ body {
 .direction-media figcaption {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.5rem 0.75rem;
+  gap: 0.12rem;
+  padding: 0.4rem 0.6rem;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
 
 .direction-media figcaption strong {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--primary);
 }
 
 .direction-media figcaption span {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--muted);
 }
 
@@ -955,8 +949,8 @@ body {
     gap: 1rem;
   }
 
-  .direction-media--portrait {
-    width: 220px;
+  .direction-media-group {
+    justify-self: start;
   }
 }
 
@@ -2147,7 +2141,7 @@ body {
 
 .spotlight-honors {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 1rem;
 }
 
@@ -2245,19 +2239,54 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.spotlight-honor-ach {
+  margin-top: 0.4rem;
+}
+
+.spotlight-honor-ach + .spotlight-honor-ach {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(240, 200, 124, 0.28);
+}
+
+.spotlight-honor-kind {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7a1020;
+  background: linear-gradient(135deg, #ffe2a4, #e5bc6c);
+  border-radius: 4px;
+  padding: 0.08rem 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
 .spotlight-honor-paper {
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.6;
   color: #fffaf0;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .spotlight-honor-venue {
   font-size: 0.74rem;
   line-height: 1.55;
   color: #f0d5a8;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.spotlight-honor-sw {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #fff5e2;
+  margin: 0 0 0.2rem;
+}
+
+.spotlight-honor-sw small {
+  font-size: 0.7rem;
+  color: #f0d5a8;
+  font-variant-numeric: tabular-nums;
 }
 
 .spotlight-honor-links {

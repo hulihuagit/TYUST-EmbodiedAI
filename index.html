@@ -87,7 +87,7 @@ title: 首页
         </div>
       </div>
       <p class="direction-desc">{{ dir.description_zh }}</p>
-      {% if dir.projects.size > 0 %}
+      {% if dir.projects and dir.projects.size > 0 %}
       <div class="direction-projects">
         <div class="direction-projects-label">代表项目</div>
         {% for project in dir.projects %}
@@ -100,24 +100,28 @@ title: 首页
             </span>
           </a>
           {% if project.media %}
-          <figure class="direction-media{% if project.media.portrait %} direction-media--portrait{% endif %}">
-            {% if project.media.type == "image" %}
-            <img src="{{ project.media.src }}" alt="{{ project.media.caption | default: project.name }}" loading="lazy">
-            {% else %}
-            <video src="{{ project.media.src }}" autoplay muted loop playsinline preload="metadata"
-                   aria-label="{{ project.media.caption | default: project.name }}"></video>
-            {% endif %}
-            <figcaption>
-              <strong>{{ project.name }}</strong>
-              {% if project.media.caption %}<span>{{ project.media.caption }}</span>{% endif %}
-            </figcaption>
-          </figure>
+          <div class="direction-media-group{% if project.media.size > 1 %} direction-media-group--stack{% endif %}">
+            {% for m in project.media %}
+            <figure class="direction-media{% if m.compact %} direction-media--compact{% endif %}">
+              {% if m.type == "image" %}
+              <img src="{{ m.src }}" alt="{{ m.caption | default: project.name }}" loading="lazy">
+              {% else %}
+              <video src="{{ m.src }}" autoplay muted loop playsinline preload="metadata"
+                     aria-label="{{ m.caption | default: project.name }}"></video>
+              {% endif %}
+              {% if m.caption %}
+              <figcaption>
+                <strong>{{ project.name }}</strong>
+                <span>{{ m.caption }}</span>
+              </figcaption>
+              {% endif %}
+            </figure>
+            {% endfor %}
+          </div>
           {% endif %}
         </div>
         {% endfor %}
       </div>
-      {% else %}
-      <div class="direction-projects direction-projects--empty">相关项目持续推进中</div>
       {% endif %}
     </div>
     {% endfor %}

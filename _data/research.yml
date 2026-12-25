@@ -1,11 +1,12 @@
 # 首页研究方向数据
-# 每个方向下的 projects 可附带可选 media 字段，用于在该代表项目右侧展示图片或视频：
+# 每个方向下的 projects 可附带可选 media 列表，用于在该代表项目右侧展示图片或视频：
 #   media:
-#     type: "video" 或 "image"
-#     src: "/TYUST-EmbodiedAI/assets/videos/xxx.mp4" 或图片路径
-#     caption: "展示说明（可选）"
-#     portrait: true  （竖屏素材，按原始比例显示，不裁切）
-# 不配置 media 的项目只显示文字；日后新增展示素材只需在此添加几行即可。
+#     - type: "video" 或 "image"
+#       src: "/TYUST-EmbodiedAI/assets/videos/xxx.mp4" 或图片路径
+#       caption: "展示说明（可选，不填则不显示图注）"
+#       portrait: true  （竖屏素材，按原始比例显示，不裁切）
+#       compact: true   （小尺寸配图，按自然比例显示）
+# 不配置 media 的项目只显示文字；无代表项目的方向不写 projects 字段。
 directions:
   - title_en: "Tactile Sensing"
     title_zh: "触觉感知"
@@ -16,15 +17,23 @@ directions:
         url: "/TYUST-EmbodiedAI/projects/tactile_sensing/magnetic-sensor/"
         homepage_description: "基于多尺度门控交互网络(MSGI-Net)的磁触觉传感器分类研究，包含数据采集、预处理、模型训练和评估的完整流程。"
         media:
-          type: "video"
-          src: "/TYUST-EmbodiedAI/assets/videos/magnetic-tactile.mp4"
-          caption: "磁触觉物体识别演示 · 采集磁场信号"
+          - type: "video"
+            src: "/TYUST-EmbodiedAI/assets/videos/magnetic-tactile.mp4"
+            caption: "磁触觉物体识别演示 · 采集磁场信号"
+            compact: true
       - name: "触觉摩擦检测"
         url: "/TYUST-EmbodiedAI/projects/tactile_sensing/friction-detection/"
         homepage_description: "基于深度学习的触觉摩擦检测研究，包含时频双支融合网络及KNN、ResNet、Transformer、VGG等多种网络模型的对比实验。"
       - name: "MambaVision触觉识别"
         url: "/TYUST-EmbodiedAI/projects/tactile_sensing/mambavision-tactile/"
         homepage_description: "基于MambaVision的触觉物体识别研究，在Calandra、TAG、ObjectFolder三个触觉数据集上进行对比实验。"
+        media:
+          - type: "image"
+            src: "/TYUST-EmbodiedAI/assets/images/tactile-vision-input.png"
+            compact: true
+          - type: "image"
+            src: "/TYUST-EmbodiedAI/assets/images/tactile-query.png"
+            compact: true
 
   - title_en: "Dynamic Vision"
     title_zh: "动态视觉"
@@ -35,43 +44,22 @@ directions:
         url: "/TYUST-EmbodiedAI/projects/event_camera/UAV-Tracking-System/"
         homepage_description: "一套基于事件相机+时间表面表示的高速运动小目标检测与追踪软件平台。输入异步事件流 -> 时间表面转换 -> 多尺度检测 -> KCF+卡尔曼跟踪 -> 视频输出。支持模拟数据与FRED真实数据双模式，已封装为PySide6桌面应用。"
         media:
-          type: "video"
-          src: "/TYUST-EmbodiedAI/assets/videos/uav-tracking.mp4"
-          caption: "无人机追踪系统演示 · 事件相机视角"
-          portrait: true
+          - type: "video"
+            src: "/TYUST-EmbodiedAI/assets/videos/uav-tracking.mp4"
+            caption: "无人机追踪系统演示 · 事件相机视角"
+            compact: true
 
   - title_en: "Pose Estimation"
     title_zh: "姿态估计"
     description_en: "Object and human pose estimation for robotic manipulation."
     description_zh: "研究无 CAD 模板的物体六自由度位姿与尺寸估计、人体运动姿态分析。"
-    projects:
-      - name: "GN: Geometric-Net 位姿与尺寸估计"
-        url: "/TYUST-EmbodiedAI/publications/#papers"
-        homepage_description: "无 CAD 模板的几何级物体位姿与尺寸估计方法（IEEE CASE 2024）"
-      - name: "MoFCNet 人体运动预测"
-        url: "/TYUST-EmbodiedAI/publications/#papers"
-        homepage_description: "基于 IMU 的髋部助行外骨骼人体运动预测网络（IEEE RA-L 2023）"
 
   - title_en: "Motion Planning"
     title_zh: "运动规划"
     description_en: "Trajectory optimization and sampling-based motion planning for robots."
     description_zh: "面向复杂环境与机器人操作，研究轨迹优化、任务约束采样规划与多空间平滑过渡。"
-    projects:
-      - name: "任务约束运动规划采样优化算法"
-        url: "/TYUST-EmbodiedAI/publications/#papers"
-        homepage_description: "A sampling-based optimized algorithm for task-constrained motion planning（IJARS 2019）"
-      - name: "多启发式 A* 机械臂路径规划"
-        url: "/TYUST-EmbodiedAI/publications/#papers"
-        homepage_description: "基于停滞检测的多启发式 A* 算法，用于杂乱环境下的机械臂路径规划（IEEE Access 2019）"
 
   - title_en: "3D Perception"
     title_zh: "三维感知"
     description_en: "Point cloud registration, novel view synthesis and 3D reconstruction."
     description_zh: "围绕点云配准、稀疏视角新视角合成与古建筑三维重建，构建高精度三维表达。"
-    projects:
-      - name: "CFG-NeRF 稀疏视角古建筑重建"
-        url: "/TYUST-EmbodiedAI/publications/#papers"
-        homepage_description: "坐标-特征门协同优化的稀疏视角古建筑重建方法（Pattern Analysis and Applications, 2026）"
-      - name: "三维点云配准系统 V1.0"
-        url: "/TYUST-EmbodiedAI/publications/#software"
-        homepage_description: "基于双层多目标优化的三维点云配准系统，已登记软件著作权（2026SR0866018）"

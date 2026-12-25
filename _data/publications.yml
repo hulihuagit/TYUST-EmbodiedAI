@@ -20,7 +20,15 @@
 # projects        科研项目（按起始年份倒序；含 owner/title/fund/grant/period/year/role）
 # faculty_papers  教师发表的学术论文（按年份倒序展示）
 # patents         授权/公开专利
-# software        计算机软件著作权
+# software            计算机软件著作权
+# spotlight_students  关于页「学生风采」展示顺序（含金量高、成果多的学生靠前；含论文或软著的学生）
+
+spotlight_students:
+  - "付明源"
+  - "范成龙"
+  - "尹荣荣"
+  - "白浪"
+  - "石凯志"
 
 papers:
   - owner: "范成龙"
@@ -1036,6 +1044,14 @@ software:
     number: "2026SR0690193"
     region: "登记号"
     date: "2026-06-26"
+
+  - owner: "胡立华、胡建华"
+    members: "白浪、胡立华、胡建华、石凯志、范成龙"
+    title: "磁滑移触觉传感器数据采集与三维可视化系统 V1.0"
+    authors: "太原科技大学; 白浪; 胡立华; 胡建华; 石凯志; 范成龙"
+    number: "2026SR0622412"
+    region: "登记号"
+    date: "2026-05-26"
 
   - owner: "胡立华、姚晓玲"
     members: "尹荣荣、胡立华、姚晓玲"
