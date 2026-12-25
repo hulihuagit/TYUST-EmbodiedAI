@@ -196,11 +196,9 @@ title: 科研成果
         <div class="ach-row-body">
           <h4 class="ach-title">{{ item.title }}</h4>
           <p class="ach-meta">
-            <span>发明人：{{ item.inventors }}</span>
-            <span class="ach-sep">·</span>
+            {% if item.inventors %}<span>发明人：{{ item.inventors }}</span><span class="ach-sep">·</span>{% elsif item.applicant %}<span>申请人：{{ item.applicant }}</span><span class="ach-sep">·</span>{% endif %}
             <span>{{ item.region }}：{{ item.number }}</span>
-            <span class="ach-sep">·</span>
-            <span>{{ item.date }}</span>
+            {% if item.date %}<span class="ach-sep">·</span><span>{{ item.date }}</span>{% endif %}
           </p>
         </div>
         <div class="ach-row-tag"><span class="ach-owner">{{ item.owner }}</span></div>

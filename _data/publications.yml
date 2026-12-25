@@ -219,6 +219,181 @@ projects:
 # 二、教师学术论文（按年份倒序）
 # ---------------------------------------------------------------------------
 faculty_papers:
+  # 胡建华（中国科学院自动化研究所研究员，见论文与专利清单）
+  - owner: "胡建华"
+    year: 2026
+    authors: "Wei Wang, Jianhua Hu, Yixing Wang, Jingru Wang, Qiulei Dong, Zhanyi Hu"
+    title: "Active Learning–Based Structure Parsing of Ancient Chinese Architectures: A Benchmark Dataset and Baseline"
+    venue: "Expert Systems with Applications"
+
+  - owner: "胡建华"
+    year: 2026
+    authors: "Hu Lihua, Wang Saiwei, Hu Jianhua, Yao Xiaoling, Zhang Sulan"
+    title: "CFG-NeRF: coordinate-feature-gate collaborative optimization for sparse-view ancient architecture reconstruction"
+    venue: "Pattern Analysis and Applications"
+    detail: "2026, 29(1)"
+
+  - owner: "胡建华"
+    year: 2026
+    authors: "喇孝伟, 胡立华, 胡建华, 等"
+    title: "融合位置编码和重叠掩模的低重叠点云配准网络"
+    venue: "计算机应用, 1–13[2026-03-02]"
+
+  - owner: "胡建华"
+    year: 2025
+    authors: "Haotian Wang, Jieren Deng, Chengbao Liu, Jie Tan, Jianhua Hu"
+    title: "FGISN: Fine-Grained Instance Segmentation Networks in Cluttered Environments Based on Multi-scale Fusion with RGBD Sensor"
+    venue: "IEEE Sensors Journal"
+    detail: "2025, 25(24): 44163–44173"
+
+  - owner: "胡建华"
+    year: 2025
+    authors: "Wang Zengmao, Hu Jianhua, Tang Qifei, Gao Wei"
+    title: "COAL: Robust Contrastive Learning-Based Visual Navigation Framework"
+    venue: "Journal of Field Robotics"
+
+  - owner: "胡建华"
+    year: 2025
+    authors: "Zhao Gao, Jieren Deng, Zihao Wan, Haojian Zhang, Yunkuan Wang, Jianhua Hu"
+    title: "Grasp-CLIP: Pick Up What You Want"
+    venue: "2025 IEEE International Conference on Industrial Technology"
+
+  - owner: "胡建华"
+    year: 2025
+    authors: "孙琦, 胡建华, 胡立华, 等"
+    title: "融合转置注意力的自监督单目深度估计方法"
+    venue: "计算机技术与发展"
+    detail: "2025, 35(09): 38–45"
+
+  - owner: "胡建华"
+    year: 2025
+    authors: "姬硕, 胡立华, 张素兰, 胡建华, 等"
+    title: "基于双重注意力和匹配矩阵优化的点云配准算法"
+    venue: "计算机技术与发展"
+    detail: "2025, 35(05): 97–105"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "胡立华, 李小平, 胡建华, 等"
+    title: "基于四叉树先验辅助的多视图立体方法"
+    venue: "计算机应用"
+    detail: "2024, 44(11): 3556–3564"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Jieren Deng, Haojian Zhang, Kun Ding, Jianhua Hu, Xingxuan Zhang, Yunkuan Wang"
+    title: "Zero-shot Generalizable Incremental Learning for Vision-Language Object Detection"
+    venue: "The Thirty-eighth Annual Conference on Neural Information Processing Systems (NeurIPS 2024)"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Jieren Deng, Haojian Zhang, Jianhua Hu, Xingxuan Zhang, Yunkuan Wang"
+    title: "Memory-based Error Label Suppression for Embodied Self-Improving Object Detection"
+    venue: "2024 IEEE 20th International Conference on Automation Science and Engineering (CASE)"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Zihao Wan, Haojian Zhang, Jianhua Hu, Yunkuan Wang"
+    title: "GN: Geometric-Net for Geometric-Level Pose and Size Estimation without CAD Templates"
+    venue: "2024 IEEE 20th International Conference on Automation Science and Engineering (CASE)"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Z. Wan, J. Hu, Y. Wang"
+    title: "SGN: Semantic-Guided Net for 3D Semantic Segmentation in Cluttered Scenes"
+    venue: "2023 8th International Conference on Control, Robotics and Cybernetics (CRC)"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Zihao Wan, Haojian Zhang, Jianhua Hu, Jieren Deng, Yunkuan Wang"
+    title: "IGN: Instance-Guided Net for 3-D Instance Segmentation in Cluttered Scenes via Monocular Depth Sensor"
+    venue: "IEEE Sensors Journal, vol. 24, no. 15, pp. 24377–24387, 1 Aug. 2024"
+    doi: "10.1109/JSEN.2024.3416149"
+
+  - owner: "胡建华"
+    year: 2024
+    authors: "Shao Yu, Hu Jianhua, Hu Lihua, Zhang Jifu, Wang Xinbo"
+    title: "Context feature fusion and enhanced non-maximum suppression for pedestrian detection in crowded scenes"
+    venue: "Multimedia Tools and Applications"
+
+  - owner: "胡建华"
+    year: 2023
+    authors: "Jieren Deng, Jianhua Hu, Haojian Zhang, Yunkuan Wang"
+    title: "Stable Robotic Grasping with Center-Guided Grasp Pose Estimation"
+    venue: "2023 8th International Conference on Control, Robotics and Cybernetics (CRC)"
+
+  - owner: "胡建华"
+    year: 2023
+    authors: "Zihao Wan, Jianhua Hu, Haojian Zhang, Yunkuan Wang"
+    title: "IAN: Instance-Augmented Net for 3D Instance Segmentation"
+    venue: "IEEE Robotics and Automation Letters"
+
+  - owner: "胡建华"
+    year: 2023
+    authors: "Jieren Deng, Haojian Zhang, Jianhua Hu, et al."
+    title: "Class Incremental Robotic Pick-and-place via Incremental Few-shot Object Detection"
+    venue: "IEEE Robotics and Automation Letters"
+
+  - owner: "胡建华"
+    year: 2023
+    authors: "Xingxuan Zhang, Haojian Zhang, Jianhua Hu, et al."
+    title: "Motion Forecasting Network (MoFCNet): IMU-Based Human Motion Forecasting for Hip Assistive Exoskeleton"
+    venue: "IEEE Robotics and Automation Letters"
+
+  - owner: "胡建华"
+    year: 2022
+    authors: "Xingxuan Zhang, Haojian Zhang, Jianhua Hu, et al."
+    title: "Gait Pattern Identification and Phase Estimation in Continuous Multi-locomotion Mode Based on Inertial Measurement Units"
+    venue: "IEEE Sensors Journal, Vol. 22, No. 17, 1 September 2022"
+
+  - owner: "胡建华"
+    year: 2019
+    authors: "Kai Mi, Peng Hao, Jun Zheng, Yunkuan Wang, Jianhua Hu"
+    title: "A Motion Planning Algorithm Based on Trajectory Optimization with Workspace Goal Region"
+    venue: "2019 IEEE International Conference on Mechatronics and Automation (ICMA)"
+
+  - owner: "胡建华"
+    year: 2019
+    authors: "Kai Mi, Haojian Zhang, Jun Zheng, Jianhua Hu, Dengxiang Zhuang, Yunkuan Wang"
+    title: "A sampling-based optimized algorithm for task-constrained motion planning"
+    venue: "International Journal of Advanced Robotic Systems"
+
+  - owner: "胡建华"
+    year: 2019
+    authors: "Kai Mi, Jun Zheng, Yunkuan Wang, Jianhua Hu"
+    title: "A multi-heuristic A* algorithm based on stagnation detection for path planning of manipulators in cluttered environments"
+    venue: "IEEE Access"
+    detail: "2019, 7"
+
+  - owner: "胡建华"
+    year: 2017
+    authors: "Hao Lu, Yunkuan Wang, Yong Yuan, Jun Zheng, Jianhua Hu, Xiaofei Qin"
+    title: "Online identification for permanent magnet synchronous motor based on recursive fixed memory least square method under steady state"
+    venue: "36th Chinese Control Conference (CCC 2017)"
+
+  - owner: "胡建华"
+    year: 2016
+    authors: "陆浩, 胡建华, 王云宽"
+    title: "基于自适应微分跟踪器的位置伺服系统"
+    venue: "中国机械工程"
+
+  - owner: "胡建华"
+    year: 2016
+    authors: "Hao Lu, Jianhua Hu, Yunkuan Wang, Jun Zheng, Xiaofei Qin, Xinbo Wang"
+    title: "A proportional-feedforward position controller based on tracking-differentiator of PMSM"
+    venue: "12th World Congress on Intelligent Control and Automation (WCICA)"
+
+  - owner: "胡建华"
+    year: 2016
+    authors: "王欣波, 胡建华, 王云宽"
+    title: "基于纹理与色调感知的变系数误差扩散算法"
+    venue: "华南理工大学学报"
+
+  - owner: "胡建华"
+    year: 2014
+    authors: "胡建华, 王云宽, 王慎航, 王欣波, 吴少泓"
+    title: "自适应噪声调制多级误差扩散算法"
+    venue: "计算机辅助设计与图形学学报"
   # 牛雪莹 — 2026
   - owner: "牛雪莹"
     year: 2026
@@ -689,6 +864,111 @@ faculty_papers:
 # 三、专利
 # ---------------------------------------------------------------------------
 patents:
+  # 胡建华（授权发明专利）
+  - owner: "胡建华"
+    title: "一种控制非同步多喷头协同打印的方法"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201310723562.4"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "一种非同步多喷头的动态数据在线打印装置"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201310746168.2"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "一种分布式大型数字喷墨印刷控制装置"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201410771702.X"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "基于 CPLD 的光电码盘正交分频方法"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201510261222.3"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "面向多个动态目标的并联机器人高速拾取路径优化方法"
+    applicant: "中国科学院自动化研究所；中国科学院（洛阳）机器人与智能装备创新研究院"
+    number: "ZL 201610983847.5"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "分拣多类工件的 Delta 机器人控制方法及系统"
+    applicant: "中国科学院自动化研究所；中国科学院（洛阳）机器人与智能装备创新研究院"
+    number: "ZL 201611067728.1"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "一种增量式编码器分频电路"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201611113905.5"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "示教机器人多空间轨迹规划的平滑过渡方法及装置"
+    applicant: "中国科学院自动化研究所；中国科学院自动化研究所（洛阳）机器人与智能装备创新研究院"
+    number: "ZL 201710762197.6"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "基于机器视觉的圆柱体曲面图像采集方法、系统、装置"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 201910236734.2"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "机器人视觉分拣方法、装置、电子设备和存储介质"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 202110978754.4"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "菠萝自动去眼装置及菠萝自动去眼方法"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 202110978367.0"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "基于深度学习的零样本图像目标检测方法和装置"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 202110669803.6"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "髋关节下肢外骨骼控制方法、装置、电子设备和存储介质"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 202110803848.8"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "点云实例分割模型训练方法和训练装置"
+    applicant: "中国科学院自动化研究所"
+    number: "ZL 202310118228.X"
+    region: "中国"
+    type: "发明专利"
+
+  - owner: "胡建华"
+    title: "一种基于 DLP 的 3D 打印切片填充方法"
+    applicant: "太原科技大学"
+    number: "ZL 202310299038.2"
+    region: "中国"
+    type: "发明专利"
   - owner: "胡立华"
     title: "基于卷积神经网络和概念格的图像语义完备标注方法"
     inventors: "张素兰; 李雯莉; 胡立华; 张继福; 杨海峰"
@@ -725,6 +1005,34 @@ patents:
 # 四、软件著作权
 # ---------------------------------------------------------------------------
 software:
+  # 2026 年登记软件著作权
+  - owner: "胡立华"
+    title: "基于双层多目标优化的三维点云配准系统 V1.0"
+    authors: "太原科技大学; 付明源; 胡立华"
+    number: "2026SR0866018"
+    region: "登记号"
+    date: "2026-08-25"
+
+  - owner: "胡立华、胡建华"
+    title: "基于视觉-触觉多模态融合的时空双流网络训练与测试系统 V1.0"
+    authors: "太原科技大学; 范成龙; 胡立华; 胡建华; 石凯志; 白浪"
+    number: "2026SR0690193"
+    region: "登记号"
+    date: "2026-06-26"
+
+  - owner: "胡立华、姚晓玲"
+    title: "稀疏视角古建筑新视角生成系统 V1.0"
+    authors: "尹荣荣; 太原科技大学; 胡立华; 姚晓玲"
+    number: "2026SR0618354"
+    region: "登记号"
+    date: "2026-05-25"
+
+  - owner: "胡立华、胡建华"
+    title: "磁场传感器数据采集模拟系统 V1.0"
+    authors: "太原科技大学; 石凯志; 胡立华; 胡建华; 范成龙; 白浪"
+    number: "2026SR0051270"
+    region: "登记号"
+    date: "2026-01-08"
   - owner: "胡立华"
     title: "基于影像空间的古建筑三维重建软件 V1.0"
     authors: "梁文浩; 胡立华"

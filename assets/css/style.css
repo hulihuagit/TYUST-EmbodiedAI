@@ -766,11 +766,12 @@ body {
 /* ---------- 研究方向卡片 ---------- */
 .direction-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.4rem;
 }
 
 .direction-card {
+  grid-column: span 2;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -818,6 +819,65 @@ body {
   font-size: 0.88rem;
   color: var(--text-light);
   line-height: 1.7;
+}
+
+/* 方向代表项目展示媒体（图片 / 循环视频） */
+.direction-media {
+  margin: 1rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.direction-media video,
+.direction-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0f172a;
+}
+
+.direction-media figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.direction-media figcaption strong {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.direction-media figcaption span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.direction-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+@media (max-width: 960px) {
+  .direction-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .direction-card,
+  .direction-card:nth-child(n+4) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .direction-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .direction-projects {
