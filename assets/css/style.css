@@ -891,27 +891,23 @@ body {
   text-align: center;
 }
 
-/* 方向代表项目展示媒体（图片 / 循环视频，小尺寸、按原比例） */
+/* 方向代表项目展示媒体（图片 / 循环视频，统一尺寸、按原比例） */
 .direction-media-group {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.45rem;
   align-items: center;
   justify-self: center;
 }
 
 .direction-media {
   margin: 0;
-  width: 220px;
+  width: 150px;
   max-width: 100%;
   border: 1px solid var(--border);
   border-radius: 9px;
   overflow: hidden;
   background: var(--surface);
-}
-
-.direction-media--small {
-  width: 130px;
 }
 
 .direction-media video,
@@ -924,24 +920,14 @@ body {
   background: #0f172a;
 }
 
-.direction-media figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
-  padding: 0.4rem 0.6rem;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-.direction-media figcaption strong {
+.direction-media-label {
+  width: 150px;
+  max-width: 100%;
+  text-align: center;
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--primary);
-}
-
-.direction-media figcaption span {
-  font-size: 0.68rem;
-  color: var(--muted);
+  line-height: 1.45;
 }
 
 @media (max-width: 760px) {

@@ -3,11 +3,8 @@
 #   media:
 #     - type: "video" 或 "image"
 #       src: "/TYUST-EmbodiedAI/assets/videos/xxx.mp4" 或图片路径
-#       caption: "展示说明（可选，不填则不显示图注）"
-#       portrait: true  （竖屏素材，按原始比例显示，不裁切）
-#       compact: true   （小尺寸配图，按自然比例显示）
-#       small: true     （更小的配图，用于多图堆叠或紧凑视频）
-# 不配置 media 的项目只显示文字；无代表项目的方向不写 projects 字段。
+# 媒体统一宽度、按原始比例显示，下方只显示项目名称；不配置 media 的项目只显示文字；
+# 无代表项目的方向不写 projects 字段。
 directions:
   - title_en: "Tactile Sensing"
     title_zh: "触觉感知"
@@ -20,8 +17,6 @@ directions:
         media:
           - type: "video"
             src: "/TYUST-EmbodiedAI/assets/videos/magnetic-tactile.mp4"
-            caption: "磁触觉物体识别演示 · 采集磁场信号"
-            compact: true
       - name: "触觉摩擦检测"
         url: "/TYUST-EmbodiedAI/projects/tactile_sensing/friction-detection/"
         homepage_description: "基于深度学习的触觉摩擦检测研究，包含时频双支融合网络及KNN、ResNet、Transformer、VGG等多种网络模型的对比实验。"
@@ -31,10 +26,8 @@ directions:
         media:
           - type: "image"
             src: "/TYUST-EmbodiedAI/assets/images/tactile-vision-input.png"
-            small: true
           - type: "image"
             src: "/TYUST-EmbodiedAI/assets/images/tactile-query.png"
-            small: true
 
   - title_en: "Dynamic Vision"
     title_zh: "动态视觉"
@@ -47,8 +40,6 @@ directions:
         media:
           - type: "video"
             src: "/TYUST-EmbodiedAI/assets/videos/uav-tracking.mp4"
-            caption: "无人机追踪系统演示 · 事件相机视角"
-            small: true
 
   - title_en: "Pose Estimation"
     title_zh: "姿态估计"

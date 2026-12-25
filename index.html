@@ -103,21 +103,16 @@ title: 首页
             {% if project.media %}
             <div class="direction-media-group">
               {% for m in project.media %}
-              <figure class="direction-media{% if m.small %} direction-media--small{% endif %}">
+              <figure class="direction-media">
                 {% if m.type == "image" %}
-                <img src="{{ m.src }}" alt="{{ m.caption | default: project.name }}" loading="lazy">
+                <img src="{{ m.src }}" alt="{{ project.name }}" loading="lazy">
                 {% else %}
                 <video src="{{ m.src }}" autoplay muted loop playsinline preload="metadata"
-                       aria-label="{{ m.caption | default: project.name }}"></video>
-                {% endif %}
-                {% if m.caption %}
-                <figcaption>
-                  <strong>{{ project.name }}</strong>
-                  <span>{{ m.caption }}</span>
-                </figcaption>
+                       aria-label="{{ project.name }}"></video>
                 {% endif %}
               </figure>
               {% endfor %}
+              <div class="direction-media-label">{{ project.name }}</div>
             </div>
             {% endif %}
           </div>
